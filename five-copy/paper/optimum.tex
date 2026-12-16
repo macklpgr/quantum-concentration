@@ -66,18 +66,20 @@ every permutation of the copies.
 
 \subsection{Two relative checks}
 
-Take a success map $J$ in the Choi decomposition nonzero on $\mathcal S_5$, with a fixed pure
-nonstabilizer target. Fix a sector where its symmetric restriction is
-nonzero, in the above coordinates. Sandwiching \eqref{eq:branch}
-by the sector projection kills labels outside $A^\perp$. On the sector
+Take a productive success map $J$ for a fixed pure nonstabilizer.
+Choose a sector projector $P_S$ with $JP_S\mathcal S_5\ne0$.
+Since $P_S$ preserves $\mathcal S_5$, this image is still the target
+line by \eqref{eq:pureline}. The characters agree on $L\cap A$, since
+different eigenvalues of a shared check would give $JP_S=0$.
+Sandwiching \eqref{eq:branch} by $P_S$ kills labels outside $A^\perp$.
+On the sector
 the remaining Weyls act as relative Weyls with labels in
 \[
  M=((L\cap A^\perp)+A)/A \ \subseteq\ A^\perp/A=B\oplus B.
 \]
 Indeed a zero-sum shift acts by translation modulo $\one$ with a
 constant phase, and a zero-sum momentum acts by the induced character.
-Labels differing by $A$ combine without cancellation since the sector
-is compatible on $L\cap A$. The restricted effect is therefore a
+Labels differing by $A$ thus combine without cancellation. The restricted effect is therefore a
 positive multiple of a code projector with checks $M$.
 The restricted Choi vector is still a stabilizer multiple. The restricted
 map has rank at least five since its range contains the target, so
@@ -99,7 +101,7 @@ unitary has a maximally entangled stabilizer Choi vector. Its two
 independent checks project bijectively to each side since there is no
 local check. The Choi identity then conjugates each input Pauli to a
 Pauli, up to phase. Thus the unitary is Clifford and we may test the
-target in any Clifford decode, up to adjoining fixed stabilizer digits.
+target in any Clifford decoding, up to adjoining fixed stabilizer digits.
 
 \begin{lemma}\label{lem:rigid}
 The check space $M$ contains $Z(d)$ with nonzero outcome exponent,
@@ -262,9 +264,10 @@ and by \eqref{eq:code} a code projector has symbol the indicator of
 $s\cdot x-p\cdot q=\lambda(q,s)$ for all its checks. After the common
 Clifford for this sector, all effects in the Choi decomposition,
 including failures, are still weighted code projectors summing to $I$.
-Their symbols are nonnegative and sum to one at each point. This step
-uses the failure effects, since a general positive operator need not
-have nonnegative symbol.
+Their symbols are nonnegative and sum to one at each point. In fact,
+it suffices that the success map have a stabilizer Choi decomposition
+and the complementary effect have nonnegative symbol. Clifford
+conjugation permutes phase points by \cite[Thm.~7]{gross}.
 
 For the code just described the equations are
 \[
@@ -340,13 +343,53 @@ Consequently the mean success is
  \frac{1}{189}\sum_{S\ne0,j}t_{S,j}\ \le\ \frac{40}{63},
 \]
 with equality precisely for the largest compression. This proves
-Theorem~\ref{thm:opt}. Both the operator comparison and exactness apply
-to any joint state supported on $\mathcal S_5$, by \eqref{eq:pureline}. Compare \cite[Cor.~4, p.~5]{rl}.
-A tensor power of a mixed state need not have this support.
+Theorem~\ref{thm:opt}.
+
+\topic{Scope of the classification}
+Section~\ref{sec:branches} only requires exactness on $\psi^{\otimes5}$
+for a set of one-site vectors $\psi$ of positive Haar measure.
+By \eqref{eq:pureline} the operator comparison and exactness extend
+to any joint state supported on $\mathcal S_5$. Compare
+\cite[Cor.~4, p.~5]{rl}. A tensor power of a mixed state need not
+have this support.
+
+Success outside $\mathcal S_5$ alone says nothing about the target.
+For example, project onto the stabilizer
+$5^{-1/2}\sum_t\omega^t\ket{(0,1,2,3,4)+t\one}$ and prepare $\ket0$
+on that outcome. The five words are permutations of one another,
+so their phased sum is orthogonal to every pure power. This outcome
+can occur on a nonsymmetric input, while the exactness condition on
+powers is vacuous for every designated target.
+
+\topic{Why the complementary effect matters}
+Suppose only the success map has to be completely stabilizer-preserving.
+The box can then fail. In the sector $a=1$ above, fix $j=0$ and let
+$Q_d$ sum the four bare projectors in \eqref{eq:branchcomp} over
+$\alpha\ne0$ for the permutation $d$. They are orthogonal, so $Q_d$
+is a projector. Take $d=(0,1,2,3,4)$ and $d'=(0,1,2,4,3)$.
+
+In relative coordinates every vector in the range of $Q_d$ has
+constant modulus on each line parallel to $d$, by the Fourier bra
+defining $D_{\alpha,0}$. Each such line meets $d'\cdot x=0$ once,
+since $d\cdot d'=4$. The projector $Q_{d'}$ kills that plane, so
+$\|Q_{d'}Q_d\|\le2/\sqrt5$. The two-subspace Gram bound used in
+Lemma~\ref{lem:collision} gives
+\[
+ \gamma(Q_d+Q_{d'})\le I,\qquad
+ \gamma=(1+2/\sqrt5)^{-1}>1/2 .
+\]
+Scale the eight corrected Kraus operators for these codes by
+$\sqrt\gamma$ and take $I-\gamma(Q_d+Q_{d'})$ as the failure effect. The
+success map is exact and has a stabilizer Choi decomposition. Yet its
+compression is $8\gamma\ket{e_{S,0}}\bra{e_{S,0}}$, outside
+\eqref{eq:box} by independence. Indeed the failure symbol averages
+$1-2\gamma<0$ on \eqref{eq:points}. This example concerns membership
+in the box alone.
 
 \topic{An operational reading of the bound}
 For a finite deterministic adaptive tree there is another way to see
-the factor four. Precompose \emph{every} prefix with the Clifford
+the factor four. Defer discards as in Section~\ref{sec:branches}.
+Precompose \emph{every} prefix with the Clifford
 encoding of the relative space into the fixed sector, including the
 inverse common Clifford. The effects now act on $\C^B$. Before the
 first informative readout a nonzero prefix has effect $cI$.

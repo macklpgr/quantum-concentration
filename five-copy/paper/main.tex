@@ -57,16 +57,17 @@
 \endgroup\vspace{10pt}
 \noindent
 \begingroup\small\color[HTML]{182B36}\textbf{Abstract.}
-Five identical copies of an unknown pure nonstabilizer on any number of
-five-level sites suffice to extract a fixed cubic phase state by stabilizer
-operations. The success probability lies between $9/20$ and $4$ times the
-infidelity to the nearest stabilizer. With four copies, a protocol exact
-for a fixed pure nonstabilizer target must fail on every input.
-For one site we classify all possible success probabilities. They arise
-by choosing how often to retain each of 120 outcomes of one instrument.
-Keeping them all gives the pointwise optimum, with maximum $3/4$ and Haar
-mean $40/63$. On two sites, choosing the cyclic order of the copies after
-a measurement can already beat our decoder.\par\endgroup
+For an unknown pure state on one five-level site, we classify the
+success probabilities of exact five-copy stabilizer protocols.
+A reachable fixed pure nonstabilizer target must be a cubic phase state
+up to Clifford encoding. For such targets, all probabilities arise by
+choosing how often to retain each of 120 outcomes of one circuit.
+Keeping them all is optimal at every input, with peak $3/4$ and Haar
+mean $40/63$. On two sites an adaptive ordering can beat this decoder.
+On arbitrary blocks its probability lies between $9/20$ and $4$ times
+the stabilizer infidelity. With four copies, exactness on a set of
+positive Haar measure forces zero success for any fixed target outside
+the stabilizer polytope.\par\endgroup
 
 \section{Results}
 Put $K=\F$, $\omega=e^{2\pi i/5}$, $V=K^n$ and $D=5^n$. Each copy is a unit
@@ -76,14 +77,17 @@ entanglement. Write
  M_5=5^{-1/2}\sum_{t\in K}\omega^{t^3}\ket{t},\qquad
  F=\Fstab(\psi)=\max_{g\ {\rm stabilizer}}|\langle g,\psi\rangle|^2,
 \]
-where $g$ ranges over unit stabilizers of the whole block. A fixed
-instrument may prepare stabilizer ancillas or their mixtures, apply
-Cliffords, measure Paulis by their spectral projectors, discard registers
-and use classical randomness and feedforward. It has no description of $\psi$.
-Success is flagged in finite time, with no uniform depth bound.
-\emph{Exactness} means that wherever success has positive probability,
+where $g$ ranges over unit stabilizers of the whole block. An instrument
+may prepare stabilizer ancillas or mixtures thereof, apply Cliffords,
+measure Paulis resolving individual eigenvalues, discard registers and
+use classical randomness and feedforward. Success must be flagged in
+finite time, with no uniform depth bound.
+
+The instrument and target are fixed independently of $\psi$.
+Unless a promise is specified, \emph{exactness} is required on every
+pure power $\psi^{\otimes k}$. Whenever success has positive probability,
 the corrected output conditioned on success, averaged over all records
-and randomness, equals the designated pure target.
+and randomness, must equal the target.
 
 \begin{theorem}[Uniform concentration]\label{thm:five}
 For every $n$ one such instrument on $\psi^{\otimes5}$ returns $M_5$
@@ -91,23 +95,26 @@ exactly on success. Its probability satisfies
 \begin{equation}\label{eq:bounds}
  \frac9{20}(1-F)\ \le\ P(\psi)\ \le\ \min\{1-F^5,\,4(1-F)\}.
 \end{equation}
-The slope $4$ and both endpoints in the second-order expansion \eqref{eq:second} are sharp. The circuit uses $O(n)$ one- and
-two-site Clifford gates and $O(n)$ single-site readouts.
+The slope $4$ and the coefficient bounds in \eqref{eq:second} are sharp.
+The circuit uses $O(n)$ one- and two-site Clifford gates and $O(n)$
+single-site readouts.
 \end{theorem}
 
 \begin{theorem}[Copy threshold]\label{thm:lower}
 Fix $n$ and a pure nonstabilizer target on any finite number of sites.
 With at most four copies, exactness on a set of pure inputs of positive
-Haar measure forces zero success probability on every pure input.
+Haar measure forces the success map to be zero. This also holds for
+fixed mixed targets outside the stabilizer polytope
+(Proposition~\ref{prop:mixed}).
 \end{theorem}
 
 \begin{theorem}[One site]\label{thm:opt}
-For $n=1$, a five-copy instrument exact for a fixed pure nonstabilizer
-on $m\ge1$ sites succeeds somewhere only if the target is Clifford-equivalent
-to $M_5\otimes\ket0^{\otimes(m-1)}$. For each such target the success
-effects on the symmetric subspace form a $120$-dimensional box
-\eqref{eq:box}. Its largest element gives $P(\psi)$ on every pure input
-and is the unique maximizer of Haar mean success.
+For $n=1$, an exact five-copy instrument for a pure nonstabilizer
+on $m\ge1$ sites can succeed on a pure power only if the target is
+Clifford-equivalent to $M_5\otimes\ket0^{\otimes(m-1)}$. For each such
+target the success effects compressed to the symmetric space form the
+$120$-dimensional box \eqref{eq:box}. Its largest element gives $P(\psi)$
+at every input and uniquely maximizes Haar mean success.
 \end{theorem}
 
 \begin{theorem}[Two sites and beyond]\label{thm:adapt}
@@ -127,10 +134,10 @@ on every pure nonstabilizer and strictly exceeds $P$ on some inputs.
 \input{adaptive}
 \newpage
 \input{haar}
-\newpage
 \input{verification}
+\newpage
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{.35em}
+\raggedright\setlength{\itemsep}{.4em}
 \input{references}
 \end{thebibliography}
 \end{document}

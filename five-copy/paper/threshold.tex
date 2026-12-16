@@ -76,8 +76,18 @@ Indeed apply it to a Bell state. Conversely a stabilizer Choi
 decomposition has this property by Bell contraction, also with reference
 sites present. Compare the channel criteria in
 \cite[Lem.~4.2, p.~8]{sc} and \cite[Lem.~2, p.~6]{hhg}.
-Theorem~\ref{thm:lower} needs the condition only on success.
-Theorem~\ref{thm:opt} uses it on failure too.
+Theorem~\ref{thm:lower} and the target restriction in
+Theorem~\ref{thm:opt} need this condition only on success. The
+probability bound in Theorem~\ref{thm:opt} also uses the complementary
+effect. A nonnegative phase-space symbol for that effect suffices.
+
+The positive-measure promise cannot be replaced by an arbitrary
+family. On $\alpha\ket0+\beta\ket1$, measure $Z\otimes Z$ on two
+copies and keep eigenvalue $\omega$. The surviving vector is
+$\alpha\beta(\ket{01}+\ket{10})$. The Clifford
+$(x,y)\mapsto(x,x+y)$ splits off $(\ket0+\ket1)/\sqrt2$ with
+probability $2|\alpha\beta|^2$. This target is a nonstabilizer
+by its two-point support.
 
 \subsection{An obstruction on four ququints}
 
@@ -122,7 +132,8 @@ $Z^{\otimes4}$ commute with $P$, where $X=W(1,0)$ and $Z=W(0,1)$.
 They preserve $\mathcal S_4$ and would preserve the nonzero line
 $P\mathcal S_4$. The relation
 $Z^{\otimes4}X^{\otimes4}=\omega^4 X^{\otimes4}Z^{\otimes4}$
-rules this out.
+rules this out, as in the independent-check case of
+\cite[proof of Thm.~1, Case~1, pp.~12--13]{clarke}.
 
 \subsection{Keeping a nonzero branch under restriction}
 
@@ -210,3 +221,42 @@ basis. Repeated inputs are still repeated inputs, so the inclusion
 of the symmetric image in the target line persists. Iterate to $n=1$.
 Lemma~\ref{lem:row} ensures that the resulting map does not annihilate
 the symmetric space, contradicting the argument for four single-site inputs.
+
+\begin{proposition}[Fixed mixed targets]\label{prop:mixed}
+Theorem~\ref{thm:lower} also holds for any fixed output density
+operator $\tau$ outside the convex hull of pure stabilizers.
+Here exactness concerns the averaged conditional output.
+\end{proposition}
+\begin{proof}
+Pad to four copies. For the success map $\mathcal E$ write
+$\rho_\psi=\ket\psi\bra\psi$. The identity
+\[
+ \mathcal E(\rho_\psi^{\otimes4})=
+ \tr\big(\mathcal E(\rho_\psi^{\otimes4})\big)\,\tau
+\]
+holds on the promise, hence everywhere by polynomial uniqueness
+in the real and imaginary parts after radial extension. This identity
+need not hold for the separate terms of a Choi decomposition.
+
+If $\mathcal E\ne0$, keep one nonzero term under the common restrictions
+of Lemma~\ref{lem:restriction}, precomposing \emph{every} term by the
+same encodings. The identity persists on one-site powers.
+Every term $J$ now kills all stabilizer powers. Otherwise the conditional
+output on such a power would be a stabilizer mixture.
+
+Let $\Pi_4$ project onto the one-site symmetric fourth power. For each
+rank-one $J$, $J\Pi_4J^\dagger$ lies in the stabilizer cone by its range.
+For rank at least five, annihilation of stabilizer powers alone forces
+\eqref{eq:forced}. The four-input argument above then gives $\dim L=3$.
+Thus $P=J^\dagger J/\gamma$ has rank five and commutes with
+$X^{\otimes4},Z^{\otimes4}$. On its range these act irreducibly,
+since the first cycles all five eigenlines of the second.
+Consequently $P\Pi_4P$ is scalar on that range and $J\Pi_4J^\dagger$
+is proportional to $JJ^\dagger$, a multiple of a stabilizer code
+projector by the other Choi partial trace.
+
+The Haar average of $\rho_\psi^{\otimes4}$ on one site is
+$\Pi_4/\tr\Pi_4$. Its output is nonzero by Lemma~\ref{lem:row}
+and lies in the stabilizer cone by the preceding argument.
+Normalizing gives $\tau$, a contradiction.
+\end{proof}

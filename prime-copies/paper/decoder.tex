@@ -150,8 +150,11 @@ and the linear correction $\mu_1/2$.
 At most $p+(p-3)/2$ digits are active. A nonzero Pauli label can
 be mapped to a single momentum by one-site Clifford rotations and
 controlled additions to collect its support, then measured and
-cleared. This costs $O(p)$ one- and two-site Clifford gates per
-step with arbitrary pair connectivity. Including decoding, the
+cleared. In the resulting frame $a=Z_1$ we may take $u=eX_1$,
+clear that digit and drop it. The induced basis on the remaining
+digits is tracked classically, so no further change of basis is
+needed at that step. This costs $O(p)$ one- and two-site Clifford
+gates per step with arbitrary pair connectivity. Including decoding, the
 quantum cost is $O(p^2 n)$ such gates and at most $pn$ single-site
 readings. The classical finite-field elimination is separate.
 
@@ -182,7 +185,8 @@ $x=2(I+G)^{-1}q_v=(I-E_\lambda/2)q_v$. Its exponent is
 $2r_v\cdot(x-q_v)=-[v,E_\lambda v]/2$, using skew adjointness.
 Fourier inversion gives exactly the same indicator on the right of
 \eqref{eq:effect}. No positivity assumption on a phase-space
-distribution has been made.
+distribution has been made. The argument does not require
+$G_\lambda G_\nu=G_{\lambda+\nu}$, which can fail once $N^9\ne0$.
 
 The projector commutes with a common Clifford on all copies. Indeed
 a Clifford acts on $D(a)$ by a symplectic transformation and a

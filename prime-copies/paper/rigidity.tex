@@ -79,10 +79,12 @@ Write $z_t=\sum_{j=0}^h z[j]\langle t\rangle^j$. From
 we get $v(z[2s])\ge r_0+s$ and $v(z[2s+1])\ge r_1+s$.
 Positive moment indices wrap modulo $h$ into $\{1,\dots,h\}$, which
 only increases the slack. We can attain equality for both $s=0$
-bounds with a common $a$. For each finite minimum, divide its sum
-by a term of minimal valuation before reducing. The resulting
-nonzero polynomials in $a$ have degrees at most $h/2$ and $h/2-1$,
-so their combined roots do not exhaust $F$.
+bounds with a common $a$. An infinite minimum means that all
+moments of that parity vanish. For each finite minimum, divide the
+polynomial in $\langle a\rangle$ by a coefficient of least valuation
+before reducing. The resulting nonzero polynomials have degrees at
+most $h/2$ and $h/2-1$. Their sum of degrees is at most $p-2$, so
+at least two choices of $a$ remain.
 
 Scale by a coefficient of minimal valuation. With the same notation,
 \begin{equation}\label{eq:parity}
@@ -210,6 +212,9 @@ Indeed their ordinary polynomials modulo $p$ have top coefficient
 $p$ or $\binom p2$, and the only possible other exponents differ
 from the top by multiples of $m$. At $m=2$ a degree-two sum
 can have a constant term, which disappears on subtraction.
+For example, at seven $z_t=\omega^{t^2}$ gives
+$G_A(t)=\omega^{-A^2}$. Its logarithm vanishes although the product
+is not one. This is why we use the ratio.
 Since $G_A(0)$ is a unit, the ratio lies in the inversion disc
 and is the exponential of its logarithm. Put
 \[

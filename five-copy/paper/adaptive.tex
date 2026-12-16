@@ -31,8 +31,9 @@ Run the decoder in the retained or new order. In the second case the
 allowed second-site words in that order are exactly $y'_k=k+u$,
 $u\in K$. A cyclic shift merely changes $u$. The difference projector
 is therefore invariant under this cycle, as it is in the first case.
-The projected state is fixed by the cycle, so the cubic output on
-success is exact for \emph{every} input power. No individual $y_i$ was read.
+The premeasurement state is permutation invariant. Applying this
+projector therefore leaves a vector fixed by the chosen cycle,
+giving exact output on every input power. No individual $y_i$ was read.
 
 The original test in \eqref{eq:special} is $\sum_i i x_i\ne0$ by
 \eqref{eq:score}. In the distinct case it becomes $\sum_i y_i x_i\ne0$,
@@ -102,9 +103,11 @@ $64(\omega+\omega^3)$. The loss per line is $136160-38560\sqrt5$.
 
 \topic{Both lines}
 The two zero-sum equations force the nonzero first digits on each
-line to sum separately to zero. Each occupied line needs at least two
-distinct nonzero points. Thus only the zero translation contributes in
-\eqref{eq:classmass}. A pair must be $23$, and a triple is $113$ or
+line to sum separately to zero. Each occupied line needs two distinct
+nonzero points. A translation carrying both points into the support
+must be parallel to their line, since any other parallel copy meets
+the support at most once. Applying this to both lines leaves only
+the zero translation in \eqref{eq:classmass}. A pair must be $23$, and a triple is $113$ or
 $122$ on the first line, $442$ or $433$ on the second. This leaves the
 following complete count, with the origin listed on the first line.
 \begin{center}
@@ -129,8 +132,9 @@ For $n>2$ make the same change when $c=0$ and the first two entries
 of $a$ are $1,0$, using the second site to order all copies. Padding
 the example by zero sites preserves the gain, since the extra digits
 contribute nothing to the score and their Fourier labels are unrestricted.
-Mix the modified circuit equally with the original to preserve positive
-coverage everywhere and half the gain. This proves Theorem~\ref{thm:adapt}.
+Mix the modified circuit equally with the original. This gives at least
+$9(1-F)/40$ on every input and gains $\Delta/2$ on the example.
+This proves Theorem~\ref{thm:adapt}.
 The change can also cost probability. On the equal superposition of
 $(0,0),(1,1),(4,4)$ only the first line occurs. The triple with
 $t=0,h=1$ has positive mass and is lost. Whether some other instrument

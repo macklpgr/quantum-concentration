@@ -11,12 +11,15 @@ in the sources uses \cite[Prop.~3, Eq.~(8)]{hz}.
 
 Lean checks the matrix cube in Section~1, the field identity
 $h=-3\kappa\iff -2h=\kappa$ and the $P/4$ share on identical copies.
-The Fourier sign, comparison of effects, gate implementation,
-expansion \eqref{eq:second}, Theorems~\ref{thm:lower}--\ref{thm:adapt} and Haar argument are proved by
-hand. Exact programs check finite calculations including the two-site
-gain and the phase-point witnesses. Proposition~\ref{prop:peak} uses a
-finite integer coefficient comparison as part of its proof.
+Written arguments cover the Fourier sign, comparison of effects, gate
+implementation, expansion \eqref{eq:second}, Theorems~\ref{thm:lower}--\ref{thm:adapt},
+Proposition~\ref{prop:mixed}, the Haar mean and the variance order.
+The peak in Proposition~\ref{prop:peak} uses an integer coefficient
+comparison. The exact variance and its leading constant use finite-field
+elimination in Section~\ref{sec:haar}. The example above uses a separate
+count of $6^5$ words. Exact programs also check the two-site gain
+and the phase-point witnesses.
 
-The \href{https://github.com/macklpgr/quantum-concentration/tree/v2/five-copy}{proof files and programs}
+The \href{https://github.com/macklpgr/quantum-concentration/tree/v3/five-copy}{proof files and programs}
 include the Lean sources, the integer certificate and instructions
 for reproducing the calculations.

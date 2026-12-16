@@ -11,8 +11,8 @@ In the converses it suffices to assume exactness on a set of
 positive Haar measure. There is no lower bound on the probability
 of success in this assumption.
 
-We recall the branch reduction used for qutrit concentration
-\cite[Lemmas 3--5]{clarke}. Truncate the protocol at any finite depth
+We use the branch reduction for qutrit concentration
+\cite[Lemmas 3--5, 9]{clarke}. Truncate the protocol at any finite depth
 and count unfinished histories as failures. Choose its classical
 randomness up front, including choices for each history, and refine
 discards by computational measurements without feedback.
@@ -89,8 +89,15 @@ of excitations, we get, for every $n$ and $\psi$,
                \Pr(\text{success})\le \binom{k}{2}\delta^2 .
 \end{equation}
 Nonstabilizers approach any stabilizer at fixed $n$ by finiteness.
-This proves the necessity in Theorem~\ref{thm:main}. It still
-allows a strictly positive probability at every $\delta>0$.
+This proves the necessity in Theorem~\ref{thm:main}.
+
+The same argument gives higher powers of $\delta$ for small $k$.
+An orbit with $r$ nonzero blocks has size at most
+$(k)_r=k!/(k-r)!$. If $k!<p$ every fine success map vanishes.
+Otherwise let $s$ be the least $r$ with $(k)_r\ge p$. The subspaces
+with fewer than $s$ excitations are killed, so success is at most
+$\Pr[\operatorname{Bin}(k,\delta)\ge s]\le\binom{k}{s}\delta^s$.
+When $s$ exists, this bound permits positive success at every $\delta>0$.
 
 \subsection{A bound for mere positivity}\label{sec:binary}
 
@@ -98,9 +105,11 @@ allows a strictly positive probability at every $\delta>0$.
 If $1\le k<p$ and a protocol exact as above succeeds with positive
 probability on every pure nonstabilizer, then
 \[
-                         p\le 5\cdot 2^{k-7}.
+  p\le 5\cdot 2^{k-7},\qquad k\ge\frac{\log_2 p}{1-\alpha},
 \]
-This alone gives the minimum $p$ for $p=5,7$ and at least nine
+where $\alpha\approx0.227092$ is the unique solution of
+$H_2(\alpha)=1-\alpha$ in $(0,1/2)$ for the binary entropy $H_2$.
+The factor $1/(1-\alpha)$ is about $1.294$. The first bound gives the minimum $p$ for $p=5,7$ and at least nine
 copies for $p=11,13,17,19$.
 \end{proposition}
 \begin{proof}
@@ -150,16 +159,35 @@ Neither is divisible by $p$. This gives $p\le5\cdot2^{d-3}$,
 hence $p\le5\cdot2^{k-6}$. In particular $k\ge8$, since $k<p$
 and there is no prime strictly between 7 and 11.
 
-If $d\le k-4$ this already proves the stated bound. It remains
-to gain one more factor of two when $d=k-3$. Inside the layer,
-write the two defining equations for $A$ as
+Write $q=k-1-d$ and express the constraints inside the layer as
 \[
- \sum_i x_i u_i=\delta',\qquad \sum_i u_i=0,\qquad u_i\in F^2.
+ Ux=\delta',\qquad U\mathbf1=0,\qquad Ue_i=u_i\in F^q .
 \]
-We obtain this centered form by applying a surjection from the
-zero-sum direction space to $F^2$ to $x-(s/k)\mathbf1$.
-The columns span $F^2$, $\delta'\ne0$, and no nonzero column
-is parallel to $\delta'$, by the forbidden lines above.
+Choose a surjection from the zero-sum space to $F^q$ with kernel
+the direction of $A$. Define $Ux$ by applying it to
+$x-(\sum_i x_i/k)\mathbf1$. The columns
+span $F^q$, $\delta'\ne0$, and no nonzero column is parallel to
+$\delta'$, by the forbidden lines above.
+
+Let $m$ be the smallest support size of a solution $U\beta=\delta'$
+without a sum constraint. We have $m\ge2$. A binary word $x\in A$
+and $x-\mathbf1$ give $m\le k/2$. The columns on a minimal support
+are independent, since a dependence would let us cancel an entry.
+Hence $m\le q$, and each support of size $m$ gives at most one solution.
+Fix such a $\beta$ and put $t=(s-\sum_i\beta_i)/k$. The orbit of
+$t\mathbf1+\beta$ meets $A$. Subtracting $t\mathbf1$ from each word
+in the intersection gives a solution of support size $m$. By
+divisibility and the preceding cube bound,
+\[
+           p\le\min\left\{\binom{k}{m},\,5\cdot2^{k-m-4}\right\}.
+\]
+For $\theta=m/k\le\alpha$, the binomial theorem gives
+$\binom{k}{m}\le \theta^{-m}(1-\theta)^{m-k}=2^{kH_2(\theta)}\le2^{k(1-\alpha)}$.
+For $\theta>\alpha$ the second bound is smaller than $2^{k(1-\alpha)}$.
+This proves the entropy estimate.
+
+For the first bound it remains to treat $d=k-3$, since otherwise
+$p\le5\cdot2^{d-3}$ suffices. Now $q=2$.
 Take $\delta'=(1,0)$ and write every nonzero column as
 $u_i=b_i(t_i,1)$ with $b_i\ne0$.
 

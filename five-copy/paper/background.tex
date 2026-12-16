@@ -1,12 +1,21 @@
-\topic{What the threshold determines}
-A success effect is the positive operator whose expectation is the
+\topic{What is special about dimension five}
+The companion \cite{prime} extracts a prescribed cubic phase state
+from $p$ copies for every prime $p\ge5$. At $p=5$ it rules out four
+copies for every one-site target with amplitudes $5^{-1/2}\omega^{f(t)}$
+where $f$ has degree three or four, and for its Clifford images.
+Here the four-copy obstruction covers \emph{any} pure nonstabilizer
+target on any finite number of sites.
+We determine the entire set of one-site success probabilities and
+show where the pointwise optimality of our decoder breaks down.
+
+A success effect is the positive operator whose expectation gives the
 success probability. Its compression to the symmetric space determines
-the probability on every pure power. Theorem~\ref{thm:opt} says that
-for one site all such probabilities arise by classical selection among
-the records of one instrument. Its proof also works if each outcome
-is completely stabilizer-preserving in the sense of
-Section~\ref{sec:branches}. For eight qubits and a CCZ target, Butler reports different optima for
-the two classes \cite[Thms.~1--2]{butler}.
+that probability on every pure power. Theorem~\ref{thm:opt} holds even
+for instruments whose success and failure maps are each completely
+stabilizer-preserving (Section~\ref{sec:branches}). The threshold and
+target restriction need this condition only on success. For the box,
+positivity alone on the complementary effect is insufficient
+(Section~\ref{sec:effects}).
 
 For each $n$ the pure nonstabilizer targets reachable with five copies and
 positive probability on \emph{all} pure nonstabilizers are exactly
@@ -33,9 +42,15 @@ Norrell target there is no single pointwise optimum
 classification of two relative checks and a phase-space bound on their
 weights give the full set of attainable success effects on the symmetric space.
 
-For entangled qubit blocks, an eight-copy CCZ protocol has a
-dimension-independent bound and an asymptotic converse
-\cite[Thms.~1--2, pp.~1--2]{eight}. The target $M_5$ itself is the
+For eight copies of one qubit, Zhang attains CCZ success $m_3$
+\cite[Thm.~1]{zhang}, where $m_3=(1-x^6-y^6-z^6)/2$ in Bloch coordinates.
+Butler reports a matching operational bound and a larger optimum
+$7m_3/6$ for completely stabilizer-preserving instruments
+\cite[Thms.~1--2]{butler}. For entangled qubit blocks an eight-copy
+CCZ protocol has a dimension-independent bound and an asymptotic
+converse \cite[Thms.~1--2, pp.~1--2]{eight}.
+
+The target $M_5$ itself is the
 familiar cubic Alltop vector \cite[Eqs.~(9), (14), pp.~6, 8]{alltop}.
 Four-site Reed--Muller distillation in dimension five
 \cite[Def.~6, p.~8]{cab} improves inputs near a prescribed resource.
@@ -44,9 +59,10 @@ In our task even inputs with unknown amplitudes must give the same
 assumption.
 
 \topic{Relation to the prime-dimensional construction}
-The companion paper \emph{Exact cubic phase concentration in prime
-dimension} uses a prescribed cubic coefficient $\kappa\in K^\times$. We give
-the precise overlap at $p=5$. The basis permutations below are instances
+At $p=5$ our decoder pools the four nonzero outcomes of the success
+test in \cite[Sect.~2]{prime}. For a prescribed coefficient
+$\kappa\in K^\times$ we compare effects on arbitrary inputs.
+The basis permutations below are instances
 of the stochastic orthogonal action of \cite[Lems.~4.5 and 4.13]{gnw}. Let $N$ differentiate the degree-at-most-four
 interpolant of the five copy coordinates. The cardinal polynomials
 $1-(X-j)^4$ give $(N^3)_{ij}=-24(i-j)=i-j$ and $(N^3)^2=0$.
@@ -69,10 +85,9 @@ $S=0$ implies $h=0$, and there is no further rejection.
 Thus on arbitrary inputs our success effect is
 $\sum_{\kappa\ne0}E_\kappa=I-\tfrac15\sum_\lambda U_{G_\lambda}$.
 For identical copies each $E_\kappa$ with $\kappa\ne0$ has probability
-$P/4$ by \eqref{eq:moment}. Thus a prescribed nonzero outcome alone has probability at least
-$9(1-F)/80$. The comparison concerns acceptance effects.
-The companion also proves the five-copy threshold for a prescribed cubic.
-Theorem~\ref{thm:lower} allows any fixed pure nonstabilizer target.
+$P/4$ by \eqref{eq:moment}. Thus any prescribed nonzero outcome alone has probability at least
+$9(1-F)/80$. This comparison identifies the acceptance projectors.
+It makes no assertion about equality of the corrected output channels.
 
 \topic{Weyl conventions}
 For $u=(u_q,u_p),v\in E=V\oplus V$ put

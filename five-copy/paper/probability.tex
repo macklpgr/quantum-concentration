@@ -19,7 +19,13 @@ in $K$. The shifts on the first two Newton coordinates contribute
 $a\cdot u_q+b\cdot v_q$ after Fourier transformation. This gives the
 displayed exponent before taking the expectation.
 
-In particular the score law is invariant under applying a common
+At $v=0$ this is the five-copy collective Weyl measurement of
+Hinsche, Eisert and Carrasco \cite[Eqs.~(50)--(56), (59)]{hec},
+up to character labels. The second family in \eqref{eq:joint} adds
+the linear dependence on the copy index. We use the full joint law
+to compute success while retaining coherence along the measured line.
+
+The score law is invariant under applying a common
 Clifford to all copies. Indeed on Weyls such a unitary induces a
 symplectic linear map and an additive phase exponent, by the Weyl
 multiplication rule. The phase exponents sum to zero in the product,
@@ -45,7 +51,9 @@ In $\Psi=\psi^{\otimes5}$ let $\Psi_j$ be the part with exactly $j$
 nonzero words. Then $q_j=\|\Psi_j\|^2=\binom5j F^{5-j}\delta^j$.
 By \eqref{eq:mass} the success effect is a diagonal projection
 in the transformed basis. It annihilates the all-zero input word.
-Hence $P\le1-q_0$.
+Hence $P\le1-q_0$. This bound holds for any exact five-copy protocol
+with a pure nonstabilizer target, since its success effect is a positive
+contraction killing stabilizer powers. See also \cite[Cor.~3]{eight}.
 
 Pulling the phase $\omega^h$ back through the Fourier transforms translates
 $u,v$ by $r+c,c$ respectively. Thus $T=\langle\Psi,U\Psi\rangle$ for
@@ -66,27 +74,53 @@ with $Y=\sum_{j=2}^5\Psi_j$, Cauchy--Schwarz gives
 The second inequality uses $2\sqrt{q_1q_5}=2\sqrt5 F^2\delta^3\le q_3$.
 This proves $P\le4\delta$, sharp by \eqref{eq:bits}.
 
-\topic{The second-order term}
-In these same coordinates put $p_v=|\varphi(v)|^2$ and
-$R=\sum_{v\ne0}p_v p_{2v}$. Uniformly in $n$ as $\delta\to0$,
+\topic{The next two terms}
+In these coordinates put $p_v=|\varphi(v)|^2$ and
+\[
+ R=\sum_{v\ne0}p_v p_{2v},\qquad
+ L=\operatorname{Re}\sum_{v\ne0}\varphi(v)^2
+              \overline{\varphi(2v)^2\varphi(3v)}.
+\]
+Uniformly in $n$ as $\delta\to0$,
 \begin{equation}\label{eq:second}
- P=4\delta-(8+4R)\delta^2+O(\delta^{5/2}),\qquad 0\le R\le1/4 .
+ P=4\delta-(8+4R)\delta^2-8L\delta^{5/2}+O(\delta^3),
+ \qquad 2|L|\le R\le1/4 .
 \end{equation}
-To see this, only $\langle\Psi_2,U\Psi_2\rangle$ needs to be added
-to $q_0$ in $T$ to this order. The other terms are bounded by
-$\sqrt{q_jq_k}$ with $j+k\ge5$, using the weight-one property above.
-By cyclic translation take a weight-two word supported at $0,s$,
-with entries $v,w\ne0$. Away from these positions the shear adds
-$i(v+w)-sw$, zero at most once. To retain weight two we need
-$v-sw=w+sv=0$. Thus $s^2=-1$ and we may orient the pair with $s=2$.
-Now $w=-2v$ and the output has $w,v$ at $1,3$. The product of the
-two amplitudes is unchanged. The five possible pairs therefore give
-$5F^3\delta^2 R$, since $-2=2^{-1}$ in $K$. Expanding $F^5$ proves
-\eqref{eq:second}. Multiplication by $2$ partitions nonzero labels into
-four-cycles. On each, the edge sum is the product of the two alternating
-mass sums, at most one quarter of the squared cycle mass. The two
-endpoints are attained by $\varphi=\ket v$ and
-$\varphi=(\ket v+\ket{2v})/\sqrt2$, respectively.
+In $T$ we need only $q_0$, the weight-two diagonal term and the two
+terms between weights two and three. All other nonzero terms are
+bounded by $\sqrt{q_jq_k}$ with $j+k\ge6$ by the weight-one property.
+
+By cyclic translation take the two nonzero entries $v,w$ at $0,s$.
+Away from them the shear adds $i(v+w)-sw$, zero at most once.
+To retain weight two we need $v-sw=w+sv=0$. Thus $s^2=-1$ and we
+may orient the pair with $s=2$. Then $w=-2v$ and the output has $w,v$
+at $1,3$. The product of amplitudes is unchanged. The five rotations
+give $5F^3\delta^2 R$, since $-2=2^{-1}$ in $K$.
+
+To reach weight three exactly one original entry must vanish.
+Place it at $0$. Now $v=sw$ and $(1+s^2)w\ne0$, so $s=\pm1$.
+For $s=-1$ there is no zero off the pair. For $s=1$ we get
+\[
+ (v,v,0,0,0)\longmapsto(0,2v,3v,0,2v).
+\]
+Reflection of the copy indices conjugates $U$ to $U^{-1}$ and fixes
+each $\Psi_j$. Thus the reverse term is the complex conjugate, and
+the five rotations in both directions contribute $10F^{5/2}\delta^{5/2}L$
+to $T$. Expand $q_0=F^5$ and use \eqref{eq:moment}.
+
+Multiplication by $2$ partitions the nonzero labels into four-cycles.
+On a cycle with masses $a,b,c,d$ in order, put $A=a+c$, $B=b+d$.
+Its contribution to $R$ is $AB$. By Cauchy--Schwarz, the squared
+modulus of its sum in $L$ before taking real parts is at most
+\[
+ \Big(\sum_v p_v p_{2v}\Big)\Big(\sum_v p_v p_{2v}p_{3v}\Big)
+ = AB(acB+bdA)\le (AB)^2(A+B)/4 ,
+\]
+where both sums are over the cycle. Sum the modulus bounds using
+$A+B\le1$ and $AB\le(A+B)^2/4$. A single basis vector gives $R=0$.
+The equal positive superposition on a four-cycle and its negative give
+$R=1/4$ and $L=\pm1/8$. Thus the term of order $\delta^{5/2}$ can
+have either sign even with the same squared amplitudes.
 
 \subsection{Lower bound from pairs of Weyl directions}
 

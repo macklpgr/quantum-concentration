@@ -45,17 +45,19 @@
 \endgroup\vspace{10pt}
 \noindent
 \begingroup\small\color[HTML]{182B36}\textbf{Abstract.}
-In prime dimension $p\ge5$, $p$ identical copies of an unknown
-pure nonstabilizer suffice to extract a prescribed cubic phase
-state by stabilizer operations. The success probability is bounded below
-by a positive constant times the infidelity to the closest stabilizer,
-uniformly in the number of sites. With fewer copies, exactness forces
-at least quadratic decay near stabilizers and exponentially small
-mean success on large Haar-random blocks. At $5,7,11$ it forces
-zero success everywhere. The proof at eleven uses a finite computation.
-The construction for all primes uses a cyclic permutation and a
-$p$-adic argument that separates the three cube classes when
-$p\equiv1\bmod3$.\par\endgroup
+In prime dimension $p\ge5$, a fixed stabilizer protocol extracts
+a prescribed cubic phase state from $p$ identical copies of an unknown
+pure nonstabilizer on $n$ sites. Success is at least a positive
+$p$-dependent multiple of the infidelity to the nearest stabilizer.
+On Haar-random blocks the success probability concentrates near
+$p^{-(p-3)/2}$ with variance $O_p(p^{-5n})$. With probability
+tending to one it lies below this limit at five and above it at every
+larger fixed prime. With fewer copies,
+exactness forces at least quadratic decay near stabilizers and mean
+success $O_p(p^{-n})$. At $5,7,11$ it forces zero success on every
+identical pure input. The proof at eleven uses a finite computation.
+The construction uses a cyclic permutation and a $p$-adic argument
+that separates the three cube classes when $p\equiv1\bmod3$.\par\endgroup
 
 \section{The concentration problem}
 Fix a prime $p\ge5$, put $F=\mathbb F_p$, $\omega=\exp(2\pi i/p)$
@@ -105,92 +107,77 @@ coefficient occurs with enough probability on every nonstabilizer.
 
 \newpage
 \paragraph{Three probability requirements.}
-For the same target, let $k_{\rm pos}(p,n,\kappa)$ be the minimum number of
-copies for an exact protocol with positive success probability on
-every pure nonstabilizer at a fixed block size $n$.
-Theorem~\ref{thm:finite} gives
+At fixed $n$ let $k_{\rm pos}(p,n,\kappa)$ be the least number of
+copies giving positive success on every pure nonstabilizer under
+exactness. For every $\kappa$, Theorem~\ref{thm:finite} gives
 \[
  k_{\rm pos}(p,n,\kappa)=p\quad(p=5,7,11),\qquad
            11\le k_{\rm pos}(13,n,\kappa)\le13 .
 \]
-These bounds hold for every choice of $\kappa$. More generally
-Proposition~\ref{prop:binary} gives $p\le5\cdot2^{k-7}$ if $k<p$
-suffices. Whether positivity alone requires $p$ copies beyond
-eleven remains open here.
+If $k<p$ suffices, Proposition~\ref{prop:binary} gives
+$p\le5\cdot2^{k-7}$ and $k\ge C\log_2 p$ with $C\approx1.294$.
+The exact threshold above eleven remains open here.
 
-A second requirement is a positive floor independent of $n$ on
-the promise $\delta\ge b$ for fixed $0<b<1$. This already takes
-exactly $p$ copies. For $k<p$ the Haar mean success of any exact
-protocol is $O_{p,k}(p^{-n})$. Theorem~\ref{thm:haar} even excludes
-a uniform floor for approximate outputs whose squared fidelity
-exceeds the best stabilizer value by a fixed margin. The third
-requirement, a linear lower bound down to $\delta=0$, is the one
+A positive floor independent of $n$ under the promise $\delta\ge b$
+for fixed $0<b<1$ requires exactly $p$ copies. At $p$ copies,
+$Q_n$ concentrates near $1/B$ on Haar-random blocks, with variance
+$O_p(p^{-5n})$ for $B=p^{(p-3)/2}$ (Theorem~\ref{thm:bias}).
+With $k<p$, exact protocols have Haar mean success $O_{p,k}(p^{-n})$.
+At $k<p$ a uniform floor is impossible even for outputs beating the
+best stabilizer fidelity by a fixed margin (Theorem~\ref{thm:haar}).
+The third requirement is the linear guarantee down to $\delta=0$
 in Theorem~\ref{thm:main}.
 
 \paragraph{Relation to earlier work.}
-Rizzo and Leone \cite[Theorem 5 and Discussion]{rizzo} obtained
-exact six-copy concentration to a CCZ state from unknown single
-qubits and raised the qudit question. Clarke
-\cite[Theorem 1, Lemma 9 and Corollary 13]{clarke} treats six
-copies and a Norrell target in dimension three. The eight-copy
-construction in \cite[Theorem 1]{eight} gives a linear guarantee
-for multiqubit inputs. Prime-dimensional Reed--Muller distillation
-\cite[Theorem 2]{cab} can use $p-1$ copies in a round to suppress
-error near a designated input. Here a single successful record
-must already give the exact target for every unknown pure input.
+Rizzo and Leone \cite[Theorem 5 and Discussion]{rizzo} concentrated
+six copies of an unknown pure nonstabilizer qubit to a CCZ state and posed the
+qudit question. Clarke \cite[Theorem 1, Lemma 9 and Corollary 13]{clarke}
+treats six copies and a Norrell target for qutrit blocks.
+The eight-copy construction of \cite[Theorem 1]{eight} gives a linear
+guarantee for multiqubit inputs. Reed--Muller distillation
+\cite[Theorem 2]{cab} can suppress error near a designated input
+using $p-1$ copies. Here each success must give the exact target
+for every unknown pure input.
 
-The stochastic orthogonal actions used below belong to the Clifford
-commutant studied by Gross, Nezami and Walter
-\cite[Definition 4.11 and Lemmas 4.5, 4.13]{gnw}. We only use the
-commutation property, valid for all $n$. Their stabilizer test
-\cite[Theorem 3.11]{gnw} concerns detection. Concentration must
-also return the designated state on the accepting records.
+We use stochastic orthogonal actions in the Clifford commutant
+\cite[Definition 4.11 and Lemmas 4.5, 4.13]{gnw}. Commutation holds
+for all $n$. The stabilizer test of Gross, Nezami and Walter
+\cite[Theorem 3.11]{gnw} concerns detection.
 
 \paragraph{Why the prescribed phase matters.}
-The targets are Alltop vectors. Rescaling $t$ changes $\kappa$ by a
-cube \cite[Eq.~(30)]{alltop}. For instance,
-cubing is bijective at $p=11$, whereas at $p=13$ its nonzero
-image is $\{1,5,8,12\}$. Obtaining some nonzero coefficient
-would leave two classes untreated by rescaling in the latter case.
-Section~\ref{sec:decoder} gives a decoder for each chosen coefficient.
-Zero success probability on one site implies equations involving
-only words indexed by cubic polynomials. Section~\ref{sec:rigidity}
-shows that these force a stabilizer. The choice of Fourier basis
-there is related to Li's cyclotomic method for the finite parabola
-\cite[Lemmas 3.3--3.4]{li}. We prove the estimates we need, including
-higher coefficient bounds, directly over a valued field.
-Section~\ref{sec:prob} lifts the one-site result to arbitrary input
-size. Sections~\ref{sec:lower}--\ref{sec:haar} prove the converses.
+Rescaling the Alltop vector changes $\kappa$ by a cube
+\cite[Eq.~(30)]{alltop}. Cubing is bijective at eleven, but its nonzero
+image at thirteen is $\{1,5,8,12\}$. Rescaling one coefficient there
+misses two classes. The decoder gives cubic word equations for
+each prescribed coefficient. Li's cyclotomic method for the finite
+parabola \cite[Lemmas 3.3--3.4, Eqs.~(17)--(19)]{li} gives an affine
+first term and degree bounds on later terms. Section~\ref{sec:rigidity}
+derives estimates for arbitrary amplitudes over a valued field and rules
+out cancellation at one frequency for $p\equiv1\bmod3$.
 
 \paragraph{The common five-level case.}
-The companion paper \emph{Five copies suffice for exact magic state
-concentration in dimension five} studies the pooled version of our
-success effect at $p=5$. Here is the precise comparison. For the
-differentiation matrix $N$ of Section~\ref{sec:decoder}, taking three
-derivatives of $1-(X-j)^4$ gives $(N^3)_{ij}=i-j$. Since $N^6=0$,
-the copy matrix in \eqref{eq:effect} is $I+\lambda N^3$.
-At $\lambda=1$ its permutation $U$ sends a word $x$ to
-\[
- (Ux)_i=x_i+i\sum_j x_j-\sum_j j x_j .
-\]
-The spectral label $h$ of this shear means eigenvalue $\omega^h$.
-In Newton coordinates $x_i=u+iv+\binom i2 z+\binom i3 r+\binom i4 w$
-the shear translates $(u,v)$ by $(r+w,w)$, fixing the other entries.
-Apply the Fourier gate $|u\rangle\mapsto
+The companion \cite{five} has the same pooled success effect at five.
+For the differentiation matrix of Section~\ref{sec:decoder},
+differentiating $1-(X-j)^4$ three times gives $(N^3)_{ij}=i-j$.
+Since $N^6=0$, the matrix in \eqref{eq:effect} is $I+\lambda N^3$.
+At $\lambda=1$ the permutation $U$ sends $x_i$ to
+$x_i+i\sum_jx_j-\sum_j j x_j$. In Newton coordinates
+$x_i=u+iv+\binom i2 z+\binom i3 r+\binom i4 w$ this translates
+$(u,v)$ by $(r+w,w)$, fixing the other entries.
+Apply the positive Fourier gate $|u\rangle\mapsto
 5^{-n/2}\sum_a\omega^{a\cdot u}|a\rangle$ to each of $u,v$.
-The conjugated shear is diagonal at readouts $a,b$ with eigenvalue
-$\omega^h$ for the companion's score $h=a\cdot(r+w)+b\cdot w$.
+At readouts $a,b$ the conjugated shear has eigenvalue $\omega^h$
+for the companion's score $h=a\cdot(r+w)+b\cdot w$.
 
 Our projector $P_c$ selects $h=-c/2$ with $c=6\kappa$,
-so the cubic coefficient is $-2h$ in this field. Summing gives
-\[
- \sum_{c\ne0}P_c=I-\frac15\sum_{\lambda\in F}U^\lambda .
-\]
-This is precisely acceptance at $h\ne0$. Each accepted coefficient
-can be rescaled to the prescribed one. The companion provides a specialized linear-size circuit and a one-site optimality theorem.
-Its formal development includes the pooled lower bound
-$\tfrac25(1-F_{\rm stab})$. The common acceptance effect need not identify the
-fine records. Our proof for general $p$ uses none of those results.
+so $\kappa=-2h$ in this field. Thus
+$\sum_{c\ne0}P_c=I-\tfrac15\sum_{\lambda\in F}U^\lambda$
+accepts exactly $h\ne0$, possibly with different fine records.
+Each sector contributes a quarter on identical copies
+(Section~\ref{sec:ranktwo}). The companion proves the pooled bound
+$\tfrac9{20}\delta$ by hand, reports a Lean proof of $\tfrac25\delta$
+and proves one-site optimality \cite[Theorems A and C]{five}.
+Our general proof uses none of these results.
 
 \input{decoder}
 \input{rigidity}
@@ -201,7 +188,8 @@ fine records. Our proof for general $p$ uses none of those results.
 \appendix
 \input{constant}
 
-\section{Verification and a worked example}
+\newpage
+\section{Verification and a worked example}\label{sec:verification}
 Theorem~\ref{thm:main} is proved by hand. Given the coefficient
 estimates of Section~\ref{sec:rigidity}, the Lean theorem
 \texttt{Slope.first\_isolation} isolates the all-ones term before
@@ -236,13 +224,36 @@ Prime $p$ & $B$ & Class size & Binary vectors tested & $k_{\rm pos}(p,n,\kappa)$
 Here $B$ is the denominator in \eqref{eq:effect} and the class
 size counts coefficients reachable by rescaling. At thirteen,
 the nonzero classes have representatives $1,2,4$.
+
+\paragraph{Checking the Haar coefficients.}
+For $p=5,7$ the following loops check Section~\ref{sec:ranktwo}.
+Use elimination over $F$, with $P_\sigma e_i=e_{\sigma(i)}$
+and $N_{ij}=(i-j)^{p-2}$.
+\begin{quote}\small
+Initialize $b_0,\ldots,b_{p-1}$ to zero.\\
+For each nonzero tuple $\lambda\in F^{\{3,5,\ldots,p-2\}}$\\
+\hspace*{1em}Set $E=\sum_j\lambda_j N^j$ and $G=I+E+E^2/2$.\\
+\hspace*{1em}For each permutation $\sigma$ of $0,\ldots,p-1$\\
+\hspace*{2em}If $\operatorname{rank}(G-P_\sigma)=2$, increment $b_{\lambda_3}$.
+\end{quote}
+The short formula for $G$ is valid here because $E^3=0$ at five and
+seven. The $4\cdot5!$ pairs at five give $(0,11,11,11,11)$.
+The $48\cdot7!$ pairs at seven give $(6,0,0,0,0,0,0)$.
+The identity tuple is absent because it contributes exactly one
+to $B Q_n$. The program \texttt{checks/haar\_bias.py} performs this
+check. Theorem~\ref{thm:bias} uses the hand count alone.
+
 \paragraph{A worked example at eleven.}
 
 Run \texttt{python3 checks/instrument.py -{}-trace-11}. On eleven copies of $(|0\rangle+|1\rangle)/\sqrt2$,
 the recorded exponents $(0,0,0,0,0,0,0,3,1,9)$ in the controller's
 order give corrected output exponents
 $(2,3,10,7,0,6,9,4,8,5,1)$, equal to $2+t^3\bmod 11$.
-That one record has probability $1/(2^{11}11^8)$.
+This ten-reading prefix has probability $1/(2^{11}11^8)$.
+The example transfers the output by two further Bell readings,
+for twelve in all. Each of their $11^2$ outcome pairs has conditional
+probability $1/11^2$. The $pn$ bound in Theorem~\ref{thm:main} uses
+direct decoding as in Section~\ref{sec:stream}.
 Counting binary word pairs with their character weights
 in \eqref{eq:effect}, \texttt{binary.py} gives total success
 $(2090-132)/(2^{11}11^4)=89/1\,362\,944$ for this input and any
@@ -254,12 +265,18 @@ above. Pooling all ten sectors with the same final target gives
 $445/681\,472$. The accompanying notes derive the count in two ways.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/macklpgr/quantum-concentration/tree/v2/prime-copies}{proof files and programs}
+The \href{https://github.com/macklpgr/quantum-concentration/tree/v3/prime-copies}{proof files and programs}
 include the two implementations of the search in Section~6,
 their counts and instructions for reproducing the calculations.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{.36em}
+\bibitem{adis}
+J.~Allcock, J.~F.~Doriguello, G.~Ivanyos and M.~Santha,
+\emph{Reconquering Bell sampling on qudits: stabilizer learning and
+testing, quantum pseudorandomness bounds, and more},
+\href{https://arxiv.org/abs/2510.06848v3}{arXiv:2510.06848v3} (2026),
+pp.~14, 18.
 \bibitem{abd}
 S.~Arunachalam, S.~Bravyi and A.~Dutt,
 \emph{A note on polynomial-time tolerant testing stabilizer states},
@@ -277,11 +294,16 @@ Reed--Muller codes}, \href{https://doi.org/10.1103/PhysRevX.2.041021}{Phys.\ Rev
 \bibitem{clarke}
 R.~Clarke, \emph{Optimal copy number and Haar yield for exact qutrit
 magic concentration}, Diderot,
-\href{https://projectdiderot.com/papers/9f7807cd-356d-4e21-bc26-f78a9a6dd1fb}{OA:9f7807cdv2} (2026), pp.~2, 15, 19.
+\href{https://projectdiderot.com/papers/9f7807cd-356d-4e21-bc26-f78a9a6dd1fb}{OA:9f7807cdv2} (2026), pp.~2, 7, 11--12, 15, 19.
 \bibitem{eight}
 \emph{Eight copies suffice for universal exact CCZ
 concentration}, Este1ario repository,
 \href{https://github.com/Este1ario/quantum-preprints/blob/ff6c605a0e6e316581b1fcf7ce4685d9f49cec9f/papers/eight.pdf}{manuscript of 15 December 2026}, pp.~1--7.
+\bibitem{five}
+M.~Grenfell, \emph{Five copies suffice for exact magic state
+concentration in dimension five},
+\href{https://github.com/macklpgr/quantum-concentration/blob/v2/five-copy/paper/main.pdf}{companion preprint, v2} (2026),
+Theorems A--D and verification section.
 \bibitem{gikl}
 S.~Grewal, V.~Iyer, W.~Kretschmer and D.~Liang,
 \emph{Improved stabilizer estimation via Bell difference sampling},
@@ -296,6 +318,12 @@ D.~Gross, S.~Nezami and M.~Walter,
 Property testing, a robust Hudson theorem, and de Finetti representations},
 \href{https://arxiv.org/abs/1712.08628v3}{arXiv:1712.08628v3} (2021),
 \S\S3--4.
+\bibitem{hhg}
+A.~Heimendahl, M.~Heinrich and D.~Gross,
+\emph{The axiomatic and the operational approaches to resource
+theories of magic do not coincide},
+\href{https://arxiv.org/abs/2011.11651v3}{arXiv:2011.11651v3} (2022),
+Theorem~4, p.~11.
 \bibitem{li}
 D.~Li, \emph{Sharp total-support uncertainty for the standard complete
 set of mutually unbiased bases},

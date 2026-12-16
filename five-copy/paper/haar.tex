@@ -4,22 +4,22 @@
 For the circuit of Theorem~\ref{thm:five} on a Haar-random pure block,
 \[
  \E P=\frac45\left(1-\frac{11D+49}{(D+2)(D+3)(D+4)}\right),
- \qquad \operatorname{Var}P=\Theta(D^{-5}).
+ \qquad \operatorname{Var}P\sim\frac{496}{5D^5}.
 \]
-In particular $D^2(4/5-P)\to44/5$ in mean square as $n\to\infty$.
+In particular $D^2(4/5-P)\to44/5$ in mean square. The variance order
+$\Theta(D^{-5})$ has an analytical proof. The leading constant and
+exact variance below use a finite count.
 \end{proposition}
 
 \begin{proof}
-Write $G_{ij}=\delta_{ij}+i-j$ over $K$ for the matrix in
-\eqref{eq:shear}. Put $D^{\overline m}=D(D+1)\cdots(D+m-1)$.
+Let $G_{ij}=\delta_{ij}+i-j$ over $K$ as in \eqref{eq:shear}.
 The Haar moment of order $m$ is the sum of copy permutations divided
-by $D^{\overline m}$. Thus
+by $D^{\overline m}=D(D+1)\cdots(D+m-1)$. Thus
 \[
  \E T=A(D)/D^{\overline 5},\qquad
  A(D)=\sum_{\pi\in S_5} D^{\dim\ker(G-\pi)},
 \]
-where $\pi$ denotes its permutation matrix. Indeed a trace counts fixed
-basis words, with an independent linear system at each of the $n$ sites.
+since each trace counts fixed words, with one linear system per site.
 
 \topic{Counting the first moment}
 For $c=\sum x_i$ and $l=\sum i x_i$ we need
@@ -42,10 +42,9 @@ Set $s=\sum k d_k$. Summing the successive increments $d_k c-l$
 from an arbitrary starting value gives $\sum x_i=-sc$ and
 $\sum i x_i=-sl$, since $\sum d_k=\sum d_k^2=0$.
 Thus the nullity is three for $s=-1$ and one otherwise.
-Exactly five cycles have $s=-1$. Indeed their lists modulo common
-translation are the null vectors in $B$ with $z=-1$ in the coordinates
-of Lemma~\ref{lem:rigid}. For each $y$ there is one $t$.
-There are five lifts per vector and five starting positions per cycle.
+Start at $d_0=0$. With $d_1=1$ the six orders of $2,3,4$ in
+lexicographic order give $s=0,4,4,2,2,1$. Each nonzero value has
+exactly one rescaling of the digits giving $s=-1$.
 Consequently $A(D)=49D+60D^2+11D^3$, proving the mean.
 
 \topic{Fluctuations}
@@ -75,5 +74,42 @@ Hence the remaining $k\ge2$ terms sum to a polynomial of degree five
 with positive leading coefficient. Since
 $D^{\overline{10}}/(D^{\overline5})^2=1+25/D+O(D^{-2})$,
 the $k=0,1$ contributions together differ from $(\E T)^2$ by
-$O(D^{-6})$. This proves the variance assertion and the limit.
+$O(D^{-6})$. This proves the order and the mean-square limit.
+
+\topic{Exact variance by enumeration}
+For each of the $10!$ permutation matrices $\pi$ row-reduce
+$G\oplus G-\pi$ over $K$ and increment $b_r$ at nullity $r$.
+The only nonzero counts are
+\[
+ (b_1,\ldots,b_6)=(1258880,1744301,551020,69978,4500,121).
+\]
+Hence, with $B(D)=\sum_r b_r D^r$,
+\[
+ \operatorname{Var}P=\tfrac{16}{25}\left(
+ \frac{B(D)}{D^{\overline{10}}}
+ -\frac{A(D)^2}{(D^{\overline5})^2}\right).
+\]
+The degree-five coefficient left after cancellation is
+$4500-2\cdot11\cdot60-25\cdot11^2=155$, giving $16\cdot155/25=496/5$.
+In particular $\operatorname{Var}P=340/81081$ at $D=5$.
 \end{proof}
+
+\topic{An input above the limiting mean}
+The limit $4/5$ is no upper bound on individual inputs. On two sites
+take the six points
+\[
+ C=\{(x,y)\in K^2:x^2+2y^2=1\}
+   =\{(\pm1,0),(\pm2,\pm1)\},
+\]
+with independent signs. Give each amplitude $1/\sqrt6$, except for
+$-1/\sqrt6$ at $(1,0)$. In the shear overlap each supported word
+contributes $0$ or $\pm 6^{-5}$. The following small count gives
+\[
+ T=(6-60)/6^5=-1/144,\qquad P=29/36.
+\]
+For each $u\in C^5$ compute $v_i=u_i+i\sum_j u_j-\sum_j j u_j$
+in $K^2$. Skip the word if any $v_i$ lies outside $C$.
+Of the $6^5$ words, six constant words remain with positive sign.
+The other $60$ remaining words have multiplicities $3,3,1,1,1,1$
+in the concatenation $(u,v)$, in some order. Thus the distinguished
+point occurs an odd number of times in every one of them.

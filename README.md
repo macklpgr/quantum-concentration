@@ -1,6 +1,6 @@
 # Exact magic state concentration
 
-Mack Grenfell · 16 December 2026 · [Version 2](https://github.com/macklpgr/quantum-concentration/releases/tag/v2) · [BibTeX](papers.bib)
+Mack Grenfell · 16 December 2026 · [Version 3](https://github.com/macklpgr/quantum-concentration/releases/tag/v3) · [BibTeX](papers.bib)
 
 Suppose you have identical copies of an unknown pure quantum state. You want to use only stabilizer operations to extract a particular resource state. The protocol can fail, but whenever it signals success it must return exactly the state you chose in advance. How many copies do you need?
 
@@ -22,6 +22,12 @@ If we only ask for positive success on every pure nonstabilizer, the minimum is 
 
 [Proof map](prime-copies/checks/README.md) · [Reproduction instructions](prime-copies/README.md) · [Search counts](prime-copies/checks/expected.txt)
 
+## What changed in version 3
+
+The first paper now gives the exact variance of the success probability for a uniformly sampled pure state. The [direct count](five-copy/checks/haar_full.cpp) checks all 3,628,800 permutations without grouping them by symmetry.
+
+The second paper sharpens the concentration bound for the prescribed decoder. Take a uniformly sampled pure state on n sites. In dimension five the success probability of one sector approaches 1/5 from below with probability tending to one as n grows. At every prime p ≥ 7 it approaches its limit from above, in particular 1/49 at seven. The [finite count](prime-copies/checks/haar_bias.py) checks the coefficients behind that sign change.
+
 ## A short first check
 
 From an extracted copy of the repository, with Python 3 installed, run
@@ -29,9 +35,10 @@ From an extracted copy of the repository, with Python 3 installed, run
 ```sh
 python3 -I -B -S five-copy/checks/adaptive.py
 python3 -I -B -S prime-copies/checks/instrument.py --trace-11
+python3 -I -B -S prime-copies/checks/haar_bias.py
 ```
 
-The first command checks the two-site example. The second follows a particular eleven-copy input through the decoder. Each paper has its own full instructions and file manifest.
+The first command checks the two-site example. The second follows a particular eleven-copy input through the decoder. The third recovers the coefficients −11 and +6. Each paper has its own full instructions and file manifest.
 
 For the first paper, Lean proves the lower coefficient 2/5. The improvement to 9/20 uses the written argument in Section 3. In the second paper Lean verifies specific valuation comparisons under stated hypotheses. The two C++ searches use different enumeration algorithms and share the mathematical reductions of Section 6.
 

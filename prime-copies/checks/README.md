@@ -1,6 +1,6 @@
 # Verification scope
 
-The [paper](../paper/main.pdf) proves the all-prime construction and uniform rate by hand. The ten-copy obstruction at 11 and 13 also uses an exhaustive computation. From the package root run `sh scripts/verify.sh`. To see the transcript directly, run `sh checks/run.sh` and compare with [expected.txt](expected.txt). Both use a single worker. Six Python programs use assertions, the Lean development uses the pinned Std library and the final computation uses C++17 without external libraries.
+The [paper](../paper/main.pdf) proves the all-prime construction and uniform rate by hand. The ten-copy obstruction at 11 and 13 also uses an exhaustive computation. From the package root run `sh scripts/verify.sh`. To see the transcript directly, run `sh checks/run.sh` and compare with [expected.txt](expected.txt). Both use a single worker. The Python checks use assertions, the Lean development uses the pinned Std library and the exhaustive computation uses C++17 without external libraries.
 
 ## The ten-copy computation
 
@@ -94,6 +94,19 @@ The all-prime converse arguments, finite-to-arbitrary-block reduction and enumer
 
 For the cubic-word tests zeta is sent to a primitive p-th root modulo a prime congruent to 1 modulo p. At primes congruent to 1 modulo 3 each frequency is tested directly. At primes congruent to 2 modulo 3 any detected frequency suffices because cubing is bijective. The computations use small matrices and scalar products throughout.
 
+## Checking the Haar bias at five and seven
+
+Section 7 proves the mean and variance bounds by hand. Run `python3 -I -B -S checks/haar_bias.py` from the package root to check the leading coefficients independently of the classification of permutations.
+
+For each prime, loop over all tuples λ indexed by 3, 5, …, p−2 except the all-zero tuple. For each tuple construct the columns of G from the derivative matrix and try every permutation σ. Subtract the coordinate vector at σ(i) from column i. Count matrices of rank two over the prime field by λ₃. A third pivot allows immediate rejection. No symmetry reduction is used.
+
+| p | Nonidentity tuples × permutations | Rank-two counts in order from λ₃ = 0 | Leading coefficient in B E[Q] − 1 at order M⁻² |
+| --- | ---: | --- | ---: |
+| 5 | 4 × 120 | 0, 11, 11, 11, 11 | −11 |
+| 7 | 48 × 5,040 | 6, 0, 0, 0, 0, 0, 0 | 6 |
+
+The identity tuple contributes exactly one to BQ before averaging. For both rows the counts at nonzero indices are equal, so the character-weighted sum is the zero bin minus any nonzero bin. Section 7.2 proves the coefficient p−1 for all primes from seven onwards. This check shares the matrix builder from [protocol.py](protocol.py). It does not check the two-block variance argument.
+
 ## An exact record at 11
 
 Run `python3 -I -B -S checks/instrument.py --trace-11` from the release root. The example uses eleven copies of (|0⟩ + |1⟩)/√2 and requests κ = 1. The readouts are
@@ -126,7 +139,7 @@ The function returns false on rejection. On acceptance, after shifting the code 
 
     ∑ₜ ω^(−at) |t_L⟩ |t−b⟩ / √p.
 
-Its bra transfers a logical basis vector |t_L⟩ to ω^(at) |t−b⟩/p on C. If the required linear correction is z = m₁(v)/2, applying D(b,z−a) leaves ω^(zt) |t⟩ up to a common scalar. The function returns true and only C is kept. Each Bell outcome has conditional probability 1/p². The trace uses (a,b) = (1,2) as an example. The ten-readout probability quoted above sums over all Bell outcomes.
+Its bra transfers a logical basis vector |t_L⟩ to ω^(at) |t−b⟩/p on C. If the required linear correction is z = m₁(v)/2, applying D(b,z−a) leaves ω^(zt) |t⟩ up to a common scalar. The function returns true and only C is kept. Each Bell outcome has conditional probability 1/p². The trace uses (a,b) = (1,2) as an example. The ten-readout probability quoted above sums over all Bell outcomes. The successful trace thus uses 12 Pauli readings. In general this implementation uses pn−1 syndrome readings and two Bell readings on success. The direct Clifford decoder in Theorem 1 needs no Bell transfer.
 
 ### Accepting a full cube class
 

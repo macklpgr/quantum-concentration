@@ -1,45 +1,206 @@
-\section{A uniform obstruction away from stabilizers}\label{sec:haar}
+\section{Haar success at and below the copy threshold}\label{sec:haar}
 
-\subsection{The scale at \texorpdfstring{$p$}{p} copies}
-For one fixed sector of our decoder we have
-\begin{align}
- Q_n(\psi)&=\frac{p}{B}\,\delta+O_p(\delta^{3/2})
-                      &&(\delta\to0),\label{eq:slopeprob}\\
- \mathbb E_{\rm Haar}\big[(Q_n(\psi)-1/B)^2\big]
-      &\le (2p)!\,p^{-n} .\label{eq:typical}
-\end{align}
-The first estimate, uniform in $n$, follows by using both triangle
-inequalities in \eqref{eq:tangent}. For the second, remove the
-identity term from \eqref{eq:effect}, square and average on $2p$
-copies. The normalized symmetric projector formula below gives
-one trace for each permutation of $2p$ letters. Each trace counts
-words fixed by a permutation times a direct sum of two nonidentity
-copy matrices. The latter has no weight-one column, so the product
-is never the identity. It fixes at most $p^{(2p-1)n}$ words.
-The normalization is at least $p^{2pn}$ and the absolute coefficient
-sum before the permutation average is at most one, as claimed.
+\subsection{The scale at \texorpdfstring{$p$}{p} copies}\label{sec:scale}
+For one sector, the two triangle inequalities in \eqref{eq:tangent}
+give, uniformly in $n$,
+\begin{equation}\label{eq:slopeprob}
+ Q_n(\psi)=\frac{p}{B}\,\delta+O_p(\delta^{3/2})
+                      \qquad(\delta\to0).
+\end{equation}
+On Haar-random blocks, with probability tending to one as $n$ grows,
+$Q_n<1/B$ at five and $Q_n>1/B$ at every larger prime.
 
-At stops with $\dim A=2$ we may accept any $c'=m_3(v)$ with
+\begin{theorem}\label{thm:bias}
+Let $M=p^n$ and take $\psi$ Haar-random. For the single sector
+$Q_n$ of \eqref{eq:effect},
+\begin{equation}\label{eq:typical}
+ \begin{aligned}
+ |\mathbb E Q_n-1/B|&\le p!\,M^{-2},\\
+ \mathbb E[(Q_n-1/B)^2]&\le (2p)!\,M^{-4},\\
+ \operatorname{Var} Q_n&\le (2p)!\,M^{-5}.
+ \end{aligned}
+\end{equation}
+For fixed $p$ as $n\to\infty$,
+\begin{equation}\label{eq:bias}
+ M^2(BQ_n-1)\ \longrightarrow\
+ \begin{cases}
+ -11 & p=5,\\
+ p-1 & p\ge7
+ \end{cases}
+ \qquad\text{in mean square}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We extend the trace and crossing argument of the five-level
+companion \cite[Yield on a Haar-random block]{five}, which gives the
+exact pooled mean and matching variance order at five.
+Put $X=Q_n-1/B$, removing the identity tuple from \eqref{eq:effect}.
+Write $D_s=M(M+1)\cdots(M+s-1)$. The Haar mean of
+$(|\psi\rangle\langle\psi|)^{\otimes s}$ is the normalized symmetric
+projector $\sum_{P\in S_s}U_P/D_s$, by unitary invariance.
+For $X$ and $X^2$ we use $s=p,2p$ respectively, with copy matrix
+$R=G$ or $G\oplus H$ for nonidentity $G,H$ from \eqref{eq:effect}.
+Indexing the permutations by their inverses, the trace is
+\[
+ \tr(U_R U_{P^{-1}})=M^{s-\operatorname{rank}(R-P)} .
+\]
+Indeed the trace counts fixed words, with the same linear constraint
+on each of the $n$ sites. The absolute coefficients from the
+nonidentity tuples sum to at most one before summing over permutations.
+
+\paragraph{A rank bound on part of a block.}
+Write $u=(i)_{i\in F}$ and $u^2=(i^2)_{i\in F}$. For the first
+nonzero index $j$ of $\lambda$, $G-I$ is $N^j$ times an invertible
+polynomial in $N$. Its kernel consists of the polynomials of degree $<j$
+and its image consists of all polynomials of degree at most $p-1-j$.
+Every vector in the kernel has zero sum and zero dot product with
+$u$, since $j\le p-2$ and $\sum_i i^d=0$ for $0\le d<p-1$.
+Both $G$ and $G^t$ fix $\mathbf1,u,u^2$.
+
+For $|S|>(p-1)/2$ and distinct $a_i\in F$ indexed by $i\in S$,
+the columns $w_i=Ge_i-e_{a_i}$ span at least two dimensions.
+They are nonzero by Section~\ref{sec:prob}. Their dot products with
+$u,u^2$ are $i-a_i,i^2-a_i^2$. If all $a_i=i$, any two columns
+are independent, since $e_i-\alpha e_l$ for $i\ne l$ cannot have
+both zero sum and zero first moment. Otherwise, collinearity forces
+all $i-a_i\ne0$ and all $i+a_i$ equal. This reflection has one fixed
+point, excluded from $S$, so $S$ contains both members of some
+reflected pair. Their columns would be negatives by their first
+moments. The sum of the two coordinate vectors would then belong
+to the kernel of $G-I$, despite having sum two.
+
+\paragraph{Permutations between blocks.}
+If $P$ preserves the two blocks, the rank of $G\oplus H-P$ is at
+least four. Suppose it sends $l\ge1$ indices each way between blocks.
+The rank is then at least five, as follows.
+\begin{itemize}
+\item For $l=1,2$, the columns staying in their blocks have rank
+at least two in each. Their block sums vanish, whereas a crossing
+column has block sums $1,-1$ up to order.
+\item For $l\ge3$, project onto the first block. The image contains
+$l$ coordinate axes from the second block. Columns staying in the
+second block lie in the kernel of this projection. For $l=p$ the
+image suffices. For $4\le l<p$ one such kernel column suffices.
+For $l=3$ and $p\ge7$ there are at least two independent ones.
+\item For $l=3$ and $p=5$, every entry of $G$ is nonzero since
+$G_{ij}=\mathbf1_{i=j}+\lambda_3(i-j)$. A column staying in the
+first block retains at least four nonzero entries, adding a dimension
+to the three axes. A column staying in the second adds one more.
+\end{itemize}
+
+Since $D_s\ge M^s$, summing over the $s!$ permutations gives the
+first two bounds in \eqref{eq:typical}. For the variance, the
+block-preserving terms in $\mathbb E X^2$ factor exactly as
+\[
+               \frac{D_p^2}{D_{2p}}(\mathbb E X)^2
+               \le (\mathbb E X)^2 .
+\]
+Here $X$ is real even though the individual coefficients are complex.
+Subtracting the squared mean leaves at most the absolute bound on
+the crossing terms, $(2p)!\,M^{-5}$.
+
+\paragraph{Leading term of the mean.}
+Let $b_a$ count pairs $(\lambda,P)$ with $\lambda\ne0$,
+$\lambda_3=a$, $P\in S_p$ and $\operatorname{rank}(G_\lambda-P)=2$.
+Since $D_p/M^p=1+O_p(M^{-1})$, the trace formula gives
+\[
+ M^2(B\mathbb E Q_n-1)=\sum_{a\in F} b_a\omega^{ac/2}+O_p(M^{-1}).
+\]
+We prove in Section~\ref{sec:ranktwo} that at five $b_0=0$ and
+$b_a=11$ for $a\ne0$. For $p\ge7$ only $b_0=p-1$ is nonzero.
+Since $c\ne0$, the character sums to $-1$ over $F^\times$,
+giving $-11$ at five.
+The variance of $M^2(BQ_n-1)$ is $O_p(M^{-1})$, proving
+\eqref{eq:bias}. Both limits are nonzero, so the asserted signs
+hold with probability tending to one.
+\end{proof}
+
+\subsection{Counting the rank-two terms}\label{sec:ranktwo}
+We give a hand count for every prime. Appendix~\ref{sec:verification}
+checks five and seven separately.
+
+Fix $G=G_\lambda\ne I$ with first nonzero index $j$ as above.
+Write $Pe_i=e_{\sigma(i)}$ and assume $D=G-P$ has rank two.
+For $P=I$ this means $j=p-2$, giving $p-1$ choices of $\lambda$.
+Now take $P\ne I$. There is at most one fixed point of $\sigma$. Indeed
+the columns of $D$ at two fixed points would be independent by the
+kernel argument above, forcing every column to have zero first moment.
+
+Consider the map on $\im D$ given by dot products with $u,u^2$.
+Its values on the columns are
+\[
+              (i-\sigma(i))\big(1,\,i+\sigma(i)\big).
+\]
+If the map has rank one, all moved points follow a single reflection
+$i\mapsto b-i$. Its central point must be fixed, so this is the
+whole permutation. Now $PNP=-N$ and $PGP=G^{-1}$. Thus $PG$ is an
+involution, triangular in the monomial basis with diagonal $(-1)^d$
+in degree $d$. Its negative eigenspace has dimension $(p-1)/2$,
+which equals the rank of $G-P$. This gives exactly five reflections
+per nonzero tuple at five and none at larger primes.
+
+Otherwise the moment map is injective on $\im D$. Both moments
+vanish on $\im(G-I)$, so these images intersect trivially. From
+$P-I=(G-I)-D$ we obtain
+\[
+ \ker(P-I)\subseteq\ker(G-I),\qquad
+ (P-I)x\in\im(G-I)\ \Longrightarrow\ (P-I)x=(G-I)x .
+\]
+Each cycle indicator of $P$ therefore has sum zero, forcing a single
+$p$-cycle. Then $p-1\le(p-j)+2$ by the rank inequality, so $j=3$.
+Choose $y$ with $Py=y+\mathbf1$ by numbering the cycle. Its values
+are a permutation of $F$. Since $\mathbf1\in\im(G-I)$,
+$(G-I)y=\mathbf1$. The leading operator $\lambda_3N^3$ in $G-I$
+lowers any degree at least three by exactly three.
+Thus $y$ is a cubic with leading coefficient $a$ satisfying
+$6\lambda_3a=1$.
+
+If $p\ge7$, the pointwise square $y^2$ has degree six, and
+$(P-I)y^2=2y+\mathbf1$ belongs to $\im(G-I)$ since $3\le p-4$.
+Hence $(G-I)y^2=2y+\mathbf1$. Comparing cubic coefficients gives
+$120\lambda_3a^2=2a$, contradicting $6\lambda_3a=1$ since $p\nmid108$.
+This also covers the endpoint $p=7$, where the square has degree $p-1$.
+
+At five write $y(i)=a(i-b)^3+e(i-b)+f$. The sum of its squares is
+zero because $y$ permutes $F$. Only the fourth power of $i-b$
+survives summation, giving $0=-2ae$ and hence $e=0$.
+Conversely, for fixed $a$ as above, each $b$ gives a permutation
+polynomial since cubing is bijective. It determines a unique cycle
+by $y(\sigma(i))=y(i)-1$. Changing $f$ has no effect and distinct
+$b$ give distinct cycles, since two numberings of the same cycle
+differ by a constant. For each such cycle $G-P$ kills $\mathbf1,y$
+since $Gy=Py=y+\mathbf1$, so its rank is at most three. It is even.
+Indeed $G$ is unipotent and $(P-I)^5=P^5-I=0$. Both are orthogonal,
+so their Cayley transforms $(R-I)(R+I)^{-1}$ are skew-symmetric.
+Their difference is
+$2(G+I)^{-1}(G-P)(P+I)^{-1}$, of even rank. The lower bound two
+now gives equality. Counting the identity, five reflections and
+five cycles gives eleven per nonzero $\lambda_3$, as claimed.
+
+\paragraph{Pooling sectors.}
+At a two-dimensional stop we may accept any $c'=m_3(v)$ with
 $c'/6\in\kappa(F^\times)^3$. Use $t=sr$ with $c's^3=6\kappa$
 to give coefficient $\kappa$ in the new coordinate $r$.
-In fact these sectors have equal probability on every identical
-input. Permuting the copies by $i\mapsto ui$ multiplies $m_j$
-by $u^j$ by the chain rule, and fixes the input. Thus pooling
-multiplies $Q_n$, its linear coefficient and its limiting Haar
-mean by $|(F^\times)^3|$. The other two classes when $p\equiv1\bmod3$
-are unnecessary for the prescribed target.
+For the copy permutation $(R_s f)(i)=f(si)$ we have $NR_s=sR_sN$,
+so $m_j(R_sv)=s^j m_j(v)$. By the cell description,
+$U_{R_s}P_c U_{R_s}^*=P_{s^3c}$. Identical powers are fixed by
+$U_{R_s}$, hence these sectors have equal probability.
+Pooling multiplies $Q_n$, its linear coefficient and its limiting
+Haar mean by $|(F^\times)^3|$. At five the pooled probability is
+$4Q_n$, so \eqref{eq:bias} recovers the companion's limit
+$M^2(4/5-4Q_n)\to44/5$ in mean square.
 
 \subsection{A bound for exact and approximate outputs}
 
 The local obstruction \eqref{eq:quadratic} uses inputs near a
 stabilizer. We now allow a fixed positive distance from all
-stabilizers. The following argument adapts the adaptive prediction
-method for qubits in \cite[Lemma 4 and \S5, pp.~4--7]{eight}.
+stabilizers. We adapt the prediction argument behind the qubit Haar
+obstruction in \cite[Theorem 2, Lemma 4 and \S5, pp.~4--7]{eight}.
 The prime-to-$p$ order of each copy permutation lets us control
 the growth of its cyclic span. Averaging squared overlaps avoids
 selecting a single large overlap at each success leaf.
 
-\newpage
 \begin{theorem}\label{thm:haar}
 Let $1\le k<p$, $M=p^n$, and
 $L_k=k!-1+(\sqrt p-1)\binom k2$. For any stabilizer protocol
@@ -70,8 +231,7 @@ input $I/p^m$ with the Haar average
   \Omega=\frac1{D}\sum_{g\in S_k}U_g,\qquad
   D=M(M+1)\cdots(M+k-1).
 \]
-This is the normalized symmetric projector, by unitary
-invariance or the complex Gaussian moment formula.
+This is the same Haar formula as in Section~\ref{sec:scale}.
 
 \paragraph{The branch description.}
 At any node with nonzero map $K$ in the refined tree, $K$ is a scalar
@@ -82,7 +242,9 @@ Weyl labels and a linear eigencharacter $\sigma$ on $H$.
 Under the maximally mixed law the node has probability
 $\lambda p^{-\dim H}$.
 
-Here is the induction. Appending stabilizers and applying Cliffords
+For the prime-dimensional normal form see \cite[Theorem 4]{hhg}.
+We keep track of the history because predictions must precede the
+outcomes. Appending stabilizers and applying Cliffords
 have the asserted form. A measurement commuting with the current
 output stabilizers reads a logical Pauli or is determined. In the
 former case, decoding the two codes pulls the observable back to a

@@ -2,23 +2,28 @@
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean statement](formal/FiveMain.lean) · [Verification notes](evidence/coverage.md)
 
-A stabilizer circuit takes five identical copies of an unknown pure state on any number of five-level sites. It can extract the same cubic phase state exactly from every pure nonstabilizer, including entangled blocks. The input need not be described to the circuit. Let F be its largest **squared** overlap with a stabilizer of the entire block. The decoder's success probability satisfies
+On one five-level site, a single five-copy circuit maximizes the probability of extracting a fixed cubic phase state at every pure input. Every other probability attainable by an exact protocol for this target comes from choosing how often to keep each of the circuit’s 120 success labels. On two sites, choosing a cyclic order after a measurement can beat that circuit.
+
+The circuit extracts the same cubic phase state exactly from five identical copies of **any unknown pure nonstabilizer**, including entangled blocks. Let F be the largest squared overlap with a stabilizer of the entire block. The decoder's success probability satisfies
 
 **9(1−F)/20 ≤ P ≤ min{1−F⁵, 4(1−F)}.**
 
+A single instrument and target must work on all pure powers unless a promise is specified. The circuit may fail. Whenever it succeeds, the corrected conditional output must equal the target. Pauli measurements resolve individual eigenvalues. The model allows classical randomness, feedforward, discards and success at any finite depth.
+
 | Question | Result |
 |---|---|
-| Can four copies ever suffice? | At any fixed block size, exactness on a set of positive Haar measure for a fixed pure nonstabilizer target forces zero success on every pure input. This includes every nonempty open set. Arbitrary finite output size, adaptive measurements, discards and classical randomness are allowed. |
-| Which probabilities are possible on one site? | All arise by independently choosing how often to retain each of 120 success labels. Keeping every label gives the pointwise optimum P, with maximum 3/4 on pure powers and Haar mean 40/63. The compressed success effect maximizing the mean is unique. |
-| Which targets are reachable? | On one site, any success forces a pure nonstabilizer target to be Clifford-equivalent to the cubic with stabilizer padding. At larger block sizes the same classification holds under success on **all** pure nonstabilizers. |
-| Is P pointwise optimal on larger blocks? | **No.** Starting at two sites, choosing a cyclic order from a relative measurement beats P on a specific input. This leaves open whether a different protocol is optimal simultaneously on all inputs. |
-| Which constants are sharp? | Near stabilizers write δ = 1−F. The decoder has P = 4δ − cδ² + O(δ^(5/2)), with 8 ≤ c ≤ 9 and both endpoints attained. Its best uniform lower coefficient lies between 9/20 and 4/5. |
+| Can four copies suffice? | Exactness on a set of positive Haar measure for a fixed pure nonstabilizer forces the entire success map to vanish. The same holds for a fixed mixed target outside the convex hull of pure stabilizers. The output can have any finite size. |
+| Which pure nonstabilizer targets are reachable? | On one site, success on even one pure power forces Clifford equivalence to the cubic with stabilizer padding. For larger blocks the same classification holds if success is positive on **all** pure nonstabilizers. |
+| How high can the probability go on one site? | Keeping all 120 labels gives the pointwise optimum P. Its maximum is 3/4 and its Haar mean is 40/63. The compressed success effect maximizing this mean is unique. |
+| What changes on two sites? | Section 6 gives a state where another exact instrument beats P. Mixing the two instruments equally retains half the gain and guarantees at least 9(1−F)/40 everywhere. Whether some instrument is optimal simultaneously at all inputs remains open. |
+| Which constants are sharp? | For δ = 1−F, the decoder has P = 4δ − (8+4R)δ² − 8Lδ^(5/2) + O(δ³), with 2\|L\| ≤ R ≤ 1/4. Both extreme second-order coefficients and both signs of the largest next coefficient occur. The decoder’s optimal uniform lower coefficient lies between 9/20 and 4/5. |
+| What is typical on large blocks? | For D = 5ⁿ the Haar mean tends to 4/5 and the variance is asymptotic to 496/(5D⁵). Section 7 gives the exact variance and a two-site example with P = 29/36, above the limiting mean. |
 
-The paper gives the physical model and exactness condition in Section 1. It assumes no stabilizer-rank bound. The converse proofs also treat instruments whose success and failure maps are each completely stabilizer-preserving. Exactness extends to joint inputs supported on the symmetric subspace. A power of a mixed state generally falls outside that subspace.
+**Where the model matters.** The threshold and target restrictions need only a completely stabilizer-preserving success map. The one-site probability classification holds when both outcomes have this property. Section 5 shows how the classification fails if only positivity is imposed on the complementary effect. Exactness extends to joint inputs supported on the symmetric space. A tensor power of a mixed input generally falls outside it.
 
-The companion *Exact cubic phase concentration in prime dimension* has the same acceptance projector at dimension five after pooling the four nonzero outcomes. Each has probability P/4 on identical copies. The comparison in Section 1 uses the active shear and the positive Fourier gate. This package is self-contained.
+**Relation to the companion.** [Exact cubic phase concentration in prime dimension](https://github.com/macklpgr/quantum-concentration/blob/v2/prime-copies/paper/main.pdf) constructs a protocol for prescribed cubics at every prime p ≥ 5. At five, pooling the four nonzero scores gives this decoder’s acceptance projector. Each nonzero score has probability P/4 on identical copies. The companion already rules out four copies for prescribed cubics and other flat phase targets. Here we treat arbitrary fixed nonstabilizer targets and determine the one-site optimum. The paper is self-contained.
 
-**What Lean covers.** It verifies the exact amplitude and Born formulas, the **2/5** lower coefficient, both upper bounds and sharp slope 4, among other identities. The improved **9/20**, the second-order term, the converses, the two-site separation and the Haar law have written proofs. The one-site peak uses a finite integer certificate. See the [proof map](evidence/coverage.md).
+**What Lean covers.** Lean verifies the amplitude and Born formulas, the **2/5** lower coefficient, both upper bounds and sharp slope 4. The **9/20** guarantee, local expansion, converses, two-site separation, Haar mean and variance order have written proofs. The one-site peak uses an integer certificate. The exact variance and its leading constant use a finite count. See the [proof map](evidence/coverage.md).
 
 ## Reproduce the checks
 
@@ -29,6 +34,8 @@ python3 -I -B -S checks/run.py
 ```
 
 Compare with [finite check output](evidence/finite.txt). The [20-square certificate](checks/peak.py) runs on its own. A [second checker](checks/printed.py) reads the polynomials from the TeX, and the [adaptive example](checks/adaptive.py) checks the gain in three ways.
+
+The [Haar check](checks/haar.py) uses cyclic symmetry to speed up the count. The optional [C++ check](checks/haar_full.cpp) enumerates all 10! permutations directly. The [variance calculation](evidence/coverage.md#reading-the-haar-calculation) gives the histogram, closed form and reproduction steps.
 
 ### Lean
 
@@ -73,3 +80,7 @@ shasum -a 256 -c checksums.sha256
 ```
 
 OpenAI Codex developed the mathematics, manuscript, Lean sources and check programs and performed adversarial checks. Gemini reviewed selected arguments in an earlier version. This is a primarily AI-generated preprint. It has not been peer reviewed. No third-party code, preprints, dependency archives or compiled Lean objects are bundled.
+
+### Additional exact checks
+
+Run `python3 -I -B -S checks/near.py` to enumerate all 3,125 one-site words. For the two equal-modulus perturbations of opposite sign, the order-five-halves coefficients of the success probability are −1 and +1. The calculation tests these examples. The bound for every block size uses Cauchy–Schwarz in Section 3.
