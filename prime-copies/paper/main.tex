@@ -33,13 +33,18 @@
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \begin{document}
 \color{ink}
-\thispagestyle{first}
-\noindent{\footnotesize\sffamily\color{pine} MACK GRENFELL\hfill AI-GENERATED PREPRINT\hfill 16 DECEMBER 2026}\par
-\vspace{8pt}\hrule height .5pt\vspace{17pt}
-\noindent{\fontsize{24}{28}\selectfont\bfseries
-Exact cubic phase concentration\\in prime dimension\par}
-\vspace{14pt}
+\thispagestyle{plain}
+\begingroup
+\setlength{\parindent}{0pt}
+\renewcommand{\sfdefault}{lmss}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{182B36} Exact cubic phase concentration\\ in prime dimension\par}
+\vspace{5pt}
+{\color[HTML]{05665E}\large A uniform success bound and the number of copies required\par}
+\vspace{6pt}
+{\sffamily\color[HTML]{182B36}Mack Grenfell\hfill{\color[HTML]{42616C}\small 16 December 2026}\par}
+\endgroup\vspace{10pt}
 \noindent
+\begingroup\small\color[HTML]{182B36}\textbf{Abstract.}
 In prime dimension $p\ge5$, $p$ identical copies of an unknown
 pure nonstabilizer suffice to extract a prescribed cubic phase
 state by stabilizer operations. The success probability is bounded below
@@ -50,7 +55,7 @@ mean success on large Haar-random blocks. At $5,7,11$ it forces
 zero success everywhere. The proof at eleven uses a finite computation.
 The construction for all primes uses a cyclic permutation and a
 $p$-adic argument that separates the three cube classes when
-$p\equiv1\bmod3$.
+$p\equiv1\bmod3$.\par\endgroup
 
 \section{The concentration problem}
 Fix a prime $p\ge5$, put $F=\mathbb F_p$, $\omega=\exp(2\pi i/p)$
@@ -248,10 +253,10 @@ value. The ten nontrivial roots sum to $-1$, giving the numerator
 above. Pooling all ten sectors with the same final target gives
 $445/681\,472$. The accompanying notes derive the count in two ways.
 
-\paragraph{Disclosure.}
-OpenAI Codex contributed to the derivation, writing,
-verification code and adversarial review. Other AI systems
-reviewed earlier arguments. No claim of human peer review is made.
+\paragraph{Reproducibility.}
+The \href{https://github.com/macklpgr/quantum-concentration/tree/v2/prime-copies}{proof files and programs}
+include the two implementations of the search in Section~6,
+their counts and instructions for reproducing the calculations.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{.36em}

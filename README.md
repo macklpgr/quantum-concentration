@@ -1,6 +1,6 @@
 # Exact magic state concentration
 
-Mack Grenfell · 16 December 2026 · [Version 1](https://github.com/macklpgr/quantum-concentration/releases/tag/v1) · [BibTeX](papers.bib)
+Mack Grenfell · 16 December 2026 · [Version 2](https://github.com/macklpgr/quantum-concentration/releases/tag/v2) · [BibTeX](papers.bib)
 
 Suppose you have identical copies of an unknown pure quantum state. You want to use only stabilizer operations to extract a particular resource state. The protocol can fail, but whenever it signals success it must return exactly the state you chose in advance. How many copies do you need?
 

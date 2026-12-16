@@ -45,14 +45,18 @@
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
-\thispagestyle{empty}
-\noindent{\footnotesize\sffamily\color{accent} MACK GRENFELL\hfill AI-GENERATED PREPRINT\hfill 16 DECEMBER 2026}\par
-\vspace{8pt}
-{\noindent\fontsize{23}{26}\selectfont\bfseries\color{ink}
- Five copies suffice for exact magic state\\
- concentration in dimension five\par}
-\vspace{10pt}
+\thispagestyle{plain}
+\begingroup
+\setlength{\parindent}{0pt}
+\renewcommand{\sfdefault}{lmss}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{182B36} Five copies suffice for exact magic state\\ concentration in dimension five\par}
+\vspace{5pt}
+{\color[HTML]{05665E}\large The one-site optimum and a two-site counterexample\par}
+\vspace{6pt}
+{\sffamily\color[HTML]{182B36}Mack Grenfell\hfill{\color[HTML]{42616C}\small 16 December 2026}\par}
+\endgroup\vspace{10pt}
 \noindent
+\begingroup\small\color[HTML]{182B36}\textbf{Abstract.}
 Five identical copies of an unknown pure nonstabilizer on any number of
 five-level sites suffice to extract a fixed cubic phase state by stabilizer
 operations. The success probability lies between $9/20$ and $4$ times the
@@ -62,7 +66,7 @@ For one site we classify all possible success probabilities. They arise
 by choosing how often to retain each of 120 outcomes of one instrument.
 Keeping them all gives the pointwise optimum, with maximum $3/4$ and Haar
 mean $40/63$. On two sites, choosing the cyclic order of the copies after
-a measurement can already beat our decoder.
+a measurement can already beat our decoder.\par\endgroup
 
 \section{Results}
 Put $K=\F$, $\omega=e^{2\pi i/5}$, $V=K^n$ and $D=5^n$. Each copy is a unit
