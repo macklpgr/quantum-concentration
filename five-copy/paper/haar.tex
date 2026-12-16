@@ -1,0 +1,79 @@
+\section{Yield on a Haar-random block}\label{sec:haar}
+
+\begin{proposition}\label{prop:haar}
+For the circuit of Theorem~\ref{thm:five} on a Haar-random pure block,
+\[
+ \E P=\frac45\left(1-\frac{11D+49}{(D+2)(D+3)(D+4)}\right),
+ \qquad \operatorname{Var}P=\Theta(D^{-5}).
+\]
+In particular $D^2(4/5-P)\to44/5$ in mean square as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Write $G_{ij}=\delta_{ij}+i-j$ over $K$ for the matrix in
+\eqref{eq:shear}. Put $D^{\overline m}=D(D+1)\cdots(D+m-1)$.
+The Haar moment of order $m$ is the sum of copy permutations divided
+by $D^{\overline m}$. Thus
+\[
+ \E T=A(D)/D^{\overline 5},\qquad
+ A(D)=\sum_{\pi\in S_5} D^{\dim\ker(G-\pi)},
+\]
+where $\pi$ denotes its permutation matrix. Indeed a trace counts fixed
+basis words, with an independent linear system at each of the $n$ sites.
+
+\topic{Counting the first moment}
+For $c=\sum x_i$ and $l=\sum i x_i$ we need
+$x_{\pi(i)}-x_i=ic-l$. Suppose $\pi$ has $m\ge2$ cycles.
+Summing on each cycle yields $l=\beta c$, with $\beta$ the mean of
+its indices in $K$. If these means differ, $c=l=0$, and the $m$
+cycle constants satisfy two independent equations. The nullity is $m-2$.
+If all means coincide it is $m$. Indeed, for each $c$ the difference
+equations leave one constant per cycle. Impose $\sum x_i=c$, one
+independent equation. Then $\sum i x_i=\beta c$ follows for $c\ne0$
+by summing the differences of squares and using $\sum(i-\beta)^2=0$.
+For $c=0$ it follows by constancy on cycles.
+All $50$ permutations with exactly two cycles have equal means. With at least three
+cycles the only equal-mean cases fix one point and pair the other four
+by reflection about it, giving five of the $35$ permutations with three cycles.
+There are also ten transpositions and the identity.
+
+For a single cycle list its entries $d_0,\ldots,d_4$ in order.
+Set $s=\sum k d_k$. Summing the successive increments $d_k c-l$
+from an arbitrary starting value gives $\sum x_i=-sc$ and
+$\sum i x_i=-sl$, since $\sum d_k=\sum d_k^2=0$.
+Thus the nullity is three for $s=-1$ and one otherwise.
+Exactly five cycles have $s=-1$. Indeed their lists modulo common
+translation are the null vectors in $B$ with $z=-1$ in the coordinates
+of Lemma~\ref{lem:rigid}. For each $y$ there is one $t$.
+There are five lifts per vector and five starting positions per cycle.
+Consequently $A(D)=49D+60D^2+11D^3$, proving the mean.
+
+\topic{Fluctuations}
+For $\E T^2$ replace $G$ by $G\oplus G$ and $5$ by $10$ in the trace
+formula. Group permutations by the number $k$ of columns crossing from
+each block to the other. For $k=0$ the numerator contribution is $A(D)^2$.
+For $k=1$ it is $25A(D)^2/D$. Swapping the destinations of one column
+per block increases the rank of the difference matrix by exactly one.
+The remaining columns still span the old image since the columns in
+each block summed to zero. The new columns have opposite nonzero block
+sums and together add one dimension.
+
+All crossing permutations give rank at least five. For $k=1,2$ the
+uncrossed columns in each block include two cyclically consecutive
+indices. Those two columns of $G$ remain independent after subtracting
+any two unit columns. The entrywise ratios for columns $0,1$ are
+$4,1,2,4,3$, so even the three untouched rows preclude proportionality.
+A crossed column adds another dimension by its block sums.
+For $k=3,4$ projection onto the first block gives $k$ coordinate axes
+and, for $k=3$, at least one more dimension because an uncrossed column
+has at least four nonzero entries. An uncrossed second-block column
+is nonzero in the kernel of this projection. For $k=5$ the projection
+is surjective. Rank five occurs already for the exchange
+$(x,y)\mapsto(Ry,Rx)$ with $(Rx)_i=x_{-i}$, since $RGR=G^{-1}$.
+
+Hence the remaining $k\ge2$ terms sum to a polynomial of degree five
+with positive leading coefficient. Since
+$D^{\overline{10}}/(D^{\overline5})^2=1+25/D+O(D^{-2})$,
+the $k=0,1$ contributions together differ from $(\E T)^2$ by
+$O(D^{-6})$. This proves the variance assertion and the limit.
+\end{proof}

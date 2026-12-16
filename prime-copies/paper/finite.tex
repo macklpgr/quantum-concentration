@@ -1,0 +1,223 @@
+\section{The threshold at eleven}\label{sec:finite}
+
+At a few primes we can exclude every nonzero success map, including
+maps that might succeed only on entangled input blocks. The key is
+a finite-field test on subspaces of the \emph{copy} coordinates.
+Its size is independent of the number of sites.
+
+\begin{theorem}\label{thm:finite}
+Let $(p,k)$ be $(5,4),(7,6),(11,10)$ or $(13,10)$.
+At any fixed $n$, a protocol on at most $k$ copies exact for
+$C_\kappa$ on a set of positive Haar measure must have zero success
+probability everywhere. The cases $11$ and $13$ use a finite
+computation.
+\end{theorem}
+
+\noindent
+Thus eleven copies are necessary at eleven even for mere positivity.
+At thirteen the minimum lies between eleven and thirteen. The
+five-level companion proves a broader impossibility for arbitrary
+pure nonstabilizer targets. Its use of common Pauli directions
+motivates the choice of bases below.
+
+\subsection{A polynomial test on one set of copy coordinates}
+Write $h=p-1$. For $D\subset F^k$ a linear subspace of dimension $d$,
+call a symmetric homogeneous polynomial $f$ over $F$ in $k$ variables a
+\emph{witness} for $D$ if its degree is $dh$ and
+\[
+                         \sum_{x\in D} f(x)\ne0\quad\text{in }F.
+\]
+Every polynomial of degree below $dh$ sums to zero on $D$. Indeed,
+use linear coordinates on $D$ and note that a monomial survives
+summation only if every exponent is a positive multiple of $h$.
+Consequently the sum of a witness is unchanged on every translate.
+
+\begin{lemma}\label{lem:dual}
+If $B$ has a witness, then so does its dot-orthogonal complement.
+If $B=B'\cap\mathbf1^\perp$ has a witness, then so does $B'$.
+\end{lemma}
+\begin{proof}
+Write $r=\dim B$ and let $u_1,\ldots,u_r$ be a basis.
+Split a witness into sums of distinct monomials in permutation
+orbits. At least one orbit sum has nonzero sum on $B$.
+For a monomial $y^\alpha$ in this orbit, every $\alpha_j\le h$,
+since otherwise reduction by $y_j^p=y_j$ would lower the degree
+throughout the orbit. For the polynomial
+$R(X)=\prod_{i=1}^r(u_i\cdot X)^h$, multinomial expansion gives
+\[
+ \sum_{y\in B} y^\alpha =
+ (-1)^r\frac{\prod_j\alpha_j!}{(h!)^r}\,[X^\alpha]R(X).
+\]
+Indeed, writing $y=\sum_i t_i u_i$, the left side selects
+$\prod_i t_i^h$ with sign $(-1)^r$. The same arrays of exponents
+occur on the right, with row and column factorials interchanged.
+
+Now sum $X^{h\mathbf1-\alpha}$ against the indicator
+$\prod_i(1-(u_i\cdot X)^h)$ of $B^\perp$ over $F^k$.
+Only the term of total degree $kh$ with every exponent $h$ can
+survive. The result is $(-1)^{k+r}[X^\alpha]R$.
+Sum these identities over the chosen orbit. The factorial
+ratio is constant on it, and complementing exponents
+maps this orbit bijectively to another. Its orbit sum is the desired
+witness on $B^\perp$.
+
+For the second assertion, if $B'\ne B$, multiply a witness for $B$
+by $(\sum_j X_j)^h$. On the $p$ cosets indexed by coordinate sum
+this multiplies the total sum by $\sum_{t\in F}t^h=-1$.
+\end{proof}
+
+\subsection{From one set of coordinates to the whole input}
+Let $E=\mathbf1^\perp\subset F^k$. We claim that the following
+condition suffices for the impossibility in Theorem~\ref{thm:finite}.
+\begin{equation}\label{eq:criterion}
+ \text{Every totally dot-isotropic subspace of $E$ has a witness.}
+\end{equation}
+Here totally isotropic means that all pairwise dot products vanish,
+including self-products.
+
+Suppose a nonzero fine success map exists. For fewer than $k$ copies,
+tensor with computational bras on unused copies, preserving a nonzero
+map and the symmetric-image condition. We will choose a common product
+Clifford on the input copies for which the affine support $H'$ of
+Section~\ref{sec:orbits} has a nonzero sum against a polynomial
+invariant under permutations of the copies. This contradicts orbit
+divisibility. Common basis changes of the Choi input legs are allowed,
+since they precompose the map by the same transposed Clifford on
+each input.
+
+Start with the Choi stabilizer and consider the $k$ digits for the
+first site. For each of the $p+1$ Pauli directions $a$ in $F^2$ let
+\[
+ B'_a=\{u\in F^k:u\otimes a\text{ is a stabilizer label
+ supported on these digits}\},\qquad B_a=B'_a\cap E .
+\]
+Use any nonzero representative of $a$. Distinct directions give
+mutually dot-orthogonal subspaces $B_a$ by the symplectic bracket.
+From every $B_a$ that is not totally isotropic one can take a
+vector of nonzero self-product, by polarization. Such vectors
+are independent, so at most $k-1$ directions are excluded.
+Choose one of the others and rotate it to the diagonal Pauli.
+
+The projection of the support onto these digits is a translate
+of $D_1=(B'_a)^\perp$, since all linear constraints on the projected
+support are exactly the diagonal checks supported there. This also
+follows from the Lagrangian description in Section~\ref{sec:orbits}.
+Condition \eqref{eq:criterion} and Lemma~\ref{lem:dual} give a witness
+$f_1$ for $D_1$.
+
+Fix these digits to any supported word. The resulting nonzero
+slice is again a stabilizer. Repeat on the next site, obtaining
+$D_j,f_j$ for $1\le j\le n$. This selects one fixed list of bases
+along one path. No claim of exactness is made for a slice.
+Later changes of basis preserve every earlier prefix support
+because they are unitary on the remaining systems. In the final
+affine support $H'$, for \emph{every} supported prefix of length
+$j-1$, the allowed next words form a translate of $D_j$. Indeed
+the direction is the projection onto site $j$ of the direction
+of $H'$ with its first $j-1$ sites set to zero.
+
+Writing $x^{(j)}$ for the $k$ digits at site $j$, sum from the
+last site to the first. Translation invariance of the witness sums
+gives
+\[
+ \sum_{x\in H'} \prod_{j=1}^n f_j(x^{(j)})
+     =\prod_{j=1}^n\sum_{y\in D_j}f_j(y)\ne0 .
+\]
+The left side is zero by Section~\ref{sec:orbits}, proving the claim.
+
+\subsection{Verifying the criterion}\label{sec:search}
+Since $k<p$, $E$ is nondegenerate and $r=\dim B\le(k-1)/2$.
+At $r=0$ take the constant one. At $r=1$ take the power sum
+$S_h(y)=\sum_i y_i^h$, whose value is the Hamming weight on
+every nonzero word, between $1$ and $k<p$. More generally, let
+$b$ count the independent $r$-subsets of columns of a generator
+matrix for $B$. Then
+\begin{equation}\label{eq:bases}
+                  \sum_{y\in B} S_h(y)^r=(-1)^r r!\,b.
+\end{equation}
+In the expansion a dependent tuple of columns has fibers of
+cardinality divisible by $p$. An independent tuple gives all of
+$F^r$ once.
+
+This settles $k=4$. For $p=7,k=6$ only $r=2$ remains.
+Every nonzero word has weight at least three by the zero sum and
+zero norm constraints. If there are $N$ nonzero columns, at most
+$N-3$ lie on any one line. For $N\le4$ we have $1\le b\le6$.
+For $N=5$ we have $8\le b\le10$, and for $N=6$ we have
+$9\le b\le15$, by counting pairs on different lines.
+The only problem would be $b=14$, with a single parallel pair.
+A nonzero functional vanishing on this pair gives a word of weight
+four. Four nonzero squares in $F_7$ summing to zero must, up to
+common square scaling, be $1,1,1,4$ by listing the squares $1,2,4$.
+But three signs $\pm1$ and one $\pm2$ cannot sum to zero.
+
+For $p=11,13$ and $k=10$ we verify \eqref{eq:criterion} by finite
+enumeration at $r=2,3,4$. The following table gives the counts for
+the algorithm below. The last column counts failures to find a
+witness. The counts before it include redundant representatives.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $r$ & Matrices & $p\mid b$ & Minimum verified & Failures\\
+\midrule
+11&2&1\,041\,118&48\,814&48\,814&0\\
+11&3&44\,515\,395&5\,093\,439&2\,808\,577&0\\
+11&4&986\,538&105\,107&78\,071&0\\
+\addlinespace
+13&2&5\,814\,097&253\,405&253\,405&0\\
+13&3&307\,164\,839&12\,015\,403&9\,004\,498&0\\
+13&4&5\,064\,972&458\,322&236\,638&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Representatives.}
+Permuting columns preserves the test. Generate systematic matrices
+$[I_r\mid A]$ whose rows sum to zero and satisfy $AA^t=-I_r$.
+The following filters keep at least one representative of every
+space, up to permutations.
+
+Choose a minimum-weight first word $a$, normalized so its sorted
+entries are lexicographically least among its nonzero scalar
+multiples, using residues $0,\ldots,p-1$. It contains a $1$.
+The coordinates vanishing on $a$ have rank $r-1$ as functionals on
+$B$. Otherwise an independent word supported on the same positions as
+$a$ would let us cancel an entry. Thus $a$ can be the first
+systematic row. Among systematic forms with this first-row
+multiset, choose a lexicographically least tail $A$, read row by row.
+\begin{enumerate}
+\item The columns of $A$ are lexicographically ordered, as are
+its rows after the first. Otherwise permute tail columns or swap
+two later rows together with their pivot columns.
+\item Reject a newly added row of smaller weight than $a$.
+For the second full row $b_2$ check also every $b_2-ta$, $t\in F$.
+None can vanish since the two pivot columns make the rows independent.
+\end{enumerate}
+
+\paragraph{Reproduction.}
+Enumerate sorted first tails and append all permitted rows, applying
+these filters to each available prefix. With $d$ rows chosen,
+solve for a tail with sum $-1$ orthogonal to the earlier tails.
+These linear conditions have rank $d+1$ since the earlier tails
+have Gram matrix $-I_d$ and the all-ones tail has orthogonal
+residual of norm $k-r+d\ne0$. Loop over all but one of the free
+variables and solve the remaining quadratic for norm $-1$, including
+linear and constant cases. This gives the counts in the Matrices column.
+
+Discard matrices with $p\nmid b$ by \eqref{eq:bases}. Test that
+$a$ really has minimum weight by ranging over all projective words
+in $B$. For every remaining matrix, try the polynomials
+\[
+          \prod_{d\in\lambda} S_d(y),\qquad S_d(y)=\sum_i y_i^d,
+       \qquad \lambda\vdash rh,\quad 3\le d\le h .
+\]
+List the parts in decreasing order with repetitions, and try
+partitions in descending lexicographic order. Use one word per
+projective point and sum the values modulo $p$. The omitted
+factor $p-1$ is a unit. Stop at the first nonzero sum. In every
+case one of the first seven partitions suffices. The accompanying
+\texttt{checks/obstruction.cpp} implements these loops. This completes
+the computer-assisted proof of Theorem~\ref{thm:finite}.
+\hfill$\square$

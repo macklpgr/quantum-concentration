@@ -1,0 +1,213 @@
+\section{A uniform obstruction away from stabilizers}\label{sec:haar}
+
+\subsection{The scale at \texorpdfstring{$p$}{p} copies}
+For one fixed sector of our decoder we have
+\begin{align}
+ Q_n(\psi)&=\frac{p}{B}\,\delta+O_p(\delta^{3/2})
+                      &&(\delta\to0),\label{eq:slopeprob}\\
+ \mathbb E_{\rm Haar}\big[(Q_n(\psi)-1/B)^2\big]
+      &\le (2p)!\,p^{-n} .\label{eq:typical}
+\end{align}
+The first estimate, uniform in $n$, follows by using both triangle
+inequalities in \eqref{eq:tangent}. For the second, remove the
+identity term from \eqref{eq:effect}, square and average on $2p$
+copies. The normalized symmetric projector formula below gives
+one trace for each permutation of $2p$ letters. Each trace counts
+words fixed by a permutation times a direct sum of two nonidentity
+copy matrices. The latter has no weight-one column, so the product
+is never the identity. It fixes at most $p^{(2p-1)n}$ words.
+The normalization is at least $p^{2pn}$ and the absolute coefficient
+sum before the permutation average is at most one, as claimed.
+
+At stops with $\dim A=2$ we may accept any $c'=m_3(v)$ with
+$c'/6\in\kappa(F^\times)^3$. Use $t=sr$ with $c's^3=6\kappa$
+to give coefficient $\kappa$ in the new coordinate $r$.
+In fact these sectors have equal probability on every identical
+input. Permuting the copies by $i\mapsto ui$ multiplies $m_j$
+by $u^j$ by the chain rule, and fixes the input. Thus pooling
+multiplies $Q_n$, its linear coefficient and its limiting Haar
+mean by $|(F^\times)^3|$. The other two classes when $p\equiv1\bmod3$
+are unnecessary for the prescribed target.
+
+\subsection{A bound for exact and approximate outputs}
+
+The local obstruction \eqref{eq:quadratic} uses inputs near a
+stabilizer. We now allow a fixed positive distance from all
+stabilizers. The following argument adapts the adaptive prediction
+method for qubits in \cite[Lemma 4 and \S5, pp.~4--7]{eight}.
+The prime-to-$p$ order of each copy permutation lets us control
+the growth of its cyclic span. Averaging squared overlaps avoids
+selecting a single large overlap at each success leaf.
+
+\newpage
+\begin{theorem}\label{thm:haar}
+Let $1\le k<p$, $M=p^n$, and
+$L_k=k!-1+(\sqrt p-1)\binom k2$. For any stabilizer protocol
+on $k$ identical copies, let $\eta_\psi$ be its unnormalized
+success output on one site and $P(\psi)=\tr\eta_\psi$.
+Fix a pure nonstabilizer $\phi$ on that site and write
+$f=F_{\rm stab}(\phi)$. For Haar-random pure input blocks,
+\begin{align}
+ \mathbb E P(\psi)&\le \frac{L_k^2}{2(\sqrt p-1)M}
+           &&\text{if exact for $\phi$},\label{eq:exacthaar}\\
+ \mathbb E\big[\langle\phi,\eta_\psi\phi\rangle-f P(\psi)\big]
+ &\le \frac{1-2f+pf^2}{4(pf-1)}\frac{L_k^2}{M}
+           &&\text{without exactness}.\label{eq:robust}
+\end{align}
+In particular, on the promise $\delta\ge b$ for any fixed
+$0<b<1$, no positive success floor uniform in $n$ is possible
+even if one asks only for conditional squared fidelity at least
+$f+\epsilon$ with a fixed $\epsilon>0$.
+\end{theorem}
+
+\begin{proof}
+Work at a fixed seed in a truncated tree as in
+Section~\ref{sec:orbits}. The bounds are uniform. For
+\eqref{eq:robust} pass to the limit on its two nonnegative
+terms separately. Put $m=kn$ and compare the maximally mixed
+input $I/p^m$ with the Haar average
+\[
+  \Omega=\frac1{D}\sum_{g\in S_k}U_g,\qquad
+  D=M(M+1)\cdots(M+k-1).
+\]
+This is the normalized symmetric projector, by unitary
+invariance or the complex Gaussian moment formula.
+
+\paragraph{The branch description.}
+At any node with nonzero map $K$ in the refined tree, $K$ is a scalar
+multiple of a Clifford isometry between stabilizer codes, zero off
+its input code. Its effect is $K^*K=\lambda P_H$ for $\lambda>0$,
+where the input code projector $P_H$ uses an isotropic space $H$ of
+Weyl labels and a linear eigencharacter $\sigma$ on $H$.
+Under the maximally mixed law the node has probability
+$\lambda p^{-\dim H}$.
+
+Here is the induction. Appending stabilizers and applying Cliffords
+have the asserted form. A measurement commuting with the current
+output stabilizers reads a logical Pauli or is determined. In the
+former case, decoding the two codes pulls the observable back to a
+fresh input label $x$, so $H$ grows by that label. Conditional on
+this history, $\sigma(x)$ is uniform for the maximally mixed law,
+since the $p$ subcodes have equal ranks. A measurement not commuting
+with the output stabilizers leaves the input code unchanged. Choose
+one noncommuting stabilizer generator and carry the pair, after
+rescaling, to $Z,X$ on one qudit. Clear the other generators on
+this pair by generator changes. The measurement takes a fixed
+computational state to a Fourier state times a scalar of modulus
+$p^{-1/2}$ and leaves the logical factors untouched. This proves
+the induction, including discards refined to measurements.
+
+\paragraph{Overlaps at a leaf.}
+After discards are refined, a nonzero output code is either
+a stabilizer ray or the full qudit. In the latter case
+$\dim H=m-1$, $KK^*=\lambda I$ and
+\[
+ B_g=\lambda^{-1}KU_gK^*,\qquad
+ Y=\sum_g B_g=I+\sum_{g\ne I}B_g.
+\]
+The leaf contributes $\lambda Y/D$ to the mean success output.
+Dividing by its maximally mixed probability $\lambda p^{1-m}$
+gives $p^mY/(pD)$ with $p^m/D\le1$.
+
+Let $h_g=\dim(H+gH)-\dim H$. The Hilbert--Schmidt norm satisfies
+\begin{equation}\label{eq:overlap}
+ \|B_g\|_{\rm HS}^2=\tr(P_H U_gP_H U_g^*)
+                    =\chi_g p^{1-h_g},
+\end{equation}
+where $\chi_g$ is one if $\sigma(gu)=\sigma(u)$ whenever
+$u,gu\in H$, and zero otherwise. Indeed, expand the two
+projectors in Weyls. Only the intersection of $H$ and $gH$
+contributes and the resulting character sum vanishes unless
+the characters agree there.
+
+\paragraph{Forced outcomes.}
+Fix $g\ne I$ in advance and follow the steps adding a label $x$.
+Write $H$ for the current space just before the step and
+$h=\dim(H+gH)-\dim H$ for its excess.
+Count a growth step if $x,gx$ are independent modulo $H+gH$.
+Count a prediction step if there is a relation
+\[
+ \alpha x+\beta gx=z+gw,\qquad z,w\in H,\qquad \alpha+\beta\ne0 .
+\]
+Decide whether to predict and choose a witnessing relation before
+seeing the fresh outcome.
+On a leaf with $\chi_g=1$, the identity
+$g(\beta x-w)=z-\alpha x$ forces
+$(\alpha+\beta)\sigma(x)=\sigma(z)+\sigma(w)$.
+Thus a prediction step must guess a fresh uniform symbol correctly.
+Let $N_g,N_f,N_-$ count growth steps, predictions and decreases
+of the current excess $h$, respectively. Growth increases $h$ by
+one. A decrease occurs when $x,gx\in H+gH$, is by one and is a
+prediction. Thus $h_g=N_g-N_-$ at the leaf.
+
+Let $q$ be the order of $g$ and
+$T=I-q^{-1}\sum_{j=0}^{q-1} g^j$. This is defined since $k<p$.
+On copy coordinates $T$ is a self-adjoint projection onto
+$\operatorname{im}(g-I)$ of rank $r\ge1$. Extend it to labels as
+before. Write $A(H)=\sum_j g^j H$. At a step with neither growth nor prediction a
+dependence exists and its coefficient sum must be zero. Thus
+$(g-I)x\in H+gH$ and, by telescoping, $Tx\in A(H)$. Since $T^2=T$
+and $A(H)$ is invariant, this step adds nothing to $T A(H)$.
+A decrease step also adds nothing, since already $x\in H+gH$.
+Each remaining step adds at most $r$ dimensions. Indeed the new span
+comes from the single orbit $g^jTx$, and the characteristic
+polynomial of $g$ on the $r$-dimensional copy space $\im T$
+annihilates $g$ there even after tensoring with the label space.
+
+The kernel of $T$ on labels is symplectically nondegenerate of
+dimension $2n(k-r)$ because the projection on copy coordinates
+is self-adjoint. Therefore $\dim(H\cap\ker T)\le n(k-r)$ and at a full-output leaf
+\[
+ nr-1\le\dim TH\le\dim T A(H)
+     \le r(N_g+N_f-N_-)=r(h_g+N_f).
+\]
+In particular $h_g+N_f\ge n-\mathbf1_{\{r=1\}}$ by integrality.
+Rank $r=1$ occurs exactly for transpositions.
+
+\paragraph{Averaging over the tree.}
+For the fixed $g$, under the maximally mixed law the process
+$p^{N_f}\mathbf1_{\{\text{all predictions so far correct}\}}$
+is a martingale starting at one. Indeed a prediction, chosen
+before the fresh reading, is correct with conditional probability
+$1/p$. Stop the process at the leaves. Make $B_g$ zero outside
+the full-output success leaves. The preceding inequality and
+\eqref{eq:overlap} imply
+\[
+ \mathbb E_{\rm mix}\|B_g\|_{\rm HS}^2\le
+ p^{1-n+\mathbf1_{\{r=1\}}},\qquad
+ \mathbb E_{\rm mix}\left\|\sum_{g\ne I}B_g\right\|_{\rm HS}^2
+     \le p L_k^2/M .
+\]
+The second estimate is the triangle inequality in the space of
+square-integrable matrices. It includes $k=1$, when the sum is empty.
+
+\paragraph{Converting overlap into success.}
+In the exact case a rank-one code leaf contributes zero.
+On a full-output success leaf $Y=s|\phi\rangle\langle\phi|$
+for some $s\ge0$, so
+\[
+    \|Y-I\|_{\rm HS}^2=s^2-2s+p\ge2(\sqrt p-1)s.
+\]
+The Haar probability at that leaf is at most its mixed
+probability times $s/p$. Averaging proves \eqref{eq:exacthaar}.
+
+In general take $A=|\phi\rangle\langle\phi|-fI$.
+A rank-one code contributes nonpositively to the expectation
+of this observable. We have $z=pf-1>0$, since a pure state
+cannot have uniform probabilities in every Pauli basis by
+Weyl orthogonality. On a full-output leaf,
+\[
+ \tr(AY)\le -z+\|A\|_{\rm HS}\|Y-I\|_{\rm HS}
+       \le\frac{\|A\|_{\rm HS}^2}{4z}\|Y-I\|_{\rm HS}^2 .
+\]
+Using the positive upper bound and $\|A\|_{\rm HS}^2=1-2f+pf^2$
+gives \eqref{eq:robust}.
+
+Finally, the Haar probability of $\delta<b$ is at most
+$p^{2n^2+n} b^{M-1}$ by counting lists of $n$ signed generators
+and using the one-coordinate Haar tail. This tends to zero.
+On the promised set a fixed fidelity margin and a positive
+success floor would give a fixed positive lower bound on the
+integrand in \eqref{eq:robust}. Off the set it is at least $-1$.
+This contradicts \eqref{eq:robust} as $n$ grows.
+\end{proof}

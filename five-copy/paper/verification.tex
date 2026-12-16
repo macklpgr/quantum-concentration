@@ -1,0 +1,22 @@
+\section*{Verification and contributions}
+The accompanying Lean 4 proof covers the amplitude factorization in
+\eqref{eq:amplitude} with its common scalar omitted, the Born sum with
+denominator $125D^2$, the cubic's squared norm and nonstabilizer property,
+rejection of stabilizers, \eqref{eq:bits}, both upper bounds in
+\eqref{eq:bounds} and sharpness of the slope $4$. It proves the lower
+bound with coefficient $2/5$. The stronger $9/20$ uses the hand estimate
+on noncommuting lines in Section~\ref{sec:bounds}. For the upper slope
+Lean uses a tight frame of Weyl translates. A separate weaker estimate
+in the sources uses \cite[Prop.~3, Eq.~(8)]{hz}.
+
+Lean checks the matrix cube in Section~1, the field identity
+$h=-3\kappa\iff -2h=\kappa$ and the $P/4$ share on identical copies.
+The Fourier sign, comparison of effects, gate implementation,
+expansion \eqref{eq:second}, Theorems~\ref{thm:lower}--\ref{thm:adapt} and Haar argument are proved by
+hand. Exact programs check finite calculations including the two-site
+gain and the phase-point witnesses. Proposition~\ref{prop:peak} uses a
+finite integer coefficient comparison as part of its proof.
+
+OpenAI Codex developed the mathematics, manuscript, Lean proofs and
+verification programs and performed additional adversarial checks.
+Gemini reviewed selected arguments in an earlier version.

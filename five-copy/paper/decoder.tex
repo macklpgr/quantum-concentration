@@ -1,0 +1,149 @@
+\section{A coherent coordinate on a line}\label{sec:decoder}
+
+Index the copies by $i=0,\ldots,4$. We identify an affine line and
+keep its coordinate coherent. Cycling the copies advances that coordinate
+by one. A Pauli readout makes each step contribute a quadratic phase,
+whose discrete integral is cubic.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Operation & New classical data & Coherent registers\\
+\midrule
+Change basis and read two words & $c,a$ & $r,b,z$\\
+Measure the line and choose an origin & $r_0,b_0$ & $y,z$\\
+Change $z$ to $w$ and read a Pauli & $j$ & $y,w$\\
+Correct the phase and discard $w$ & --- & $t$ in state $M_5$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\topic{Change of basis}
+Replace the five computational words $x_i\in V$ by their Newton coefficients,
+\[
+ x_i=u+i v+\binom{i}{2}z+\binom{i}{3}r+\binom{i}{4}c.
+\]
+This is invertible by triangularity. Write
+$\Phi(u,v,z,r,c)=\prod_i\psi(x_i)$. Pascal's identity, including
+$\binom5j=0$ in $K$ for $1\le j\le4$, gives
+\[
+ \Phi(u+v,v+z,z+r,r+c,c)=\Phi(u,v,z,r,c).
+\]
+Apply positive Fourier transforms to $u,v$. The amplitude is
+$D^{-1}f(c,r,z,a,b)$, where
+\[
+ f(c,r,z,a,b)=\sum_{u,v\in V}\omega^{a\cdot u+b\cdot v}\Phi(u,v,z,r,c).
+\]
+Substitution of $u+v,v+z$ on the left gives the cycle identity
+\begin{equation}\label{eq:cycle}
+ f(c,r+c,z+r,a,b-a)=\omega^{(b-a)\cdot z} f(c,r,z,a,b).
+\end{equation}
+
+\topic{Line measurement}
+Measure $c,a$ and reject if $S=(c,-a)=0$. Otherwise express $(r,b)$
+in a basis starting with $S$. Measure all but the first digit. The
+remaining digit $y\in K$ is coherent on the line
+\[
+ (r,b)=(r_0,b_0)+y(c,-a).
+\]
+For the normalization used below, choose an origin uniformly on that line.
+Starting with the origin from the measured digits, measure a fresh uniform
+ququint $e$, move the origin by $eS$ and translate the retained digit by
+$-e$. Accept precisely when
+\begin{equation}\label{eq:score}
+ h=a\cdot r_0+a\cdot c+b_0\cdot c\ne0 .
+\end{equation}
+The same score results from using $(r,b)$ because the terms in $y$
+cancel. In particular the decision uses only classical data. Every
+subsequent outcome is retained.
+
+\topic{The Pauli readout}
+Set $w=z-y r_0$ and apply the phase with exponent $-y(b_0-a)\cdot w$.
+Suppressing common factors, write the work vector at $y$ as
+\[
+ g_y(w)=\omega^{-y(b_0-a)\cdot w}
+ f(c,r_0+yc,w+y r_0,a,b_0-ya).
+\]
+With $\ell=(b_0-a)\cdot(r_0-c)$ the cycle becomes
+\begin{equation}\label{eq:recurrence}
+ g_{y+1}=\omega^{-hy^2+\ell y}W(S)^y g_y .
+\end{equation}
+Indeed \eqref{eq:cycle} moves $w$ to $w+yc$. The exponent changes by
+\begin{align*}
+ &(b_0-a-ya)\cdot(w+y r_0)
+ -(y+1)(b_0-a)\cdot(w+yc)+y(b_0-a)\cdot w\\
+ &\hspace{8em}=-hy^2+\ell y-ya\cdot w-3y^2 a\cdot c .
+\end{align*}
+The last two terms give exactly the Weyl phase on $\ket w$.
+
+Measure $W(S)$ with eigenvalue $\omega^j$. Its projector is
+$\Pi_j=5^{-1}\sum_{s\in K}\omega^{js}W(S)^{-s}$. Use a uniform
+control $s$, apply the controlled Weyl $W(S)^{-s}$, then Fourier
+transform the control with positive sign and read $j$. The controlled
+action is Clifford since it sends $w$ to $w-sc$ with phase exponent
+$s a\cdot w-3s^2 a\cdot c$. In output coordinates this gives
+\begin{equation}\label{eq:projection}
+ B_{j,y}(w):=5(\Pi_jg_y)(w)
+   =\sum_s\omega^{js+s a\cdot w+3s^2a\cdot c}g_y(w+sc).
+\end{equation}
+Since $\Pi_jW(S)^y=\omega^{jy}\Pi_j$, setting $m=\ell+j$ yields
+\[
+ B_{j,y+1}=\omega^{-hy^2+m y}B_{j,y}.
+\]
+This vector identity holds on degenerate eigenspaces and on zero branches.
+
+\topic{Correction}
+The polynomial
+\[
+ R(y)=d y^3+Q(y),\qquad d=-2h,\qquad
+ Q(y)=(3h+3m)y^2-(h+3m)y
+\]
+satisfies $R(0)=0$ and $R(y+1)-R(y)=-hy^2+m y$ in $K$.
+Thus $B_{j,y}=\omega^{R(y)}B_{j,0}$. Remove $Q$ by a diagonal
+Clifford and relabel $\ket y\mapsto\ket{d^{-1}y}$.
+On success $d^4=1$, so the amplitude at output $t$ and work word $w$ on this record is
+\begin{equation}\label{eq:amplitude}
+ \frac{\omega^{-Q(dt)}B_{j,dt}(w)}{5\sqrt5 D}
+   =\frac{\omega^{t^3}B_{j,0}(w)}{5\sqrt5 D}.
+\end{equation}
+The factors $D^{-1},5^{-1/2},5^{-1}$ come respectively from the two
+block Fourier transforms, the random origin and the Pauli projector.
+A nonzero record therefore splits off exactly $M_5$, even before the
+work register is discarded.
+
+Every operation takes linearly many elementary gates or fewer. The
+Newton transform acts separately at each site. For the line measurement
+use a nonzero pivot of $S$, rescale that digit and subtract its multiples
+from the others. The work translations, bilinear phases and controlled
+Weyl each require only a constant number of gates per site. A fixed
+origin would save one ancillary readout.
+
+\topic{The probability}
+Since the event depends only on the measured line and $c,a$,
+\begin{equation}\label{eq:mass}
+ P(\psi)=D^{-2}\sum_{c,r,z,a,b:\ a\cdot r+a\cdot c+b\cdot c\ne0}
+             |f(c,r,z,a,b)|^2.
+\end{equation}
+The full readout here is a device for computing a probability. Performing
+it in the circuit would destroy coherence. To check \eqref{eq:mass}
+directly from \eqref{eq:amplitude}, sum over $t$ by the substitution
+$y=dt$, then use $\sum_j|B_{j,y}(w)|^2=5\sum_s|g_y(w+sc)|^2$.
+For each $s,y$ the change
+$(r_0,w,b_0)\mapsto(r_0+yc,w+sc+y r_0,b_0-ya)$
+is a bijection preserving the score. The $25$ choices of $s,y$ and
+the factor $5$ cancel the $125$ in the squared denominator.
+
+\topic{An input with two symbols}
+For $\psi=\alpha\ket0+\beta\ket1$ on one site the probability is
+\begin{equation}\label{eq:bits}
+ P(\psi)=\tfrac45(1-|\alpha|^{10}-|\beta|^{10}).
+\end{equation}
+Indeed $c=\sum_i x_i$ vanishes only on constant binary words, which
+also have $r=0$. For $c\ne0$ there is at most one binary word with given
+$c,r,z$. Two would differ by an affine function of $i$. A nonzero slope
+would take all five values and a nonzero constant would force both words
+constant. Thus $a,b$ are uniform on each occurring $c\ne0,r,z$ and
+the score is uniform as well. Equal weights give $P=3/4$.
+An affine permutation takes any two distinct symbols to $0,1$. Taking $|\beta|^2\to0$ gives $P/(1-F)\to4$, since $\ket0$ is then
+the nearest stabilizer by finiteness.

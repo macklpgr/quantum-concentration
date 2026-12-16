@@ -1,0 +1,238 @@
+\section{Uniform success estimates}\label{sec:bounds}
+
+Sample the full labels with probabilities $D^{-2}|f|^2$ for the purpose
+of \eqref{eq:mass}. Put
+\[
+ S=(c,-a),\qquad H=(-r-c,-b),\qquad
+ A_u=\langle\psi,W(u)\psi\rangle,\qquad x_u=|A_u|.
+\]
+Then $h=[S,H]$. The joint character identity is
+\begin{equation}\label{eq:joint}
+ \E\,\omega^{[u,S]+[v,H]}=\prod_{i\in K} A_{u+i v}.
+\end{equation}
+In fact the initial change of basis diagonalizes
+$\bigotimes_i W(u+i v)$. The Newton coordinates give
+$\sum_i X_i=c$ and $\sum_i i X_i=-r-c$ for the five input
+words $X_i$.
+The midpoint phases cancel by $\sum_i 1=\sum_i i=\sum_i i^2=0$
+in $K$. The shifts on the first two Newton coordinates contribute
+$a\cdot u_q+b\cdot v_q$ after Fourier transformation. This gives the
+displayed exponent before taking the expectation.
+
+In particular the score law is invariant under applying a common
+Clifford to all copies. Indeed on Weyls such a unitary induces a
+symplectic linear map and an additive phase exponent, by the Weyl
+multiplication rule. The phase exponents sum to zero in the product,
+so both labels undergo the same symplectic change of coordinates.
+
+\topic{One real moment}
+Expand the indicator $S=s$ in symplectic characters and set $v=ks$
+in \eqref{eq:joint}. For every $k\ne0$ this gives the same number
+\begin{equation}\label{eq:moment}
+ T=\E\,\omega^{kh}
+ =D^{-2}\sum_{s,u\in E}\omega^{-[u,s]}\prod_{i\in K} A_{u+i k s},
+ \qquad P=\tfrac45(1-T).
+\end{equation}
+Independence of $k$ follows by permuting $i$. Hence $T$ is real, and
+the formula for $P$ is Fourier inversion at zero.
+
+\subsection{Upper bounds and the sharp slope}
+
+By invariance we may send a nearest stabilizer to the zero word and
+write $\psi=\sqrt F\ket0+\sqrt\delta\,\varphi$ up to global phase,
+where $\delta=1-F$ and $\varphi$ is a unit vector orthogonal to $\ket0$.
+In $\Psi=\psi^{\otimes5}$ let $\Psi_j$ be the part with exactly $j$
+nonzero words. Then $q_j=\|\Psi_j\|^2=\binom5j F^{5-j}\delta^j$.
+By \eqref{eq:mass} the success effect is a diagonal projection
+in the transformed basis. It annihilates the all-zero input word.
+Hence $P\le1-q_0$.
+
+Pulling the phase $\omega^h$ back through the Fourier transforms translates
+$u,v$ by $r+c,c$ respectively. Thus $T=\langle\Psi,U\Psi\rangle$ for
+the basis permutation
+\begin{equation}\label{eq:shear}
+ (Ux)_i=x_i+i\sum_j x_j-\sum_j j x_j .
+\end{equation}
+Here and below we identify a basis permutation with its action on words.
+The added term leaves both sums unchanged, so the inverse subtracts it.
+Both $U$ and $U^{-1}$ take a word with a single nonzero entry to one
+with all five entries nonzero. In column $j$ the diagonal is $1$
+and the other entries are $\pm(i-j)$. They fix the zero word. Thus
+with $Y=\sum_{j=2}^5\Psi_j$, Cauchy--Schwarz gives
+\[
+ T\ge q_0-\|Y\|^2-2\sqrt{q_1q_5}
+ \ge q_0-\sum_{j=2}^5(j-1)q_j=1-5\delta.
+\]
+The second inequality uses $2\sqrt{q_1q_5}=2\sqrt5 F^2\delta^3\le q_3$.
+This proves $P\le4\delta$, sharp by \eqref{eq:bits}.
+
+\topic{The second-order term}
+In these same coordinates put $p_v=|\varphi(v)|^2$ and
+$R=\sum_{v\ne0}p_v p_{2v}$. Uniformly in $n$ as $\delta\to0$,
+\begin{equation}\label{eq:second}
+ P=4\delta-(8+4R)\delta^2+O(\delta^{5/2}),\qquad 0\le R\le1/4 .
+\end{equation}
+To see this, only $\langle\Psi_2,U\Psi_2\rangle$ needs to be added
+to $q_0$ in $T$ to this order. The other terms are bounded by
+$\sqrt{q_jq_k}$ with $j+k\ge5$, using the weight-one property above.
+By cyclic translation take a weight-two word supported at $0,s$,
+with entries $v,w\ne0$. Away from these positions the shear adds
+$i(v+w)-sw$, zero at most once. To retain weight two we need
+$v-sw=w+sv=0$. Thus $s^2=-1$ and we may orient the pair with $s=2$.
+Now $w=-2v$ and the output has $w,v$ at $1,3$. The product of the
+two amplitudes is unchanged. The five possible pairs therefore give
+$5F^3\delta^2 R$, since $-2=2^{-1}$ in $K$. Expanding $F^5$ proves
+\eqref{eq:second}. Multiplication by $2$ partitions nonzero labels into
+four-cycles. On each, the edge sum is the product of the two alternating
+mass sums, at most one quarter of the squared cycle mass. The two
+endpoints are attained by $\varphi=\ket v$ and
+$\varphi=(\ket v+\ket{2v})/\sqrt2$, respectively.
+
+\subsection{Lower bound from pairs of Weyl directions}
+
+Weyl orthogonality applied to $\rho=\ket\psi\bra\psi$ gives
+$\sum_{u\in E}x_u^2=D$. Put
+\[
+ \mu(u)=x_u^2/D,\qquad b_u=(x_u^2+x_{2u}^2)/2 .
+\]
+The function $b_u$ is constant on each punctured line, since
+$A_{-u}=\overline{A_u}$. A second use of the Weyl basis gives
+\[
+ \sum_u\mu(u)\omega^{[v,u]}=\tr(\rho W(v)\rho W(v)^\dagger)=x_v^2,
+ \qquad
+ \Pr_{u\sim\mu}([u,v]=0)=\frac{1+4b_v}{5}.
+\]
+Indeed conjugation multiplies the Weyl coefficient at $u$ by
+$\omega^{[v,u]}$. The last identity averages over multiples of $v$.
+
+The useful distinction in the product in \eqref{eq:moment} is whether
+the affine line $u+i s$ consists of commuting labels. On the other
+lines a five-cycle bounds the mean square.
+
+\begin{lemma}\label{lem:average}
+Put $d(x)=1/2+2x^2$ and $\eta(x)=x/d(x)^3$. Then
+\[
+ T\le\sum_v\mu(v)\,
+          \frac{(1+4b_v)x_v+(1-b_v)\eta(x_v)}5 .
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:moment} change $ks$ to a new variable $s$ and average over
+the four nonzero multipliers before applying the triangle inequality.
+The phase averages to $1$ if $[u,s]=0$ and to $-1/4$ otherwise.
+Write $x_i=x_{u+i s}$.
+
+If $[u,s]\ne0$, order the eigenspaces of $W(s)$ cyclically so that
+$W(u)$ advances them by one. Let $\psi_j$ be the corresponding
+projections and $p_j=\|\psi_j\|^2$. Up to phase $A_{u+i s}$ is the
+expectation of $W(u)W(s)^i$. Parseval gives
+\[
+ \tfrac15\sum_i x_i^2
+ =\sum_j|\langle\psi_{j+1},W(u)\psi_j\rangle|^2
+ \le\sum_j p_jp_{j+1}\le\tfrac14 .
+\]
+The last step is the five-cycle case of Motzkin--Straus \cite[Thm.~1]{ms}. Move the masses of two nonadjacent occupied vertices
+of the five-cycle to one with maximal neighbor sum. This cannot
+decrease the edge sum. Repeating leaves at most two adjacent vertices.
+
+Thus $\prod_i d(x_i)\le1$ by arithmetic--geometric means. Consequently
+\[
+ \prod_i x_i\le\tfrac15\sum_i x_i^2 x_{i+1}^2 \eta(x_{i+1}),
+\]
+since the geometric mean on the right is
+$\prod_i x_i/(\prod_i d(x_i))^{3/5}$. For $[u,s]=0$ use the same
+inequality with $\eta(x)$ replaced by $x$, again by arithmetic--geometric
+means. Each adjacent pair ranges bijectively over $E^2$ with bracket
+$[u,s]$. The two squared factors supply the two $\mu$ weights.
+For second label $v$ the first commutes with probability $(1+4b_v)/5$.
+The complementary probability times $1/4$ is $(1-b_v)/5$.
+\end{proof}
+
+We use the large commuting set method from stabilizer testing
+\cite[Lem.~3.10 and Thm.~3.11, pp.~22--23]{gnw}, \cite[Lem.~67, p.~35]{adis}.
+Grouping all powers of a Weyl gives a useful threshold here.
+
+\begin{lemma}\label{lem:collision}
+If $b_v,b_w>3/7$, then $[v,w]=0$.
+\end{lemma}
+\begin{proof}
+Suppose they do not commute. Relabel eigenvalues so $W(w)$ advances
+the five eigenspaces of $W(v)$ by one. Let $p_i$ be their probabilities,
+$C=\sum_i p_i^2=(1+4b_v)/5>19/35$ by Parseval.
+For any eigenprojectors $P_0,Q_0$ of these two Weyls,
+$P_0 Q_0 P_0=P_0/5$ since all nonidentity powers of $W(w)$
+shift the eigenspaces. Hence the sum of the largest outcome probabilities
+in the two measurements is at most $1+1/\sqrt5$. Indeed the norm of
+$P_0+Q_0$ is bounded by this value, by applying the block Gram matrix
+of $(f,g)\mapsto f+g$ on the two ranges and $\|P_0Q_0\|=1/\sqrt5$.
+Swap $v,w$ if needed and translate the indices so that
+\[
+ 1/2<C\le p_0=\max_i p_i\le(1+1/\sqrt5)/2,\qquad
+ r=p_0(1-p_0)\ge1/5.
+\]
+For $j=1,2$, Cauchy--Schwarz gives
+$x_{jw}\le\sum_i\sqrt{p_i p_{i+j}}$. Split each sum into the two
+terms involving $0$ and the three remaining terms. In the Euclidean
+norm of this pair of sums the first parts contribute at most
+$\sqrt{2r}$. The squared norm of the remaining pair is at most three
+times the sum of $p_i p_k$ over unordered pairs of nonzero indices,
+each occurring once. Dividing the norm bound by $\sqrt2$ gives
+\[
+ \sqrt{b_w}\le\sqrt r+\tfrac{\sqrt3}{2}\sqrt{1-2r-C}
+ \le \sqrt{1/5}+\sqrt{3/70}<\sqrt{3/7}.
+\]
+For the second inequality use $C\ge19/35$ and note that the middle
+expression decreases for $r\ge1/5$ by differentiation. This contradicts
+the hypothesis.
+\end{proof}
+
+The factor multiplying $\mu(v)$ in Lemma~\ref{lem:average} is at most
+one, since $x_v\le1$ and $\eta(x)\le8x/(1+12x^2)\le2/\sqrt3$ for $x\ge0$.
+
+\begin{lemma}\label{lem:small}
+On a punctured line with $b=b_v\le3/7$ the contribution to
+Lemma~\ref{lem:average} is at most $7/16$ of its $\mu$-mass.
+\end{lemma}
+\begin{proof}
+For $b\le1/8$ we have $x_v\le1/2$ and the factor is at most
+$3/20+2/(5\sqrt3)<7/16$. Otherwise write $x_v^2,x_{2v}^2=b\pm e$
+in either order, $e\ge0$. Using the probabilities $p_i$ for $W(v)$,
+\[
+ e\le \tfrac{\sqrt5}{4}(1-C)=(1-b)/\sqrt5 ,
+\]
+since the cosines in the two squared Fourier coefficients differ by
+$\sqrt5/2$ off the diagonal. Put $H=(b+e)^{3/2}+(b-e)^{3/2}$.
+As $d(x)-2x=2(x-1/2)^2$, we have $x^2 \eta(x)\le1/8$. The
+$\mu$-weighted average of the factor on this line is at most
+\[
+ \frac{(1+4b)H+(1-b)/4}{10b}.
+\]
+For this to be at most $7/16$ it suffices that
+\begin{equation}\label{eq:scalar}
+ H\le\frac{37b/8-1/4}{1+4b}.
+\end{equation}
+The right side is concave. On $[1/8,1/3]$ bound $H$ by $(2b)^{3/2}$.
+On $[1/3,3/7]$ increase $e$ to $(1-b)/\sqrt5\le b$. Both upper
+bounds are convex in $b$, so the endpoints suffice. At $1/8$ and $1/3$
+use $1/8<7/32$ and $(2/3)^{3/2}<31/56$. At $3/7$ the square of the
+upper bound is
+\[
+ \frac{6(9+48/5)+2(29/5)^{3/2}}{343}
+ <\frac{6(9+48/5)+28}{343}<\left(\frac{97}{152}\right)^2 .\qedhere
+\]
+\end{proof}
+
+Extend the span of the labels in Lemma~\ref{lem:collision} with
+$b_v>3/7$ to a Lagrangian $L$ by adjoining orthogonal vectors.
+For $p_\lambda=\langle\psi,P_{L,\lambda}\psi\rangle$,
+\[
+ \mu(L)=D^{-1}\sum_{v\in L}x_v^2
+       =\sum_{\lambda\in L^*}p_\lambda^2\le\max_\lambda p_\lambda\le F.
+\]
+The equality is Parseval on $L$. Bound the factor on $L$ by one
+and use Lemma~\ref{lem:small} line by line outside it. Thus
+\[
+ T\le\mu(L)+\tfrac7{16}(1-\mu(L))\le(7+9F)/16 .
+\]
+By \eqref{eq:moment} this proves Theorem~\ref{thm:five}.
+The optimal lower coefficient is unknown here.

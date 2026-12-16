@@ -1,0 +1,109 @@
+\topic{What the threshold determines}
+A success effect is the positive operator whose expectation is the
+success probability. Its compression to the symmetric space determines
+the probability on every pure power. Theorem~\ref{thm:opt} says that
+for one site all such probabilities arise by classical selection among
+the records of one instrument. Its proof also works if each outcome
+is completely stabilizer-preserving in the sense of
+Section~\ref{sec:branches}. For eight qubits and a CCZ target, Butler reports different optima for
+the two classes \cite[Thms.~1--2]{butler}.
+
+For each $n$ the pure nonstabilizer targets reachable with five copies and
+positive probability on \emph{all} pure nonstabilizers are exactly
+the padded cubic states up to Clifford equivalence. Indeed, pad an
+unknown single site with $n-1$ zero sites and apply Theorem~\ref{thm:opt}.
+Conversely, use Theorem~\ref{thm:five} and a Clifford encoding.
+The padding argument also proves pointwise optimality of $P$ on
+every Clifford encoding of a single unknown site with fixed pure stabilizer
+ancillas. The score law is Clifford invariant and tensoring with
+a stabilizer leaves $P$ unchanged by \eqref{eq:shear}. Theorem~\ref{thm:adapt}
+shows why this argument cannot settle the full block problem.
+
+\topic{Related work}
+Rizzo and Leone introduced universal exact concentration. They find the
+six-copy threshold and the optimal six-copy probability for a pure qubit
+and a CCZ target, and ask about qudits
+\cite[Thms.~1, 5 and 12, pp.~3, 13 and 21, Discussion, p.~5]{rl}.
+Clarke obtains the six-copy qutrit threshold for a Norrell target,
+a sharp Haar yield and a classification of single-qutrit targets
+\cite[Thms.~1, 2 and 6, pp.~2, 6 and 14]{clarke}.
+We use his branch and Pauli-check arguments. For six qutrits and a
+Norrell target there is no single pointwise optimum
+\cite[Cor.~2, p.~2, and Sect.~6]{hesse}. In dimension five a
+classification of two relative checks and a phase-space bound on their
+weights give the full set of attainable success effects on the symmetric space.
+
+For entangled qubit blocks, an eight-copy CCZ protocol has a
+dimension-independent bound and an asymptotic converse
+\cite[Thms.~1--2, pp.~1--2]{eight}. The target $M_5$ itself is the
+familiar cubic Alltop vector \cite[Eqs.~(9), (14), pp.~6, 8]{alltop}.
+Four-site Reed--Muller distillation in dimension five
+\cite[Def.~6, p.~8]{cab} improves inputs near a prescribed resource.
+In our task even inputs with unknown amplitudes must give the same
+\emph{exact} output on success. The proofs below use no stabilizer-rank
+assumption.
+
+\topic{Relation to the prime-dimensional construction}
+The companion paper \emph{Exact cubic phase concentration in prime
+dimension} uses a prescribed cubic coefficient $\kappa\in K^\times$. We give
+the precise overlap at $p=5$. The basis permutations below are instances
+of the stochastic orthogonal action of \cite[Lems.~4.5 and 4.13]{gnw}. Let $N$ differentiate the degree-at-most-four
+interpolant of the five copy coordinates. The cardinal polynomials
+$1-(X-j)^4$ give $(N^3)_{ij}=-24(i-j)=i-j$ and $(N^3)^2=0$.
+At this prime the Cayley transform is
+$G_\lambda=(I+\lambda N^3/2)(I-\lambda N^3/2)^{-1}=I+\lambda N^3$.
+With $U_G\ket{x}=\ket{Gx}$ the companion's fixed-outcome effect becomes
+\[
+ E_\kappa=\tfrac15\sum_{\lambda\in K}
+            \omega^{\lambda(6\kappa)/2}U_{G_\lambda}.
+\]
+In the Newton coordinates of Section~\ref{sec:decoder}, $G_\lambda$
+adds $\lambda(r+c),\lambda c$ to $u,v$. The positive Fourier gate
+before readout has matrix entries $D^{-1}\omega^{a\cdot u+b\cdot v}$.
+Hence the input ket for $(a,b)$ has the negative exponent.
+Translating it gives eigenvalue $\omega^{+\lambda h}$ with
+$h=a\cdot(r+c)+b\cdot c$. Thus $E_\kappa$ selects $h=-3\kappa$,
+giving cubic coefficient $-2h=\kappa$ on identical copies.
+For every $c$ the score is constant on each measured line,
+$S=0$ implies $h=0$, and there is no further rejection.
+Thus on arbitrary inputs our success effect is
+$\sum_{\kappa\ne0}E_\kappa=I-\tfrac15\sum_\lambda U_{G_\lambda}$.
+For identical copies each $E_\kappa$ with $\kappa\ne0$ has probability
+$P/4$ by \eqref{eq:moment}. Thus a prescribed nonzero outcome alone has probability at least
+$9(1-F)/80$. The comparison concerns acceptance effects.
+The companion also proves the five-copy threshold for a prescribed cubic.
+Theorem~\ref{thm:lower} allows any fixed pure nonstabilizer target.
+
+\topic{Weyl conventions}
+For $u=(u_q,u_p),v\in E=V\oplus V$ put
+\[
+ [u,v]=u_p\cdot v_q-v_p\cdot u_q,\qquad
+ W(u)\ket{x}=\omega^{u_p\cdot(x+u_q/2)}\ket{x+u_q}.
+\]
+Here $1/2=3$ in $K$. Multiplication gives
+$W(u)W(v)=\omega^{[u,v]/2}W(u+v)$. Paulis are Weyls up to fifth-root
+phases. Cliffords normalize this group. Measurement of a Pauli resolves
+its individual eigenvalues. For an isotropic label subspace $L$
+and $\lambda\in L^*$ the joint eigenspace with eigenvalues
+$\omega^{\lambda(u)}$ has projector
+\begin{equation}\label{eq:code}
+ P_{L,\lambda}=5^{-\dim L}\sum_{u\in L}\omega^{-\lambda(u)}W(u),
+ \qquad \rank P_{L,\lambda}=5^{n-\dim L}.
+\end{equation}
+Indeed the Weyls restrict to a representation of $L$ and only $W(0)$
+has nonzero trace. For $\dim L=n$, so $L=L^\perp$, these eigenlines
+are the stabilizer rays. There are finitely many. On one site
+a nonzero momentum cannot fix a full-support ray. A translation by
+$q\ne0$ fixing $M_5$ up to a Pauli phase would make $(x+q)^3-x^3$
+affine in $x$, impossible since $3q\ne0$. Thus $M_5$ is a nonstabilizer.
+
+Affine basis permutations, Fourier transforms and phases of degree at most
+two are Clifford by conjugating shifts and characters. In particular any
+nonzero Weyl label can be taken to a single-site momentum. If its shift
+is nonzero, a linear change moves it to the first coordinate and a
+quadratic phase cancels its momentum, after which Fourier interchanges the
+two. For commuting independent labels clear the first momentum from the
+remaining generators and repeat on the other sites. Translations adjust
+the eigenvalues. This decodes any space in \eqref{eq:code} into fixed
+computational digits and free digits. A commuting Pauli acts on the free
+digits as a Pauli, scalar exactly when its label belongs to $L$.

@@ -1,0 +1,78 @@
+f5657cdd54a4cd70725555b512c299428339bf3ec139a7265346e7fd4590be82  circuit.py
+96 accepted lines, 12000 refined records, 10400 nonzero polynomials
+all 1510 represented upper triangular probability coefficients agree
+all cubic amplitudes, 30 stabilizer rejections and balanced probability 3/4 passed
+41ead6940a8284a82be5395595c967093e0f32a652d7096e43c764a4a86ee4a3  entangled.py
+c,a (0, 0) (1, 0) nonzero records 500 of 2500 visited
+c,a (1, 0) (0, 0) nonzero records 2500 of 2500 visited
+c,a (1, 1) (1, 2) nonzero records 60500 of 62500 visited
+Entangled input, T = (401/4096) + (-165/16384)*sqrt(5) P = (739/1024) + (33/4096)*sqrt(5)
+80a00ac9b3e8d12670b9d87fb51fe86fad4adf41b90c080f4bdbe001357c191d  supports.py
+k=1 affine supports=6 minimum orbit multiplicities={1: 6}
+k=2 affine supports=56 minimum orbit multiplicities={1: 64, 2: 4}
+k=3 affine supports=1056 minimum orbit multiplicities={1: 1556, 2: 144, 3: 4}
+k=4 affine supports=41056 minimum orbit multiplicities={1: 71976, 2: 9804, 3: 336, 4: 172}
+Dimension-five specialization: fixed score h = -3*kappa, pooled score h != 0.
+Cyclic, phase, syndrome and counting checks passed.
+af45407108faef2708b1340f6ba8a8292d6c2e9f8815e47bdeddbf3d9d026b8b  sectors.py
+Sum-zero multisets by Q: {0: 6, 1: 5, 2: 5, 3: 5, 4: 5} null directions: 6
+Ordered relative checks at collective exponent 1: {'diagonal rank > 1': 3600, 'diagonal stabilizer': 120, 'translating cubic': 120, 'translating rank > 1': 92880}
+Ordered relative checks at collective exponent 2: {'diagonal rank > 1': 3600, 'diagonal stabilizer': 120, 'translating cubic': 120, 'translating rank > 1': 92880}
+Ordered relative checks at collective exponent 3: {'diagonal rank > 1': 3600, 'diagonal stabilizer': 120, 'translating cubic': 120, 'translating rank > 1': 92880}
+Ordered relative checks at collective exponent 4: {'diagonal rank > 1': 3600, 'diagonal stabilizer': 120, 'translating cubic': 120, 'translating rank > 1': 92880}
+Fixed word counts: {5: 49, 25: 60, 125: 11} Haar success: 40/63
+38604f42216ad7a7923754a2b2015fc19b09fb684898ce7823b0e5653d06eea8  peak.py
+All 126 x 126 coefficients of 48*T - 3*norm^10 agree with the 20 squares.
+Nonzero coefficients 446
+The entire parity-odd plane attains equality.
+1f2778a43cd7baa7960718318b434515dc20fa5a47efa8cc5b7a96302bb1fff0  printed.py
+peak.tex SHA-256 4b3f8e773667f6ecfa0d9713974715c3bcdef67fcf2b49833fbbc5ea52a29441
+PASS on all 15,876 exponent pairs with 446 nonzero coefficients. No imports from checks/.
+SHA-256 of lexicographically ordered integer table d69f3b76756ebdd1780d6627320ea381cd5611a07de1cbab902c393b9ed6ecb2
+616eed1a23696ee1a62263b13f136de0cb0377ee97e3c29ed26af8897a0c71b3  haar.py
+0 crossings in each direction, nullities {2: 2401, 3: 5880, 4: 4678, 5: 1320, 6: 121}
+1 crossings in each direction, nullities {1: 60025, 2: 147000, 3: 116950, 4: 33000, 5: 3025}
+2 crossings in each direction, nullities {1: 480200, 2: 695800, 3: 239800, 4: 24200}
+3 crossings in each direction, nullities {1: 570300, 2: 713550, 3: 149550, 4: 6450, 5: 150}
+4 crossings in each direction, nullities {1: 142850, 2: 178450, 3: 37150, 4: 1550}
+5 crossings in each direction, nullities {1: 5505, 2: 7100, 3: 1690, 4: 100, 5: 5}
+Two-block nullities {1: 1258880, 2: 1744301, 3: 551020, 4: 69978, 5: 4500, 6: 121}
+D 5 mean P 40/63 variance P 340/81081
+D 25 mean P 160/203 variance P 57520/6449991471
+D 125 mean P 26195/32766 variance P 23130185/6892984194358878
+D 625 mean P 16511040/20639377 variance P 4478729401120/4261010365670351231946381
+D 3125 mean P 3060551560/3825693753 variance P 19589465513479180/58718285991378654819741594085509
+d61cfc96ad0ae1aa362ae8ad99bfd478d469326b817d0b822a74f97a51777868  phasepoint.py
+9600 ordered codes, 960000 Fourier terms, 960000 phase-point incidences
+All sectors a != 0, 120 ordered directions, 4 nonzero z, 5 r.
+Exactly 5/20 hits for the matching frequency and 0/20 for every other frequency.
+562342812c6fd97eaea041eb02e272913d196d602e39ad89aafb814422da29de  physical.py
+9600 descriptions, 480 physical projectors, exactly 20 affine lifts each.
+All 2400 disjoint code-ket calculations agree with the assigned frequency.
+480 x 5 x 20 physical parity tests: 5 hits at the compressed frequency, none elsewhere.
+343f891d3e8cf8794f24df32e75c3c286e8832d8efd298fe966a84ea7b09061a  adaptive.py
+Ordered words 16807 in sector c=0 767 relative classes 561
+Classes by change {0: 161, -1: 360, 1: 40} raw twice numerator (-261760, 154240)
+mixed 023 23 weight 40 weighted term 163840
+mixed 113 23 weight -40 weighted term -10240
+mixed 122 23 weight -60 weighted term -960
+mixed 23 442 weight -40 weighted term -10240
+mixed 23 433 weight -60 weighted term -960
+line 1 j,h 1 1 polynomial [0, -4, 0, 0, -4] twice square (48, -16)
+line 1 j,h 1 2 polynomial [0, 0, 0, 0, 0] twice square (0, 0)
+line 1 j,h 2 1 polynomial [-16, 0, 16, 0, 0] twice square (1280, 256)
+line 1 j,h 2 2 polynomial [0, 64, 0, 64, 0] twice square (12288, -4096)
+line 2 j,h 1 1 polynomial [-4, 0, -4, 0, 0] twice square (48, -16)
+line 2 j,h 1 2 polynomial [0, 0, 0, 0, 0] twice square (0, 0)
+line 2 j,h 2 1 polynomial [16, 0, -16, 0, 0] twice square (1280, 256)
+line 2 j,h 2 2 polynomial [64, 0, 64, 0, 0] twice square (12288, -4096)
+Twice costs [(272320, -77120), (272320, -77120)] twice mixed gain (282880, 0)
+PASS. Gain = (4/5)*(3856 sqrt(5)-6544)/52^5 > 0.
+Original Fourier keys 9725 twice accepted numerator, denominator 625*52^5 (31120000, -3856000)
+Reordered Fourier keys 3025 twice accepted numerator, denominator 625*52^5 (24576000, 0)
+The full Fourier count gives the same gain. Both cycle identities hold.
+2058c53e3869072fb4f8a5152015960c9950ee881f7a3f5bd6067a497f851209  shear.py
+390625 Fourier matrix entries, including kappa = 0, agree exactly.
+Sites 1 weight-two words by image weight {2: 20, 3: 20, 4: 100, 5: 20}
+Sites 2 weight-two words by image weight {2: 120, 3: 120, 4: 600, 5: 4920}
+PASS. All 11 finite checks completed.

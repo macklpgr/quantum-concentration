@@ -1,0 +1,204 @@
+\section{What fewer copies can do}\label{sec:lower}
+
+A divisibility condition on permutation orbits has two uses.
+It bounds the success probability near stabilizers for every prime
+and, in the next section, rules out every nonzero success map at
+certain primes.
+
+\subsection{Fine records and divisibility}\label{sec:orbits}
+Suppose a protocol on $k<p$ copies is exact for $C_\kappa$.
+In the converses it suffices to assume exactness on a set of
+positive Haar measure. There is no lower bound on the probability
+of success in this assumption.
+
+We recall the branch reduction used for qutrit concentration
+\cite[Lemmas 3--5]{clarke}. Truncate the protocol at any finite depth
+and count unfinished histories as failures. Choose its classical
+randomness up front, including choices for each history, and refine
+discards by computational measurements without feedback.
+A fine success map $K$ is linear from the $kn$ inputs to the
+output site. For almost every seed, simultaneously on all such records,
+\[
+                    K\psi^{\otimes k}\in\mathbb C C_\kappa
+                    \qquad\text{for every }\psi.
+\]
+Indeed, no nonnegative contribution outside the target ray can
+cancel in the sum of output density operators. Apply this observation
+to a finite spanning family of promised powers, and take a countable
+union of null sets over the depths. Such powers span the symmetric
+space since a nonzero homogeneous polynomial cannot vanish on a set
+of positive sphere measure (extend radially and use polynomial
+uniqueness). Bounds uniform in depth pass to the full protocol by
+monotone convergence.
+
+Feed halves of maximally entangled pairs through a nonzero $K$.
+The resulting Choi vector is proportional to a stabilizer.
+A nonzero Pauli projection of a stabilizer either preserves the ray
+or replaces one generator by the measured label after clearing the
+others against it. Removing the resulting fixed computational
+digits preserves the stabilizer form. Thus for some affine space
+$H$ and quadratic polynomial $Q$ on it we have, up to a common scalar,
+\[
+ K(t,x)=\mathbf1_H(t,x)\omega^{Q(t,x)},\qquad x\in(F^n)^k.
+\]
+For clarity, the pure phase form follows by considering the Lagrangian
+of a stabilizer ray. Its diagonal part cuts out an affine subspace
+with direction equal to the projection of the Lagrangian onto its
+translation coordinates, by isotropy and dimension. The corresponding
+translations preserve support and absolute value. Choosing a linear
+lift $q\mapsto(q,r(q))$, the exponent relative to a supported point
+$x_0$ is $r(q)\cdot(x_0+q/2)$ minus the linear stabilizer character,
+which is quadratic as claimed.
+
+Let $H'$ be the projection onto $x$ and let $O$ be any orbit of
+permutations of the $k$ blocks in $(F^n)^k$. The coefficient of the
+corresponding monomial in the amplitudes of $K\psi^{\otimes k}$ is
+\[
+ v_t=\sum_{x\in O\cap H'}\mathbf1_H(t,x)\omega^{Q(t,x)},
+ \qquad v_t=\omega^{\kappa t^3} v_0 .
+\]
+We claim $p\mid |O\cap H'|$. Every nonempty fiber over $x$ is a
+singleton, or all such fibers equal $F$, since their direction is
+fixed. Equal sums of $p$th roots of unity have lengths congruent
+modulo $p$ by the cyclotomic polynomial $1+\cdots+X^{p-1}$.
+For singleton fibers, summing these congruent lengths over $t$ proves
+the claim. For full fibers the lengths are equal, so even the exponent
+multisets in the two sums agree. In $F$ this gives
+\[
+ \sum_{x\in O\cap H'}(Q(t,x)-Q(0,x))=|O\cap H'|\,\kappa t^3.
+\]
+Comparison of degrees proves divisibility since $p>3$.
+
+More generally one can replace $\kappa t^3$ by any function on $F$
+whose degree as an interpolating polynomial is greater than two.
+Subtract the exponent at zero before comparing degrees. All the obstructions in
+this section and Section~\ref{sec:finite} apply unchanged to any
+flat phase of this kind, and to its Clifford images.
+
+\subsection{Quadratic decay near every stabilizer}
+Apply a common Clifford so that the nearest stabilizer is the
+origin. This changes $K$ by precomposition and preserves the
+argument above. Every orbit comprising the zero word or a word
+with just one nonzero block has size at most $k<p$. It must miss
+$H'$. Every fine success map therefore kills the whole subspace
+with zero or one excitation. The sum of the success effects is
+a contraction. On expanding the input in the origin and its
+orthogonal complement and bounding the probability of a pair
+of excitations, we get, for every $n$ and $\psi$,
+\begin{equation}\label{eq:quadratic}
+               \Pr(\text{success})\le \binom{k}{2}\delta^2 .
+\end{equation}
+Nonstabilizers approach any stabilizer at fixed $n$ by finiteness.
+This proves the necessity in Theorem~\ref{thm:main}. It still
+allows a strictly positive probability at every $\delta>0$.
+
+\subsection{A bound for mere positivity}\label{sec:binary}
+
+\begin{proposition}\label{prop:binary}
+If $1\le k<p$ and a protocol exact as above succeeds with positive
+probability on every pure nonstabilizer, then
+\[
+                         p\le 5\cdot 2^{k-7}.
+\]
+This alone gives the minimum $p$ for $p=5,7$ and at least nine
+copies for $p=11,13,17,19$.
+\end{proposition}
+\begin{proof}
+Feed the state $(|0\rangle+|1\rangle)/\sqrt2$ padded by zeros.
+This is a nonstabilizer by its support. Fixing the
+padding to zeros gives a nonzero map on $k$ single-site inputs
+for some success record. Apply the preceding divisibility argument
+to this map. Its $H'\subset F^k$ contains a binary word. The orbit divisibility
+just proved excludes all constant words and all words with a
+single exceptional coordinate. In particular $k\ge3$.
+
+Intersect $H'$ with the layer $\sum_i x_i=s$ of the chosen word,
+obtaining an affine space $A$ of dimension $d$. In that layer
+the lines through $(s/k)\mathbf1$ in directions
+$e_i-\mathbf1/k$ consist of forbidden words. Their directions
+span the translation space of the layer. An affine hyperplane
+would meet at least one such line, so $d\le k-3$.
+Because $k<p$, binary words in the layer all have the same weight
+and form one permutation orbit in $F^k$. Consequently
+$|A\cap\{0,1\}^k|$ is a positive multiple of $p$.
+
+Project $A$ bijectively onto $d$ coordinate positions. The binary
+points in the projection that lift to binary words are exactly
+the vertices of $\{0,1\}^d$ where each of the remaining affine
+forms takes a value in $\{0,1\}$. We have $2^d\ge p$, hence $d\ge3$.
+We claim that the fraction of such vertices is at most $5/8$.
+
+Suppose it is larger. Each affine form must then be binary on more
+than $5/8$ of the vertices. If two nonzero coefficients $a,b$ satisfied $a\ne\pm b$, fixing the other variables would give four distinct
+values, with at most two allowed. Thus after complementing some
+variables the nonzero coefficients are all equal for that form.
+With at least four such variables, fixing all but four gives five
+distinct values since $p\ge5$. Their multiplicities are
+$1,4,6,4,1$, again giving at most $5/8$ allowed.
+With zero or one variable, allowing more than $5/8$ means allowing
+every vertex. With two or three, a form excluding any vertex while
+allowing more than $5/8$ excludes exactly a quarter.
+For two variables it excludes a single assignment, and for three
+it excludes the two opposite vertices of weights zero and three.
+In either case its forbidden set in the original cube is an
+affine subspace of codimension two over $\mathbb F_2$.
+
+Two distinct such subspaces have union of density at least $3/8$.
+Hence all nonempty forbidden sets coincide, and the number of
+accepted vertices is either $2^d$ or $3\cdot 2^{d-2}$.
+Neither is divisible by $p$. This gives $p\le5\cdot2^{d-3}$,
+hence $p\le5\cdot2^{k-6}$. In particular $k\ge8$, since $k<p$
+and there is no prime strictly between 7 and 11.
+
+If $d\le k-4$ this already proves the stated bound. It remains
+to gain one more factor of two when $d=k-3$. Inside the layer,
+write the two defining equations for $A$ as
+\[
+ \sum_i x_i u_i=\delta',\qquad \sum_i u_i=0,\qquad u_i\in F^2.
+\]
+We obtain this centered form by applying a surjection from the
+zero-sum direction space to $F^2$ to $x-(s/k)\mathbf1$.
+The columns span $F^2$, $\delta'\ne0$, and no nonzero column
+is parallel to $\delta'$, by the forbidden lines above.
+Take $\delta'=(1,0)$ and write every nonzero column as
+$u_i=b_i(t_i,1)$ with $b_i\ne0$.
+
+For each unordered pair of positions of distinct slopes among these
+columns, solve $a u_i+c' u_j=\delta'$. Both offsets are nonzero.
+Record the unordered multiset $\{a,c'\}$. The number of occurrences
+of each multiset is divisible by $p$. Indeed consider the orbit of
+words with baseline $(s-a-c')/k$ and these two offsets. The orbit
+lies in the layer. The baseline occurs $k-2>2$ times, so each word
+identifies its two exceptional positions. A pair giving this multiset
+contributes exactly one word in $A$. If $a\ne c'$, independence of
+the columns rules out the swapped assignment. If $a=c'$, there is
+only one assignment to begin with. Conversely no parallel pair or
+zero column can account for a word. Thus the total number $M_2$ of
+different-slope pairs is divisible by $p$ as well.
+
+Suppose there are at most two distinct multisets. Then all columns
+at any given slope must coincide. Otherwise take two different
+columns of slope $t$. Against each column $u_j$ of another slope,
+the offset at $j$ is $1/(b_j(t_j-t))$ in either pairing, but its
+partner changes. This puts the offset in both distinct multisets.
+They share at most one value, so $b_j(t_j-t)$ is the same nonzero
+constant for every off-slope column. Applying $(x,y)\mapsto x-ty$
+to $\sum_i u_i=0$ gives a contradiction, since the number of such
+columns is positive and less than $p$.
+
+Let $m_t$ count the columns of slope $t$, with $N_0=\sum_t m_t$.
+Over the nonzero columns expand
+\[
+ 0=\Big(\sum_i b_i\Big)\Big(\sum_i b_i^{-1}\Big).
+\]
+Equal slopes contribute $\sum_t m_t^2$. Each different-slope pair
+contributes $b_i/b_j+b_j/b_i=-(a/c'+c'/a)$, depending only on its
+multiset, so these terms sum to zero by divisibility. It follows
+that $N_0^2=\sum_t m_t^2+2M_2=0$ in $F$, impossible since
+$0<N_0\le k<p$.
+
+There are therefore at least three distinct multisets, giving
+$3p\le M_2\le\binom{k}{2}$. For $k\ge8$ the bound
+$k(k-1)/6\le5\cdot2^{k-7}$ follows by checking 8 and comparing
+successive ratios. This finishes the proof.
+\end{proof}

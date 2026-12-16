@@ -1,0 +1,167 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+Rebuilding Mathlib.Algebra.Field.ZMod from the pinned source
+dc62d8c75b5e02bb9d8bc4c50c8a339cfa437f25c107b775e90c4fa7447b6d5d  FiveBase.lean
+691c0993e103d5a642b6386bdd9200f6c27de0d04f4a525a20fdbcbd39bc0211  FiveDecoder.lean
+faba3585f5f608fbe4b145e090ec26de793617f8e40e6297fff95945a433df42  FiveChar.lean
+283d582c20ea8ba53c93ef6d1efe78e9e6bff98c8f378dc75c8b3654db9b36f5  FiveEnergy.lean
+319401dd28bc916da2bde668c8176418ba1965e41218bc04d0cd71a694dc6e63  FiveLaw.lean
+f887280bd526db063ab62c420ea9c0e829b180a25a9eb807081d9da79fca628d  FiveProduct.lean
+75317de3d049460d3d246b08a405e2ef59641b45f98aee2e8635ebbc0a387931  FiveAverage.lean
+efb835caf427e8bff4c44ebf1b2f5460fbff672503e748e867af4bed2310385b  FiveSuccess.lean
+af2916a11d8809b6a37d7eaf617a3dd92dedd6003082b9dbdab5fa0a0b8673a3  FivePauli.lean
+aaf42ab83d43592cb14eaff1a9c0a2072cb8446f09804ba4950555e4760c1819  FiveClash.lean
+3b8018fc3972660de9d1e306a1cdb6876671d2ce25fe4deff1a5819d2951ec33  FiveIsotropic.lean
+4172a40080a7c4f87b4750a036aafc4b6053d53a280742ffa22e009e9a0211c8  FiveFidelity.lean
+57b20a221fe149de69c3885144bf7d10204bc6420a5b26af738e4613d24cdd63  FiveDistance.lean
+29c104c44ba68b4c9d23945d4ebc89fb27700fd4c6cc50ec2ba2a8e332a5d3b4  FiveBranches.lean
+12a4289b2ba0781c17f6f1bba67517b17796b5437a41f0919e6695c16d895b79  FiveReject.lean
+0bab3a02a07bc54eb317f92304f4b855efca5d87b95ecc865083824eb1562985  FiveCross.lean
+fbd36216f8e08cc42ab55d47df51ace860b7a846fc49f687775fc781ab970637  FiveUpper.lean
+0e924268d2c11f7d414a0540d3961050e25a921f2f113f7833ed3515b1d0748b  FiveMagic.lean
+36a80dfd62148a38fced9e41350a40c802d85ee7d166d2ee991cd2975ea7441b  FiveBits.lean
+9273a4d8842a988e8f0b2cbd860cf2ec5a8d87c53d6fd9cb4cd1b72ef006d9e5  FiveExample.lean
+ef53f9af96f5ea1b0869c775e144770e048b2535a7cc61bafcd8a17a301b1374  FivePlane.lean
+179eb1b6f148b10f55eb59efe09080dc07ad0a9e05e9ba753acc2b5449a4a4b2  FiveWeight.lean
+c78ade21f337813650eecde996998b8780708dc9ba79cd349968d3fba21e586a  FiveModes.lean
+0836fee8691a1d0f849ea96576cf8ebfcf01ae0b40764ae973ea237d967581f6  FiveShift.lean
+ac270cf91166ebadc013219b3436096747f59126aa3c8f6a8d0c821dffed7a32  FiveCollision.lean
+1266b21bfed71b37dc143e84da713aadc09d447c4fc726c84247ca2f9b570384  FiveSpread.lean
+ac8ce46a82895508a6804767cbbcc79e9cbd8ce6889f2f569b61bcd63404c7e5  FiveScalar.lean
+ae55834bf99c4e2ca45e0663d55a469615f5e8e0eb8d4bd8791469e13b61533d  FiveLower.lean
+4ce9f1b7582e35f47ec0478957a0ca4734031eb164e81e49813835df05dfeb60  FivePower.lean
+9b00f532135562035cb2a6b9bea66a3b7cc094e64d58cf9ab91eb07288412dda  FiveShear.lean
+1b0685e3d83b86c12c39df15edfb4bf0f2caf0532e351c55ee324b4327ef0be5  FiveTrace.lean
+585db461936c9b7d5dde2bc41026cdd75d89b2687169feecce108d928807d27d  FiveFixed.lean
+335e57caccb39d34da59f25aaec79f9bff974d7f74129a252cb704006fd0c806  FiveFrame.lean
+e75f5429f67de03c7c9fbcab7ee9fb063663fb745028011a170ec5c583e07693  FiveAtoms.lean
+25f504525a8a64924aeedfd7901b0d9d34e38e3ef2271819bd589e96d29ea7f7  FiveSectors.lean
+49acbc4077d8600843f98f6ffd8b78667a366155dd4e91d3ea99ccf5abebd21b  FiveTransfer.lean
+575a059b4d64a47d7177c7480398ea4d55aaaaebc9b36272aa5150b4fb9814ec  FivePairing.lean
+fe346f806bed0c9e66ec011acedf6632cbd319442571a5272805bf8f5b5dde6c  FiveEstimate.lean
+2fa6dac2e43fba10880a89d1ca412688a8a1880d7bb94973734925adc9ff1454  FiveSlope.lean
+0e0dcb6e03a55adde8ab9b30eb0d1e762f09d75f8aa2ee0a9df8069264bc99ba  FiveSharp.lean
+7006a4b3957441fa7bbb15ca9c2dfdfcbbbd7bbc12a9d4da329470d965fdff98  FiveOutcome.lean
+9b8385dc5c8553d5015cc79d88a6027ca0ad64a9316bd0dcde92bf05f0fb458d  FiveMain.lean
+Checking FiveBase
+'Five.raw_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.fourier_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveDecoder
+'Five.score_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.projected_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.exactOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveChar
+'Five.phase_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.phase_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.sum_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveEnergy
+'Five.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveLaw
+'Five.law_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveProduct
+'Five.joint_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveAverage
+'Five.lines_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveSuccess
+'Five.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.success_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FivePauli
+'Five.weyl_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.residual_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveClash
+'Five.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveIsotropic
+'Five.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.full.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveFidelity
+'Five.translate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.bracket_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.commuting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveDistance
+'Five.distance_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveBranches
+'Five.corrected_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.output_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.output_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.output_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveReject
+'Five.stab_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveCross
+'Five.image_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveUpper
+'Five.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveMagic
+'Five.cubic_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveBits
+Checking FiveExample
+'Five.success_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.balanced_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FivePlane
+'Five.exact_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveWeight
+'Five.self_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.pair_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveModes
+'Five.mode_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.mode_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveShift
+'Five.scale_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.roots_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveCollision
+'Five.correlation_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.pair_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveSpread
+'Five.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveScalar
+'Five.grouped_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveLower
+'Five.fidelity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FivePower
+'Five.fidelity_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveShear
+'Five.tilt_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveTrace
+'Five.shear_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveFixed
+'Five.tilt_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveFrame
+'Five.frame_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.frame_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveAtoms
+'Five.frame_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.frame_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveSectors
+'Five.lone_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveTransfer
+'Five.lone_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FivePairing
+'Five.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveEstimate
+'Five.sector_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveSlope
+'Five.witness_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.fidelity_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveSharp
+'Five.sharp_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveOutcome
+'Five.third_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.nonzero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.prescribed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.prescribed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveMain
+'Five.fixed_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.five_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.born_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.cubic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.nonzero_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 42 local modules, 71 axiom reports.

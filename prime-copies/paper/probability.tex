@@ -1,0 +1,175 @@
+\section{Success uniformly in the number of sites}\label{sec:prob}
+Write
+\[
+ Q_n(\psi)=\|P_c\psi^{\otimes p}\|^2,\qquad
+ F_* = F_{\rm stab}(\psi),\qquad \delta=1-F_* .
+\]
+We need uniformity in two different limits. The first is approach
+to a stabilizer. The second is increasing $n$ with $F_*$ tending
+to zero. We treat the latter by a Pauli moment bound.
+
+\subsection{One excitation and an affine line}
+No $G_\lambda$ with $\lambda\ne0$ has a column of weight one.
+Indeed $G_\lambda^t$ fixes both the constant and index vectors,
+so such a column would be the corresponding identity column.
+Commutation with the cyclic shift would then give $G_\lambda=I$,
+impossible since $N$ is a regular nilpotent and $E_\lambda\ne0$.
+The same holds for rows.
+
+Apply a common Clifford so that
+$\psi=\sqrt{1-\delta}|0\rangle+\sqrt\delta\,\xi$ with
+$\xi\perp|0\rangle$ of norm one, up to global phase.
+Let $Y$ be the sum of the $p$ products with one $\xi$ and all
+other entries $|0\rangle$. It has squared norm $p$, and for
+$\lambda\ne0$ its computational support is disjoint from that of
+$U_{G_\lambda}Y$ by the column property. Thus $\|P_cY\|^2=p/B$.
+As the zero word is killed, the triangle inequality and a union
+bound on pairs of excitations give
+\begin{equation}\label{eq:tangent}
+ \sqrt{Q_n(\psi)}\ge
+ \sqrt{p\delta/B}(1-\delta)^{(p-1)/2}
+       -\sqrt{\binom p2}\,\delta .
+\end{equation}
+In particular $Q_1\ge c_1\delta$ for some $c_1>0$ depending only
+on $p$, by the one-site zero set and compactness away from the
+stabilizers. There are only finitely many choices of $\kappa$.
+
+Each $G_\lambda$ preserves the exact linear span of the $p$ entries
+of a word in $(F^n)^p$. Retain just the orthogonal blocks of
+$P_c$ for which this span is a line through the origin.
+For such a line $L$ let $\psi_L$ be the restriction, of squared
+norm $r_L$. The zero word contributes nothing. Identifying $L$ with
+$F$ gives the one-site action. Every one-site stabilizer on $L$
+embeds as a stabilizer on $n$ sites by a linear change of coordinates
+and adjoining zeros. Since the origin attains the maximum, the
+normalized restriction has stabilizer fidelity $F_*/r_L$. We obtain
+\begin{align}
+ Q_n(\psi)&\ge\sum_L r_L^p Q_1(\psi_L/\sqrt{r_L})
+ \ge c_1\sum_L r_L^{p-1}(r_L-F_*)\notag\\
+ &\ge c_1 F_*^{p-1}(1-F_*) . \label{eq:lines}
+\end{align}
+The last step counts each nonzero point once. In particular positive
+success at every finite $n$ already follows without an inverse theorem.
+
+\subsection{Small fourth moment}
+Put $M=p^n$, $f(v)=|\langle\psi,D(v)\psi\rangle|^2$ and
+$\mu=M^{-1}\sum_{v\in W} f(v)^2$. Weyl orthogonality gives
+$\sum_v f(v)=M$. For $\lambda\ne0$, trace out all but one copy
+of $U_{G_\lambda}\Psi$ to obtain $\rho$. Its squared Weyl moments
+are $\prod_i f(a_i v)$ by conjugation, where $a_i=G_{\lambda,1i}$.
+The row has at least three nonzero entries. Weight two would give
+$a+b=a^2+b^2=1$, hence $2ab=0$. Write $x_v=\sqrt{f(v)}$.
+Weyl expansion of the overlap gives
+\[
+ |\langle\Psi,U_{G_\lambda}\Psi\rangle|^2
+ \le \langle\psi,\rho\psi\rangle
+ \le M^{-1}\sum_v x_v\prod_i x_{a_i v}\le\mu .
+\]
+Indeed, keep three nonzero row coefficients and apply H\"older
+to the four factors, each of fourth moment $\mu$ in this normalization.
+Hence \eqref{eq:effect} implies
+\begin{equation}\label{eq:small}
+ Q_n(\psi)\ge B^{-1}(1-(B-1)\sqrt\mu)\ge 1/(2B)
+ \quad\text{if}\quad \mu\le [2(B-1)]^{-2}.
+\end{equation}
+
+\subsection{Large fourth moment}
+We give the qualitative inverse estimate with its additive input.
+The argument controlling the symplectic rank follows the qubit
+strategy of Arunachalam, Bravyi and Dutt
+\cite[Theorem 2.3, Fact 2.5 and Claim 2.6]{abd}. For every fixed $0<\gamma\le1$,
+\begin{equation}\label{eq:inverse}
+ \mu\ge\gamma\quad\Longrightarrow\quad F_*\ge c(p,\gamma)>0 .
+\end{equation}
+Throughout this argument implicit constants may depend on $p,\gamma$.
+Expanding $|\psi\rangle\langle\psi|$ in the Weyl basis and pairing
+it with its conjugate by $D(v)$ gives the self-duality
+\[
+ f(v)=M^{-1}\sum_{u\in W}\omega^{[v,u]} f(u).
+\]
+This normalized Fourier transform is unitary. Parseval applied to
+the convolution of $f$ with itself, then Jensen under the probability
+$f(v)/M$, gives
+\[
+ \sum_{x,y,z} f(x)f(y)f(z)f(x+y-z)
+   =M^2\sum_v f(v)^4\ \ge\ \gamma^3 M^3 .
+\]
+Put $\tau=\gamma^3/8$ and $S=\{v:f(v)\ge\tau\}$.
+Terms with at least one small factor contribute at most $4\tau M^3$,
+since the other three arguments can be summed independently.
+Thus $|S|\asymp M$ and there are $\gg M^3$ additive quadruples in
+$S$, using $f\le1$ and $|S|\le M/\tau$. By
+Lemma~\ref{lem:additive} a subspace $V_0$ of size $O(M)$ contains
+$\gg M$ elements of $S$.
+
+If the restriction of the bracket to $V_0$ has rank $2r$, split off
+a nondegenerate summand $U$ of dimension $2r$. Symplectic basis
+completion and Parseval on the reduced state of the first $r$ qudits
+give $\sum_{v\in U} f(v)\le p^r$. For any subspace the sum of $f$
+on any coset is at most its sum on the subspace, by self-duality,
+nonnegativity and character orthogonality. Consequently
+\[
+ M\ll \sum_{v\in V_0} f(v)\le |V_0|p^{-r},
+ \qquad\text{so}\quad p^r=O(1).
+\]
+A maximal isotropic subspace of $V_0$ has index $p^r$, hence
+$f$-mass $\gg M$ by the same coset argument. Extend it to a
+Lagrangian. Its $f$-mass divided by $M$ is the sum of squared
+probabilities in the associated stabilizer basis, by finite Fourier
+orthogonality, and this is at most $F_*$, as in the qubit inequality
+of Grewal et al.\ \cite[Corollary 7.4]{gikl}. This proves
+\eqref{eq:inverse}. Combining \eqref{eq:small}, \eqref{eq:inverse}
+and \eqref{eq:lines} proves the uniform lower bound.
+Appendix~\ref{sec:constant} gives a closed, very small value.
+No inverse theorem for another local dimension is assumed.
+
+\begin{lemma}\label{lem:additive}
+Fix $0<\eta\le1$. If a finite set $S$ in an $F$-vector space has size $s>0$ and at least
+$\eta s^3$ ordered solutions of $x-y=z-w$ in $S^4$, then a subspace
+of size $O_{p,\eta}(s)$ contains $\gg_{p,\eta}s$ elements of $S$.
+\end{lemma}
+\begin{proof}
+Here are short versions of the Balog--Szemer\'edi--Gowers and bounded
+torsion Freiman--Ruzsa arguments, using the minimal-growth lemma
+of Petridis \cite{petridis}. Let $D$ consist of the differences with
+at least $\eta s/2$ representations. Then $|D|\le 2s/\eta$. Join
+$x,y\in S$ if $x-y\in D$, allowing loops. At least $\rho s^2$
+ordered pairs are joined, where $\rho=\eta/2$, by bounding all
+other contributions to the energy by $\eta s^3/2$.
+
+Choose a random vertex and let $B'$ be its neighborhood.
+With probability at least $\rho/2$ this has size $\ge\rho s/2$.
+Call a pair bad if it has fewer than $\epsilon s$ common neighbors.
+The expected number of ordered bad pairs in $B'$ is at most
+$\epsilon s^2$. Choosing $\epsilon=\rho^3/256$, we can have
+$|B'|\ge\rho s/2$ and at most $|B'|^2/16$ bad pairs simultaneously,
+by Markov's inequality. Indeed the probability of more than
+$\rho^2 s^2/64$ bad pairs is at most $\rho/4$. Delete vertices in $B'$ having more than
+$|B'|/4$ bad partners there. The remainder $A$ has size $\gg_\eta s$.
+
+Each $x,y\in A$ admit at least $|B'|/2$ middle vertices in $B'$
+good for both. Each gives at least $(\epsilon s)^2$ walks of length
+four from $x$ to $y$ through that middle vertex. Fix one pair
+$(x,y)$ for each $d=x-y\in A-A$. The list of successive differences
+in $D^4$ sums to $d$, hence identifies the pair and then the walk.
+Thus $|A-A|\ll_\eta |D|^4/s^3\ll_\eta s$.
+
+Minimize $K=|X-A|/|X|$ over nonempty $X\subset A$, so $K=O_\eta(1)$.
+For every finite $C$ we have $|X-A+C|\le K|X+C|$. Indeed, add
+translates by $c\in C$ one by one. If $Y\subset X$ consists of the
+points whose translates by $c$ were already counted in $X+C$, then
+at most $|X-A|-|Y-A|\le K(|X|-|Y|)$ new points are added on the
+left. Iteration gives $|X-jA|\le K^j|X|$. Consequently
+\[
+ |3A-A|\le |3A-X|\,|X-A|/|X|\le K^4|X|.
+\]
+For the first inequality choose one representation of each difference
+and insert all $x\in X$ as intermediate points, giving distinct pairs.
+Take a maximal collection of disjoint translates $u+A$ for $u\in 2A-A$.
+Their centers form a set $C_0$ of size at most $K^4$, and
+$2A-A\subset C_0+A-A$. Thus
+$\operatorname{span}(C_0)+A-A$ contains zero and is closed under
+addition of elements of $A$. It contains $\operatorname{span}(A)$
+in characteristic $p$, and has size at most $p^{|C_0|}|A-A|$.
+Take $V_0=\operatorname{span}(A)$.
+\end{proof}

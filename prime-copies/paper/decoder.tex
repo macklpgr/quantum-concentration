@@ -1,0 +1,210 @@
+\section{A decoder from the cyclic permutation}\label{sec:decoder}
+We first construct the instrument and compute its success effect.
+The circuit measures only Pauli operators. A sum of other Clifford
+operators will describe the effect and will be used only in the proof.
+
+\subsection{Coordinates on copies}
+On $W=F^{2n}$ put $[v,w]=r_v\cdot q_w-q_v\cdot r_w$ for
+$v=(q_v,r_v)$. Use the Weyl operators
+\[
+ D(q,r)|x\rangle=\omega^{r\cdot(x+q/2)}|x+q\rangle,\qquad
+ D(v)D(w)=\omega^{[v,w]/2}D(v+w).
+\]
+A Pauli measurement reads the exponent of the eigenvalue. A stabilizer
+state is a common eigenray for a Lagrangian subspace of Weyl labels.
+We use the elementary Clifford correspondence. A symplectic change
+of basis is implemented by a Clifford with exact conjugation on these
+Weyls. Indeed, start with the zero-character eigenstate for the new
+$Z$ labels and translate by the new $X$ labels. This orthonormal
+basis has the original Weyl action by the commutator law. Displacements
+adjust characters. This also proves the code decoding rule used below.
+
+Give $V=F^p\otimes W$ the sum bracket. Identify a vector of $p$ copy
+coordinates with the unique polynomial of degree $<p$ interpolating
+its entries at $i\in F$. Let $N$ be differentiation in this basis,
+also acting on $V$ by the identity on $W$. It is skew for the dot
+product. The Lagrange polynomial of the $j$th unit vector is
+$1-(X-j)^{p-1}$, so $N_{ij}=(i-j)^{p-2}$. We have $N^p=0$ and
+$g=\exp N$ is the cyclic permutation taking $f(i)$ to $f(i+1)$
+by Taylor expansion. Here the exponential ends at degree $p-1$.
+For any orthogonal copy matrix $G$, the computational permutation
+$U_G|x\rangle=|Gx\rangle$ conjugates $D(v)$ to $D(Gv)$.
+In particular $U_g$ fixes $\Psi=\psi^{\otimes p}$.
+
+Let $c=6\kappa$, $J=\{3,5,\ldots,p-2\}$, $B=p^{|J|}$, and
+$m_j(v)=[v,N^jv]$. Even moments vanish by skew adjointness.
+The desired locus in phase space is
+\begin{equation}\label{eq:locus}
+ m_3(v)=c,\qquad m_j(v)=0\quad(j\in J,\ j>3).
+\end{equation}
+
+\subsection{The measurement rule}
+At any point the measured labels span an isotropic space $L$.
+Represent their eigenvalues by $\omega^{[a,v]}$ for $a\in L$.
+The record determines the entire cell $v+L^\perp$. Begin with $L=0$
+and maintain $NL\subseteq L$ and $Nv\in L^\perp$. Skew adjointness
+gives $NL^\perp\subseteq L^\perp$, so these conditions hold on the cell.
+On the symplectic quotient $A=L^\perp/L$ let $T$ be induced by $N$
+and put $d=Nv\bmod L$. The uncertainty in $d$ is exactly $\operatorname{im} T$.
+
+\begin{quote}
+If there exists a nonzero $a\in\ker T$ with $[a,d]=0$, measure the
+Weyl of a lift $\widetilde a\in L^\perp$, adjoin its label to $L$ and repeat.
+Otherwise stop. Accept only if $\dim A=2$ and $m_3(v)=c$.
+\end{quote}
+All choices can be made by a fixed elimination rule.
+Indeed $[\widetilde a,Nv]=-[N\widetilde a,v]$ is known because
+$N\widetilde a\in L$. The enlarged space is isotropic and both
+conditions persist on every outcome. The quotient dimension drops
+by two each time, giving at most $pn$ independent readings.
+
+For $j\ge3$ we have $m_j(v)=-[d,T^{j-2}d]$. These moments are
+all zero if $A=0$. At any other stop $\ker T$ is a line and pairs
+nontrivially with $d$. Thus $T$ has a single nilpotent block, of even
+length $\ell=\dim A$, and $d\notin\operatorname{im}T=(\ker T)^\perp$
+is cyclic. In particular
+\[
+ m_{\ell+1}(v)=-[d,T^{\ell-1}d]\ne0,\qquad
+ m_j(v)=0\quad(j>\ell+1).
+\]
+The nonzero value is unchanged by adding $Tw$ to $d$, and forces
+$\ell+1<p$. Consequently the accepting cells partition exactly
+\eqref{eq:locus}. This justifies the test on a representative of a cell.
+
+\subsection{The logical output on an accepted record}
+The projected input is still fixed by $U_g$, since $gL=L$ and
+$gv-v\in L^\perp$ preserve the measured character. Choose one representative $v$ by elimination and keep it for
+the entire decoding step. Apply $D(-v)$ to pass to the zero character.
+Here $D(u+l)=D(u)$ on the code for $u\in L^\perp$, $l\in L$, by
+the Weyl law. For the logical labels modulo $L$ use the lifts
+\[
+ X=Nv,\qquad Z=N^2v/c .
+\]
+Indeed $[Z,X]=1$, $gX=X+cZ$, $gZ=Z$ and $gv-v=X+cZ/2$ modulo
+$L$ since $T^2=0$. In the code take the origin $|0_L\rangle$ fixed
+by $D(Z)$ and put $|t_L\rangle=D(tX)|0_L\rangle$.
+Completing the pair and a basis of $L$ to a symplectic basis gives
+a Clifford decoder. The phase of $U_g$ on $|0_L\rangle$
+is one. Its ray is preserved, and its amplitude at the all-zero
+word is nonzero because the projector averaging the Weyls of
+$L+\langle Z\rangle$ has strictly positive origin diagonal. The
+permutation $g$ fixes that word. It now follows by conjugating
+$D(tX)$ that $U_g|t_L\rangle=\omega^{ct^2/2}|t_L\rangle$.
+
+The shifted state is invariant under
+\[
+ D(-v)U_gD(v)=\omega^{-[v,gv]/2}D(gv-v)U_g,\qquad
+ [v,gv]=m_1(v)+c/6 .
+\]
+Thus its logical amplitudes satisfy
+\[
+ f(t+1)=\omega^{c(t^2+t)/2+c/6-m_1(v)/2}f(t),\qquad
+ f(t)=f(0)\omega^{ct^3/6-m_1(v)t/2}.
+\]
+The correction $\omega^{m_1(v)t/2}$ gives the prescribed ray on
+every nonzero accepted branch. Use the same representative for
+the displacement and correction. For example, let $v'=v+\alpha Z$.
+Since $T^2=0$
+on $L^\perp/L$ we have $NZ=N^3v/c\in L$. The measurement invariant
+$NL\subseteq L$ then gives $N^2Z\in L$. Thus $Nv'$ and $N^2v'$
+still represent $X$ and $cZ$ modulo $L$, so $[N^2v',Nv']=c$.
+But $m_1(v')=m_1(v)+2\alpha$ by skew adjointness and $[Z,X]=1$.
+The changed displacement contributes $\omega^{-\alpha t}$ up to a
+common phase, exactly canceled by the change in correction.
+The result is nonstabilizer. A one-site
+Weyl eigenvector is either a coordinate vector or a quadratic phase
+of full support, by solving its translation recurrence. A nonzero
+cubic cannot agree with a quadratic on $F$.
+
+\subsection{A linear-size implementation}\label{sec:stream}
+Process one site of the block at a time, bringing in its $p$ digits
+together. Run the measurement rule to a stop on the current prefix.
+Make the acceptance decision only on the very last stop.
+Every prefix step is a permissible global step by extending the
+label by zero on later sites, since $N$ acts site by site.
+At a prefix stop at most $(p-3)/2$ logical qudits remain,
+by the bound on $\ell$ above.
+
+Here is how to avoid touching the earlier physical digits again.
+Keep the logical state displaced to zero character, with symplectic
+coordinates on $A$, and retain $T,d$ and $\mu_1=m_1(v)$ classically.
+The first prefix starts from empty data. Adding a site replaces
+$T,d$ by $T\oplus N,d\oplus0$, leaving $\mu_1$ unchanged.
+On measuring $D(a)$ on the retained register with exponent $e$,
+choose $u\in A$ with $[a,u]=e$ and displace by $-u$.
+This corresponds to exponent $[\widetilde a,v]+e$ before the
+previous displacement, and to the new representative
+$v+\widetilde u$ for any lift of $u$. The Weyl product changes
+the net displacement only by a scalar. Pass to
+$a^\perp/\langle a\rangle$ with the induced $T$, updating
+\[
+                 d\gets d+Tu\bmod\langle a\rangle,\qquad
+ \mu_1\gets\mu_1+2[u,d]+[u,Tu]
+\]
+using the old data. These formulas follow by expanding the two
+moments. Removing a fixed syndrome digit is valid even with
+entanglement across the prefix boundary. At a final two-dimensional
+stop use $c'=-[d,Td]$, logical labels $d,Td/c'$ if $c'=c$,
+and the linear correction $\mu_1/2$.
+
+At most $p+(p-3)/2$ digits are active. A nonzero Pauli label can
+be mapped to a single momentum by one-site Clifford rotations and
+controlled additions to collect its support, then measured and
+cleared. This costs $O(p)$ one- and two-site Clifford gates per
+step with arbitrary pair connectivity. Including decoding, the
+quantum cost is $O(p^2 n)$ such gates and at most $pn$ single-site
+readings. The classical finite-field elimination is separate.
+
+\subsection{A formula for the success effect}
+For $\lambda=(\lambda_j)_{j\in J}$ put
+\[
+ E_\lambda=\sum_{j\in J}\lambda_j N^j,\qquad
+ G_\lambda=(I+E_\lambda/2)(I-E_\lambda/2)^{-1}.
+\]
+Skew adjointness makes these matrices orthogonal. They fix the constant and index vectors and
+commute with the cyclic shift. The success projector is
+\begin{equation}\label{eq:effect}
+ P_c=\frac1B\sum_{\lambda\in F^J}\omega^{\lambda_3c/2} U_{G_\lambda}.
+\end{equation}
+Use the odd-dimensional phase point operators of Gross
+\cite[Theorems 6--7]{gross}. Put $R|x\rangle=|-x\rangle$ and
+$A_v=D(2v)R$. The symbol $\operatorname{tr}(A_vD(a))=\omega^{[a,v]}$ follows
+from the unique fixed word of the affine reflection. Thus symbols
+determine operators by character orthogonality and the Weyl basis.
+A joint syndrome projector has symbol the indicator of its cell,
+by averaging the character-weighted Weyls. Nested commuting
+measurements give exactly these projectors at the leaves and
+distinct leaves are orthogonal at their first split. Hence the
+symbol of success is the indicator of \eqref{eq:locus}.
+
+For $G=G_\lambda$ the trace of $A_v U_G$ has just the fixed word
+$x=2(I+G)^{-1}q_v=(I-E_\lambda/2)q_v$. Its exponent is
+$2r_v\cdot(x-q_v)=-[v,E_\lambda v]/2$, using skew adjointness.
+Fourier inversion gives exactly the same indicator on the right of
+\eqref{eq:effect}. No positivity assumption on a phase-space
+distribution has been made.
+
+The projector commutes with a common Clifford on all copies. Indeed
+a Clifford acts on $D(a)$ by a symplectic transformation and a
+character, and hence on $A_v$ by the associated affine symplectic
+transformation, by the symbol formula. Common symplectic changes
+preserve the moments and common translations are constant in the
+copy index, annihilated by $N$. For every $n$, $P_c$ thus kills
+all stabilizer powers. The zero word is killed by \eqref{eq:effect}
+and common Cliffords reach all stabilizers from it.
+
+\subsection{The one-site test}\label{sec:test}
+Suppose $n=1$ and $P_c\psi^{\otimes p}=0$. The same is true after
+the common quadratic phase and Fourier transform defining $z$ in
+Theorem~\ref{thm:words}. For $A,s\in F^\times$ choose the word
+$w_i=A f(si)$ from that theorem. Then
+\[
+ (G_\lambda^{-1}w)_i=A(f(si)-6s^3\lambda_3).
+\]
+Taking the coefficient at $w$ in \eqref{eq:effect}, changing variables
+$t=-6s^3\lambda_3$ and permuting the indices gives
+\eqref{eq:words} with $b=-c/(12s^3)$. When $p\equiv2\bmod 3$ these
+are all nonzero frequencies. When $p\equiv1\bmod 3$ just $s=1$
+will suffice. In either case Theorem~\ref{thm:words} shows that
+$\psi$ is a stabilizer. Together with the converse above this proves
+the one-site zero set for each prescribed $\kappa$.

@@ -1,0 +1,63 @@
+\subsection{The largest one-site probability}\label{sec:peak}
+
+\begin{proposition}\label{prop:peak}
+At one input site no exact five-copy protocol for a fixed pure
+nonstabilizer can succeed with probability above $3/4$ on any pure input.
+The decoder attains $3/4$ on every equal-weight two-symbol input and
+on every unit vector $(0,x,y,-y,-x)$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:opt} it suffices to bound the decoder.
+We give an integer sum of squares certificate. For amplitudes $z_i$ let
+$N=\sum_i|z_i|^2$ and extend the shear overlap $T$ in \eqref{eq:shear}
+homogeneously to unnormalized inputs. For words $u,v$ write
+\[
+ [u\mid v]=\prod_{a=1}^{|u|} z_{u_a}
+             \prod_{b=1}^{|v|}\overline{z_{v_b}},
+\]
+with repetitions counted. A subscript $s,d$ replaces each digit $i$ in
+such a polynomial by $s+di$ in $K$. Let $\chi(1)=\chi(4)=1$ and
+$\chi(2)=\chi(3)=-1$. Define
+\begin{align*}
+ A&=\sum_{d\ne0}\chi(d)\big([0112\mid4]+[1114\mid2]\big)_{0,d},\\
+ B&=\sum_{d=\pm1}\big(2[0012\mid3]+[0113\mid0]+[1113\mid1]-[1123\mid2]\\
+  &\hspace{83pt}{}-[1133\mid3]-[1134\mid4]-[2233\mid0]\big)_{0,d},\\
+ C&=3[000\mid00]+6\sum_{1\le i<j\le4}[0ij\mid ij]\\
+  &\quad+\sum_{d\ne0}\big(-2[001\mid01]-[011\mid11]+8[112\mid04]+4[114\mid33]\big)_{0,d}.
+\end{align*}
+Then
+\begin{equation}\label{eq:peak}
+ 48T-3N^5=\sum_{s\in K}
+ \big(80|A_{s,1}|^2+40|B_{s,1}|^2+40|B_{s,2}|^2+5|C_{s,1}|^2\big).
+\end{equation}
+For reproducibility the following is the full coefficient check. Use
+two integer arrays indexed by pairs of sorted five-letter words, initially
+zero. Write $[u]$ for sorting and $G$ for the matrix in \eqref{eq:shear}.
+\begin{enumerate}
+ \setlength{\itemsep}{.2em}
+ \item For each $u\in K^5$ add $48$ at $([u],[Gu])$ in the first
+ array and subtract $3$ at $([u],[u])$.
+ \item For each square of weight $w$ in \eqref{eq:peak}, take all
+ ordered pairs of its terms $a[u\mid v]$, $b[r\mid t]$ after the
+ indicated digit changes. Add $wab$ at $([ut],[vr])$ in the second
+ array, where juxtaposition concatenates words.
+\end{enumerate}
+The two arrays agree in all $126^2$ entries, with $446$ nonzero.
+This finite expansion is also supplied as a short exact check.
+Thus $T\ge1/16$ on unit vectors and $P\le3/4$ by \eqref{eq:moment}.
+Equality follows from \eqref{eq:bits} for equal weights. For the indicated
+odd vectors substitute $z_0=0$, $z_{-i}=-z_i$ into the squares.
+Each polynomial vanishes. By scaling the digits and using oddness,
+it suffices to check shifts $0,1,2$ with $d=1$.
+\end{proof}
+
+The restriction to one site matters. By \eqref{eq:shear}, $T$ multiplies
+on tensor products. A block of two balanced binary states therefore gives
+$P=\tfrac45(1-16^{-2})=51/64$.
+More generally, on $n$ balanced binary factors we have $T=16^{-n}$
+and $F=2^{-n}$. Indeed, a stabilizer with affine support of dimension
+$m$ has constant modulus $5^{-m/2}$ there. At most $2^m$ binary words
+lie in this support, by projecting onto $m$ independent coordinates.
+Its squared overlap is at most $2^{-n}(4/5)^m$, with $2^{-n}$ attained
+by the zero word. Thus no uniform lower coefficient for this decoder
+can exceed $4/5$.

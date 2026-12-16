@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{accent}{HTML}{09685F}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Five copies suffice for exact magic state concentration in dimension five},
+ pdfsubject={The copy threshold, all one-site success effects and a two-site counterexample},
+ pdfauthor={Mack Grenfell}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\scshape Five-copy magic state concentration}
+\fancyhead[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheoremstyle{result}{.65em}{.65em}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Fstab}{F_{\mathrm{stab}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\id}{\mathrm I}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\thispagestyle{empty}
+\noindent{\footnotesize\sffamily\color{accent} MACK GRENFELL\hfill AI-GENERATED PREPRINT\hfill 16 DECEMBER 2026}\par
+\vspace{8pt}
+{\noindent\fontsize{23}{26}\selectfont\bfseries\color{ink}
+ Five copies suffice for exact magic state\\
+ concentration in dimension five\par}
+\vspace{10pt}
+\noindent
+Five identical copies of an unknown pure nonstabilizer on any number of
+five-level sites suffice to extract a fixed cubic phase state by stabilizer
+operations. The success probability lies between $9/20$ and $4$ times the
+infidelity to the nearest stabilizer. With four copies, a protocol exact
+for a fixed pure nonstabilizer target must fail on every input.
+For one site we classify all possible success probabilities. They arise
+by choosing how often to retain each of 120 outcomes of one instrument.
+Keeping them all gives the pointwise optimum, with maximum $3/4$ and Haar
+mean $40/63$. On two sites, choosing the cyclic order of the copies after
+a measurement can already beat our decoder.
+
+\section{Results}
+Put $K=\F$, $\omega=e^{2\pi i/5}$, $V=K^n$ and $D=5^n$. Each copy is a unit
+vector $\psi\in\C^V$ on $n\ge1$ five-level sites (ququints), with arbitrary
+entanglement. Write
+\[
+ M_5=5^{-1/2}\sum_{t\in K}\omega^{t^3}\ket{t},\qquad
+ F=\Fstab(\psi)=\max_{g\ {\rm stabilizer}}|\langle g,\psi\rangle|^2,
+\]
+where $g$ ranges over unit stabilizers of the whole block. A fixed
+instrument may prepare stabilizer ancillas or their mixtures, apply
+Cliffords, measure Paulis by their spectral projectors, discard registers
+and use classical randomness and feedforward. It has no description of $\psi$.
+Success is flagged in finite time, with no uniform depth bound.
+\emph{Exactness} means that wherever success has positive probability,
+the corrected output conditioned on success, averaged over all records
+and randomness, equals the designated pure target.
+
+\begin{theorem}[Uniform concentration]\label{thm:five}
+For every $n$ one such instrument on $\psi^{\otimes5}$ returns $M_5$
+exactly on success. Its probability satisfies
+\begin{equation}\label{eq:bounds}
+ \frac9{20}(1-F)\ \le\ P(\psi)\ \le\ \min\{1-F^5,\,4(1-F)\}.
+\end{equation}
+The slope $4$ and both endpoints in the second-order expansion \eqref{eq:second} are sharp. The circuit uses $O(n)$ one- and
+two-site Clifford gates and $O(n)$ single-site readouts.
+\end{theorem}
+
+\begin{theorem}[Copy threshold]\label{thm:lower}
+Fix $n$ and a pure nonstabilizer target on any finite number of sites.
+With at most four copies, exactness on a set of pure inputs of positive
+Haar measure forces zero success probability on every pure input.
+\end{theorem}
+
+\begin{theorem}[One site]\label{thm:opt}
+For $n=1$, a five-copy instrument exact for a fixed pure nonstabilizer
+on $m\ge1$ sites succeeds somewhere only if the target is Clifford-equivalent
+to $M_5\otimes\ket0^{\otimes(m-1)}$. For each such target the success
+effects on the symmetric subspace form a $120$-dimensional box
+\eqref{eq:box}. Its largest element gives $P(\psi)$ on every pure input
+and is the unique maximizer of Haar mean success.
+\end{theorem}
+
+\begin{theorem}[Two sites and beyond]\label{thm:adapt}
+For each $n\ge2$ another exact five-copy instrument for $M_5$ succeeds
+on every pure nonstabilizer and strictly exceeds $P$ on some inputs.
+\end{theorem}
+
+\newpage
+\input{background}
+\input{decoder}
+\input{probability}
+\input{threshold}
+\input{optimum}
+\newpage
+\input{peak}
+\newpage
+\input{adaptive}
+\newpage
+\input{haar}
+\newpage
+\input{verification}
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{.35em}
+\input{references}
+\end{thebibliography}
+\end{document}

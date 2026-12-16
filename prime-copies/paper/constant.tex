@@ -1,0 +1,98 @@
+\section{An explicit success constant}\label{sec:constant}
+
+The one-site compactness argument and the inverse estimate can
+both be made quantitative. We give a closed value to specify the
+dependence on $p$. The bound is too small for estimating the
+number of repetitions in an experiment.
+
+\paragraph{One site.}
+Let $B=p^{(p-3)/2}$ and set
+\[
+\begin{aligned}
+ t&=\frac1{8B(p-1)}, &\beta&=2^{-p}pt/4, &d&=2p,\\
+ H&=B(4p)^p+(d+1)^2, &L&=(d^2+d)/2, &R&=(d+1)^d,\\
+ W_0&=\big(1+H(dH)^L\big)^{2(p-1)R}.
+\end{aligned}
+\]
+We claim that $c_1=\beta/(BW_0)$ works in \eqref{eq:lines}.
+For $\delta\le t$, \eqref{eq:tangent} gives
+$Q_1\ge p\delta/(4B)$. Indeed, dividing the right side by
+$\sqrt{p\delta/B}$ for $\delta>0$ leaves at least
+$1-(p-1)t/2-\sqrt{B(p-1)t/2}\ge1/2$.
+
+Extend $Q_1$ to a homogeneous polynomial on $d$ real coordinates
+$X$ by using the unnormalized vector in the projector expectation.
+Put
+\[
+             J(X)=B Q_1(X)+(\|X\|^2-1)^2 .
+\]
+Its coefficients belong to $\mathbb Z[i,\omega]$. The sum of their
+absolute values under any embedding is at most $H$, since
+\eqref{eq:effect} gives $Bp^p$ products of $2p$ linear forms,
+each of coefficient norm two, before adding the last square.
+On the compact set
+\[
+     1/2\le\|X\|^2\le3/2,\qquad
+     1-F_{\rm stab}(X/\|X\|)\ge t
+\]
+the polynomial is positive by the one-site zero set. Its boundary
+values are at least $\beta$, by the small-$\delta$ estimate and
+homogeneity at the infidelity boundary, and the added square
+at the two radii. If this set is empty there is nothing to prove.
+
+Suppose its minimum $m$ is less than $\beta$. Minimize
+$J+s\sum_i X_i^{d+2}$ on the same set as $s\downarrow0$.
+Uniform convergence gives interior minimizers $X_s$ for all
+small $s>0$, with $J(X_s)\to m$. At these points
+\[
+         X_i^{d+1}=-T\partial_i J,\qquad T=1/((d+2)s).
+\]
+For each of the $R$ monomials $X^a$ with every $a_i\le d$, expand
+$JX^a$ and replace excessive powers using this rule, taking the
+least eligible index each time. Total degree starts at most
+$d^2+d$ and falls by at least two per replacement along any
+expansion path. Thus the resulting matrix $M(T)$ of coefficients
+in those monomials has row sums of coefficient norms at most
+$H(dH)^L$, counting powers of $T$ as well. This bound holds in
+every embedding. At $X_s$ the vector of monomial values is nonzero
+(it includes $1$) and is an eigenvector with eigenvalue $J(X_s)$.
+No uniqueness of polynomial remainders is needed.
+
+The coefficient of the highest power of $T$ in
+$\det(YI-M(T))$ is a nonzero polynomial $P(Y)$. Dividing by that
+power and passing to the limit gives $P(m)=0$.
+The product of its conjugates over the embeddings of
+$\mathbb Q(i,\omega)$ is a nonzero integer polynomial of coefficient
+norm at most $W_0$. Indeed the determinant expansion is bounded
+by the product of the row norms, and there are at most $2(p-1)$
+embeddings. After removing powers of $Y$ the constant term has
+modulus at least one. Hence a nonzero root of modulus at most one
+has modulus at least $1/W_0$. Thus $m\ge\min\{\beta,1/W_0\}$ in
+all cases. Restricting to unit vectors proves the claim.
+
+\paragraph{All sites.}
+With the small-moment threshold in \eqref{eq:small}, put
+\[
+\begin{aligned}
+ \gamma&=[2(B-1)]^{-2}, &\tau&=\gamma^3/8, &
+ \rho&=\gamma^3\tau^3/4,\\
+ \epsilon&=\rho^3/256, &a&=\rho/4, &C&=4/(\rho^5\epsilon^2),\\
+ R_0&=p^{\lceil(C/a)^4\rceil}C/\tau, & b&=\tau a\gamma/2 .
+\end{aligned}
+\]
+If $\mu\ge\gamma$, the level set $S$ in Section~\ref{sec:prob}
+has size $\gamma M/2\le s\le M/\tau$, since
+$\sum f^2\le s+\tau M$. Its energy is at least $2\rho s^3$.
+In Lemma~\ref{lem:additive}, $|A|\ge as$ and each difference
+has at least $\rho\epsilon^2 s^3/4$ walks, giving $|A-A|\le Cs$.
+Thus $K\le C/a$, $|V_0|\le R_0 M$, and the $f$-mass of $V_0$
+is at least $bM$. The rank argument gives $p^r\le R_0/b$,
+hence $F_*\ge b^2/R_0$. Combining \eqref{eq:lines} and
+\eqref{eq:small}, a valid choice in Theorem~\ref{thm:main} is
+\[
+                c_p=\min\big\{1/(2B),\ c_1(b^2/R_0)^{p-1}\big\}.
+\]
+In particular one may take $c_p\ge p^{-p^{O(p)}}$.
+Indeed $H,R$ and the reciprocals of $\gamma,\tau,\rho,\epsilon,a,b$
+are all at most $p^{O(p)}$, as is $C$, so $\log_p W_0$ and
+$\log_p R_0$ have the same upper bound.

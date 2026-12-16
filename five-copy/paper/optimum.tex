@@ -1,0 +1,372 @@
+\section{The one-site optimum}\label{sec:optimum}
+
+For $n=1$, a productive success map must fix both collective Pauli values.
+Inside a sector, two more checks determine its code. We first classify
+these codes, then bound their total weights by testing them at twenty
+points of phase space.
+ 
+\subsection{Collective sectors}
+
+Let $A=\one\otimes K^2$ in the five-copy label space.
+It is isotropic since $5=0$ in $K$. Its characters are the values of
+$S$ from \eqref{eq:joint}, by taking $v=0$ there. Its sector projectors
+commute with copy permutations, so they split $\mathcal S_5$ into
+orthogonal parts. A suitable common one-site Clifford takes any nonzero character
+to the sector
+\[
+ Z^{\otimes5}=1,\qquad X^{\otimes5}=\omega^a,\qquad a\ne0.
+\]
+Take its kernel direction to $Z$. Scalar Pauli phases cancel
+in fifth powers.
+
+Write $Q(x)=\sum_i x_i^2$ and $C(x)=\sum_i x_i^3$ for $x\in K^5$.
+The first constraint requires $\sum_i x_i=0$. Such words, up to
+permutation and a common translation, have the six types
+\[
+ 00000,\quad 01234,\quad (0,0,0,h,-h),\quad (0,h,h,-h,-h)
+ \qquad (h=1,2).
+\]
+Types $4+1$ and $3+2$ would be constant, while $2+1+1+1$ replaces one
+residue in $01234$ by another, changing the sum. For the other repeated
+types translate the triple or singleton to zero. Their $Q$ values
+$2h^2,4h^2$ exhaust $K^\times$.
+
+Each type gives one symmetric vector in the trivial sector. This
+six-dimensional space is spanned by projections of stabilizer powers.
+The five quadratic phases $\omega^{l Q(x)}$ on sum-zero words span the
+functions of $Q$, and the constant-word orbit separates the two types at
+$Q=0$. Every sector projector is a sum of collective Weyls with scalar
+coefficients. Each such Weyl sends a stabilizer power to another
+stabilizer power up to phase. Thus the full span of stabilizer powers
+is preserved by projection, and every exact success map kills the
+trivial symmetric sector.
+
+In the sector $a\ne0$ the distinct-residue type drops out by translation
+invariance. The relative coordinates lie in the nondegenerate
+three-dimensional dot-product space
+\[
+ B=\one^\perp/\langle\one\rangle.
+\]
+Choose a linear section into $\one^\perp$ and use the basis
+$\ket{x}_a=5^{-1/2}\sum_u\omega^{-a u}\ket{x+u\one}$, writing $x$
+for the chosen representative. This encoding is Clifford by linear
+relabeling and a Fourier preparation. The five symmetric modes, up to
+normalization, are the stabilizer $\ket{0}_a$ and the vectors
+\begin{equation}\label{eq:modes}
+ v_q(x)=\one_{\{Q(x)=q\}}\,\omega^{-a C(x)/(3q)}
+ \qquad(q\in K^\times).
+\end{equation}
+Indeed shifting by $u\one$ adds $3uQ(x)$ to $C(x)$ and leaves $Q$
+fixed. Project the equal sum of words with $Q=q$, $C=0$ onto the
+sector to obtain \eqref{eq:modes}. Each of these four types gives just
+one vector for this character. On physical sum-zero words the amplitude
+of the encoded mode is exactly $5^{-1/2}\one_{\{Q=q\}}\omega^{-aC/(3q)}$.
+In particular it is independent of the section and invariant under
+every permutation of the copies.
+
+\subsection{Two relative checks}
+
+Take a success map $J$ in the Choi decomposition nonzero on $\mathcal S_5$, with a fixed pure
+nonstabilizer target. Fix a sector where its symmetric restriction is
+nonzero, in the above coordinates. Sandwiching \eqref{eq:branch}
+by the sector projection kills labels outside $A^\perp$. On the sector
+the remaining Weyls act as relative Weyls with labels in
+\[
+ M=((L\cap A^\perp)+A)/A \ \subseteq\ A^\perp/A=B\oplus B.
+\]
+Indeed a zero-sum shift acts by translation modulo $\one$ with a
+constant phase, and a zero-sum momentum acts by the induced character.
+Labels differing by $A$ combine without cancellation since the sector
+is compatible on $L\cap A$. The restricted effect is therefore a
+positive multiple of a code projector with checks $M$.
+The restricted Choi vector is still a stabilizer multiple. The restricted
+map has rank at least five since its range contains the target, so
+$\dim M\le2$. Its code projection kills $\ket0_a$. In
+\eqref{eq:code} only momenta contribute to the expectation there,
+so some check $Z(d)$ has nonzero exponent $\alpha$. If this were the
+only independent check, the projection would restrict to the plane
+$d\cdot x=\alpha$. The plane of differences $d^\perp$ has an
+anisotropic vector since $B$ has no totally isotropic plane.
+Along a line in that direction $Q$ takes three values, at least two
+nonzero. Two projected modes in \eqref{eq:modes} would have disjoint
+nonempty supports, contradicting the one-dimensional symmetric image.
+Thus $\dim M=2$.
+
+Both input and output codes now have rank five. For the output code,
+trace the restricted Choi projector over its input. Decode both codes
+with Cliffords and remove fixed digits. The resulting scaled one-site
+unitary has a maximally entangled stabilizer Choi vector. Its two
+independent checks project bijectively to each side since there is no
+local check. The Choi identity then conjugates each input Pauli to a
+Pauli, up to phase. Thus the unitary is Clifford and we may test the
+target in any Clifford decode, up to adjoining fixed stabilizer digits.
+
+\begin{lemma}\label{lem:rigid}
+The check space $M$ contains $Z(d)$ with nonzero outcome exponent,
+$d\ne0$ and $Q(d)=0$. Its shifts span $\langle d\rangle$.
+Every label in $M$ of the form $b\otimes e=(e_q b,e_p b)$ lies in
+$\langle(0,d)\rangle$. The decoded target is Clifford-equivalent to $M_5$.
+\end{lemma}
+\begin{proof}
+Use the check $Z(d)$ just obtained, restricting to $d\cdot x=\alpha$.
+
+If both checks are diagonal, we restrict to an affine line. Nonconstant
+$Q$ on that line takes at least two distinct nonzero values, giving two
+nonzero columns of disjoint support in \eqref{eq:modes}. Constant $Q=0$
+would give no image. At a constant nonzero value the direction $b$ of
+the line is null, meaning $Q(b)=0$. By the six types above any nonzero
+null vector of $B$ lifts to a permutation of the five residues, hence
+$C(b)=0$. The cubic along the line then has degree at most two and
+the output is a stabilizer. All these cases are impossible.
+
+Thus the other check translates by some $b\ne0$ with $b\cdot d=0$.
+Write the plane as $x=x(s)+t b$ with $x(s)$ affine and $s,t\in K$.
+After decoding, the four columns are
+\begin{equation}\label{eq:table}
+ D_q(s)=\sum_{t\in K}
+ \omega^{R t^2+(U s+V_0)t}\,v_q(x(s)+t b)
+\end{equation}
+up to a common scalar. Indeed if the translating label is $(b,f)$
+with exponent $\beta$, its normalized eigenbra on this line has entries
+\[
+ 5^{-1/2}\omega^{-(f\cdot b)t^2/2+(\beta-f\cdot x(s))t}.
+\]
+This follows by shifting $t$ by one in the eigenvector equation.
+The readout is Clifford, using a quadratic phase and a Fourier gate.
+In particular $f$ proportional to $d$ gives $U=0$. The table must
+have rank one.
+
+Suppose $Q(b)\ne0$. Completing the square gives
+$Q(x)=Q(b)(t+\ell(s))^2+r(s)$. Here $r$ is nonconstant. It is the
+norm square along the line $d\cdot x=\alpha$ in the nondegenerate
+plane $b^\perp$. A line of constant norm there would have a null
+direction perpendicular to its base point, hence pass through zero.
+In row $s$ the nonzero columns are exactly
+\[
+ \big(r(s)+\{0,Q(b),-Q(b)\}\big)\setminus\{0\},
+\]
+since two fifth roots cannot cancel. Distinct translates of this
+three-element set remain distinct after removing zero. This contradicts
+rank one.
+
+We may now permute the copies so $b_i=i$. Use fresh relative coordinates, with section
+\[
+ x_i=t i+y i^2-z i^3,\qquad Q(x)=2zt-y^2,\qquad
+ C(x)=-3y(t^2+z^2).
+\]
+The identities follow by summing powers of $i$. As $b\cdot x=z$ and
+$d\cdot b=0$, the plane constrains only $y,z$. For $z\ne0$ and
+$q\ne0$ the unique contributing $t$ and its exponent in $v_q$ are
+\begin{equation}\label{eq:unique}
+ t=\frac{q+y^2}{2z},\qquad
+ \frac{a y(t^2+z^2)}{q}=\frac{a y(q+2y^2)}{4z^2}.
+\end{equation}
+We used $y^5=y$ and $z^4=1$. In these rows all entries are fifth roots.
+Rank one forces the coefficients of $q^2$ and $q$ in the total exponent
+to be independent of the row, since two rows differ by a constant phase
+at all four nonzero $q$ and the degree is at most two.
+
+If $d$ is not parallel to $b$, set $z=s$, $y=k s+l$ with $l\ne0$,
+and use $s\ne0$. The coefficient $R/(4s^2)$ forces $R=0$.
+The coefficient of $q$ is then
+\[
+ \frac{a(k s+l)+2s(U s+V_0)}{4s^2},
+\]
+which cannot be constant on $K^\times$ because $al\ne0$. Thus $d$
+is parallel to $b$. Rescale so that $d=b$, $z=\alpha$, $y=s$.
+Now constancy of the coefficient of $q$ in
+\eqref{eq:table}--\eqref{eq:unique} forces $R=0$ and
+$U=-a/(2\alpha)\ne0$. The remaining phase as a function of $s$ is
+cubic with leading coefficient $a/(4\alpha^2)$. Removing lower terms
+and rescaling as in Section~\ref{sec:decoder} yields $M_5$. As $U\ne0$,
+the second momentum is independent of $b$. Adding a multiple of the
+label $(0,b)$ cannot make the momentum parallel to the shift.
+This proves the assertion about $b'\otimes e$.
+\end{proof}
+
+\subsection{All attainable success effects}\label{sec:effects}
+
+Return to the full branch. Each forced check \eqref{eq:forced} lies
+in $A^\perp$ and projects to a label of the form $b'\otimes e$ in
+$M$. By Lemma~\ref{lem:rigid} for the five directions other than $Z$
+this projection is zero. Those checks are collective, and two already
+span $A$. Thus $A\subseteq L$ for every branch contributing on
+$\mathcal S_5$. In particular its effect is supported in one collective
+sector. Reading the sector first preserves the success probability on
+every symmetric input. Branches that killed the whole symmetric space
+still kill each symmetric sector.
+
+\topic{Coordinates for the effects}
+In each nontrivial sector $S$ fix the common Clifford used above.
+Return vectors to the physical sector by the inverse Clifford and
+understand this identification throughout. Put $w_{S,q}=v_q/\sqrt{N_q}$
+in the sector basis, where $N_q=\|v_q\|^2$. In \eqref{eq:unique} there
+are $20$ solutions with $z\ne0$ for every $q\ne0$. At $z=0$ there are
+ten more if $q$ is a square and none otherwise. Thus $N_q=30$ for
+squares and $20$ for nonsquares. For $j\in K$ put
+\[
+ e_{S,j}=\sum_{q\ne0}\frac{\omega^{-jq}}{\sqrt{N_q}}\,w_{S,q}.
+\]
+The four $w_{S,q}$ are orthonormal. In particular $\|e_{S,j}\|^2=1/6$.
+
+Let $\Pi$ project onto $\mathcal S_5$. For a target Clifford-equivalent
+to the padded cubic, the possible success effects $E_{\rm ok}$ satisfy
+exactly
+\begin{equation}\label{eq:box}
+ \boxed{\displaystyle
+ \Pi E_{\rm ok}\Pi=4\sum_{S\ne0}\sum_{j\in K}
+     t_{S,j}\ket{e_{S,j}}\bra{e_{S,j}},
+ \qquad 0\le t_{S,j}\le1 .}
+\end{equation}
+The $24\cdot5$ parameters vary independently. For any other pure
+nonstabilizer target the only possible compression is zero by
+Lemma~\ref{lem:rigid} and the output decoding argument.
+
+\topic{A single code}
+Use the permutation $d$ of the five digits from Lemma~\ref{lem:rigid}
+as index vector in place of $(i)_i$. In the full coordinates
+\[
+ x=u\one+t d+y d^2-z d^3+\nu d^4
+\]
+powers are entrywise. In the sector $\nu=0$, the $u$ ket has amplitudes
+$5^{-1/2}\omega^{-au}$, and $z=d\cdot x$, $y=-d^2\cdot x$.
+The two relative checks require $z=\alpha\ne0$ and the Fourier bra in
+\eqref{eq:table} with $R=0$, $U=-a/(2\alpha)$, $V_0=2\alpha j$
+for some $j$. The normalized partial isometry decoding the relative
+code acts by
+\[
+ (D_{\alpha,j}\xi)(y)=5^{-1/2}\sum_t
+       \omega^{(Uy+2\alpha j)t}\xi(t,y,\alpha).
+\]
+It kills the constant-word mode. Substitution of \eqref{eq:unique}
+gives
+\begin{equation}\label{eq:branchcomp}
+ (D_{\alpha,j}w_{S,q})(y)=
+ \frac{\omega^{a y^3/(4\alpha^2)+j y^2}}{\sqrt5}\,
+ \frac{\omega^{jq}}{\sqrt{N_q}} .
+\end{equation}
+Hence the bare projector of this code compresses to
+$\ket{e_{S,j}}\bra{e_{S,j}}$. Neither $\alpha$ nor the permutation
+appears in the compression. There are no relative phases from
+permuting copies, by the physical formula after \eqref{eq:modes}.
+
+\topic{A bound on the sum of weights}
+Write $R_0\ket x=\ket{-x}$. Use the phase points of Gross
+\cite[Thms.~6--7 and Lem.~9, pp.~5--6]{gross}, with the symbol
+\[
+ \sigma_B(x,p)=\tr\big(W(2x,2p)R_0 B\big).
+\]
+The single fixed basis word gives
+$\sigma_{W(q,s)}(x,p)=\omega^{s\cdot x-p\cdot q}$. Thus $\sigma_I=1$,
+and by \eqref{eq:code} a code projector has symbol the indicator of
+$s\cdot x-p\cdot q=\lambda(q,s)$ for all its checks. After the common
+Clifford for this sector, all effects in the Choi decomposition,
+including failures, are still weighted code projectors summing to $I$.
+Their symbols are nonnegative and sum to one at each point. This step
+uses the failure effects, since a general positive operator need not
+have nonnegative symbol.
+
+For the code just described the equations are
+\[
+ \nu=0,\qquad \one\cdot p=-a,\qquad z=\alpha,\qquad
+ d\cdot p=-Uy-2\alpha j .
+\]
+Indeed, momentum in the displayed position basis is obtained by
+multiplying by the transpose of its basis matrix. The last check shifts
+$t$ by one with phase $-Uy$ and has eigenvalue $\omega^{2\alpha j}$.
+
+The label $j$ does not depend on the lift of the null line.
+Write $d'=s d+b\one$ with $s\ne0$. On the same support,
+$\alpha'=s\alpha$, $y'=s^2y-2sb\alpha$ and $U'=U/s$. Thus
+\[
+ d'\cdot p=s(d\cdot p)-ab=-U'y'-2\alpha'j.
+\]
+This equation determines $j$ uniquely. Changing a relative
+representative from $x$ to $x+c\one$ multiplies its sector ket
+by $\omega^{ac}$ and the mode coefficient in \eqref{eq:modes}
+by $\omega^{-ac}$. Hence the physical compression and the
+phase-point test use the same label in every section.
+
+Fix $j$. Choose distinct positions $l,m$ uniformly in order and let
+$\epsilon_l$ denote a coordinate vector. Test all the codes at
+\begin{equation}\label{eq:points}
+ x=\epsilon_l-\epsilon_m,\qquad
+ p=-\tfrac a2(\epsilon_l+\epsilon_m)-2j x .
+\end{equation}
+For \emph{any} such permutation $d$, the collective equations hold and
+$z=d_l-d_m$ is uniform on $K^\times$. Whenever $z=\alpha$ we have
+$y=-\alpha(d_l+d_m)$ and
+\[
+ d\cdot p=-a(d_l+d_m)/2-2j\alpha=-Uy-2\alpha j .
+\]
+Each bare projector for this $S,j$ therefore has mean symbol $1/4$.
+The sum of its weights $\gamma$ from \eqref{eq:branch}, over all such
+maps, is at most four. This proves the inclusion in \eqref{eq:box},
+with no restriction on the order or adaptivity of Pauli measurements.
+
+\topic{Realization and uniqueness}
+Read $S$, reject zero and rotate as above. Fix $d_i=i$. Read
+$z=\alpha$, reject zero, apply the phase $Uyt$ and Fourier transform
+$t$. Its outcome is $2\alpha j$. By \eqref{eq:branchcomp}, removing
+$j y^2$ and rescaling the cubic gives $M_5$. Apply the desired Clifford
+encoding and retain this record with probability $t_{S,j}$. Forgetting $\alpha$
+after correction gives the factor four in \eqref{eq:box}.
+This proves attainability even in the operational model.
+
+The five matrices for fixed $S$ are linearly independent. Their
+$(q,q')$ entries, after multiplication by $\sqrt{N_qN_{q'}}$, are
+$\omega^{j(q'-q)}$. These differences run over $K$, so Fourier
+inversion recovers all five coefficients. Even the probabilities on
+pure powers determine the compression. After homogeneous extension
+their coefficients in the amplitudes and their conjugates are its
+entries in the symmetric occupation basis up to nonzero multinomial
+factors. These monomials are independent by changing to real and
+imaginary coordinates.
+
+\topic{The optimum}
+Keeping all records with $z\ne0$ realizes the largest element in
+positive order. In the rotated sector $c=0$, $h=ar$, and $z=-r$.
+Thus this is the decoder's success event. Common Clifford covariance
+of the joint eigenspaces in \eqref{eq:joint} gives the same conclusion
+in the original sector. The zero sector contributes nothing.
+
+By Fourier orthogonality the eigenvalues at the optimum are $20/N_q$
+on the modes and zero on the remaining directions. On $\mathcal S_5$
+the spectrum is therefore $0,2/3,1$ with multiplicities $30,48,48$.
+The Haar fifth moment is $\Pi/\binom95=\Pi/126$, as one sees by
+integrating the monomials of a normalized complex Gaussian vector.
+Consequently the mean success is
+\[
+ \frac{1}{189}\sum_{S\ne0,j}t_{S,j}\ \le\ \frac{40}{63},
+\]
+with equality precisely for the largest compression. This proves
+Theorem~\ref{thm:opt}. Both the operator comparison and exactness apply
+to any joint state supported on $\mathcal S_5$, by \eqref{eq:pureline}. Compare \cite[Cor.~4, p.~5]{rl}.
+A tensor power of a mixed state need not have this support.
+
+\topic{An operational reading of the bound}
+For a finite deterministic adaptive tree there is another way to see
+the factor four. Precompose \emph{every} prefix with the Clifford
+encoding of the relative space into the fixed sector, including the
+inverse common Clifford. The effects now act on $\C^B$. Before the
+first informative readout a nonzero prefix has effect $cI$.
+Indeed, trace its stabilizer Choi projector against the next Pauli
+eigenprojector. Only labels with output in that Pauli direction survive.
+Modulo the labels with zero output this adds at most one generator.
+Thus either all child effects remain scalar or the readout adds one
+common nontrivial input check, with only its eigenvalue depending on
+the outcome. Read commuting Paulis one at a time.
+
+Every productive descendant must retain this check, since its effect
+is bounded by the child effect and the check acts as a scalar on its
+code. Its shift, or its momentum if the shift is zero, fixes the null
+line by Lemma~\ref{lem:rigid}. Permute that line to $d_i=i$ once for
+the entire prefix. The twenty projectors indexed by $\alpha,j$ are now
+orthogonal on the relative space, by the $z$ readout and Fourier
+orthogonality in $t$. Each can carry total weight at most $c$ below
+the prefix. The prefixes just before first information are disjoint
+and their $c$ sum to at most one. Every productive path reaches one,
+since its relative effect has rank five. Summing over the four values
+of $\alpha$ gives the claimed bound for each $j$. Compressing at the
+outset is essential here, since a collective readout adds a check on
+the full space while giving no information in a fixed sector.

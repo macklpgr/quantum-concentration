@@ -1,0 +1,137 @@
+\section{An advantage from choosing the cycle}\label{sec:adaptive}
+
+The decoder needs only one symmetry. In Section~\ref{sec:decoder} the
+assumption of identical copies enters the amplitude proof solely through
+cyclic invariance of $\Phi$. A measurement that reveals an ordering of the
+copies can preserve the corresponding cycle without preserving all
+permutations. We use this freedom on two sites.
+
+\subsection{The modified instrument}
+
+Write $x_i,y_i$ for the two digits of copy $i$. Begin by measuring the
+collective labels $c,a$ from Section~\ref{sec:decoder}. These are the
+commuting collective Paulis in \eqref{eq:joint}. Their projectors commute
+with every permutation. On every sector except
+\begin{equation}\label{eq:special}
+ c=(0,0),\qquad a=(1,0)
+\end{equation}
+run the decoder unchanged. Equivalently one may repeat the decoder
+from the start, since its first measurements read these same labels.
+
+In \eqref{eq:special} measure the four differences $y_i-y_0$ for
+$i=1,\ldots,4$ by diagonal Paulis. They commute with the sector checks.
+There are three cases.
+\begin{enumerate}
+ \setlength{\itemsep}{.2em}
+ \item If the five $y_i$ are equal, retain the original order.
+ \item If all are distinct, give copy $i$ the new index $y_i-y_0$.
+ \item In every other case declare failure.
+\end{enumerate}
+Run the decoder in the retained or new order. In the second case the
+allowed second-site words in that order are exactly $y'_k=k+u$,
+$u\in K$. A cyclic shift merely changes $u$. The difference projector
+is therefore invariant under this cycle, as it is in the first case.
+The projected state is fixed by the cycle, so the cubic output on
+success is exact for \emph{every} input power. No individual $y_i$ was read.
+
+The original test in \eqref{eq:special} is $\sum_i i x_i\ne0$ by
+\eqref{eq:score}. In the distinct case it becomes $\sum_i y_i x_i\ne0$,
+since $\sum_i x_i=0$. Both tests depend only on the words modulo
+common translation of each digit. This makes the change in probability
+particularly simple to compute.
+
+\subsection{A seven-term input}
+
+Let $\psi_{xy}=A(x,y)/\sqrt{52}$, with the following nonzero entries.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$(x,y)$ & $(0,0)$ & $(1,1)$ & $(2,2)$ & $(2,4)$ & $(3,1)$ & $(3,3)$ & $(4,3)$\\
+$A(x,y)$ & $4$ & $1$ & $-\omega^3$ & $4\omega^2$ & $-\omega^4$ & $4$ & $\omega^3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For this input the increase in probability is exactly
+\begin{equation}\label{eq:gain}
+ \Delta=\frac{4(3856\sqrt5-6544)}{5\cdot52^5}>0 .
+\end{equation}
+We give the count. A pair of sum-zero words $x,y$, modulo translations
+$(x_i,y_i)\mapsto(x_i+u,y_i+v)$, has probability mass in
+\eqref{eq:special} equal to
+\begin{equation}\label{eq:classmass}
+ \frac{1}{25\cdot52^5}
+ \left|\sum_{u,v\in K}\omega^u\prod_i A(x_i+u,y_i+v)\right|^2 .
+\end{equation}
+Indeed the collective Fourier bra has entries $\omega^u/5$ on this
+orbit of size $25$. Henceforth suppress the common denominator.
+
+\topic{Counting the original passes}
+For a nonconstant sum-zero $x$, its class in $B$ is nonzero. In a
+uniform random ordering the digit vector $(i)_i$ runs uniformly over
+the six null directions, up to scaling and translation. The fraction
+passing is $1$, $2/3$ or $5/6$ as $Q(x)$ is a nonsquare, a nonzero
+square or zero. For $q\ne0$ the six types in Section~\ref{sec:optimum}
+give a single permutation orbit of $N_q$ relative words at fixed $q$.
+Random ordering is uniform on this orbit, with $20$ words passing
+by Section~\ref{sec:effects}. For the last case, a null direction is orthogonal
+only to itself among null directions, since $B$ has no totally isotropic
+plane. All orders have the same squared sum in \eqref{eq:classmass}.
+
+\topic{One line}
+The support lies on $y=x$ and $y=2x$. A nonconstant word on one line
+can translate within the support only along that line. Otherwise its
+translated line meets the support in at most one point. Neither line
+is full, so the distinct case cannot occur. Constant words change
+nothing. By the six types in Section~\ref{sec:optimum}, the remaining
+words on $y=lx$ have $5-2j$ copies of $t$ and $j$ each of $t\pm h$,
+$j,h\in\{1,2\}$. There are respectively $20,30$ orders for $j=1,2$,
+of which $20$ pass in either case. All are now rejected.
+With $A_t=A(t,lt)$ the loss per $(j,h)$ is
+\[
+ 20\left|\sum_{t\in K}\omega^t A_t^{5-2j}
+                      A_{t+h}^{j} A_{t-h}^{j}\right|^2.
+\]
+For either slope the four squares, in lexicographic order of $(j,h)$, are
+\[
+ 24-8\sqrt5,\quad 0,\quad 640+128\sqrt5,\quad 6144-2048\sqrt5 .
+\]
+For example, on the first line the four sums are
+$-4(\omega+\omega^4)$, $0$, $16(\omega^2-1)$ and
+$64(\omega+\omega^3)$. The loss per line is $136160-38560\sqrt5$.
+
+\topic{Both lines}
+The two zero-sum equations force the nonzero first digits on each
+line to sum separately to zero. Each occupied line needs at least two
+distinct nonzero points. Thus only the zero translation contributes in
+\eqref{eq:classmass}. A pair must be $23$, and a triple is $113$ or
+$122$ on the first line, $442$ or $433$ on the second. This leaves the
+following complete count, with the origin listed on the first line.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+$y=x$ & $y=2x$ & Orders & Old passes & New passes & Square & Change\\
+\midrule
+$023$&$23$ &120&80&120&4096&$+163840$\\
+$113$&$23$ &60 &40&0&256&$-10240$\\
+$122$&$23$ &60 &60&0&16&$-960$\\
+$23$&$442$ &60 &40&0&256&$-10240$\\
+$23$&$433$ &60 &60&0&16&$-960$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first row has distinct second digits, with $\sum_i y_i x_i=4$.
+The net change is $141440-2(136160-38560\sqrt5)$ before restoring
+the denominator. This proves \eqref{eq:gain}.
+
+For $n>2$ make the same change when $c=0$ and the first two entries
+of $a$ are $1,0$, using the second site to order all copies. Padding
+the example by zero sites preserves the gain, since the extra digits
+contribute nothing to the score and their Fourier labels are unrestricted.
+Mix the modified circuit equally with the original to preserve positive
+coverage everywhere and half the gain. This proves Theorem~\ref{thm:adapt}.
+The change can also cost probability. On the equal superposition of
+$(0,0),(1,1),(4,4)$ only the first line occurs. The triple with
+$t=0,h=1$ has positive mass and is lost. Whether some other instrument
+is pointwise optimal remains open.
