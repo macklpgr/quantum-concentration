@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for Five copies suffice for exact magic state concentration in dimension five"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v3"
+date-released: "2026-12-16"
+commit: "a7761a73016382abd2d4c0219e4027620fe1e52b"
+url: "https://github.com/macklpgr/quantum-concentration/releases/tag/v3"
+preferred-citation:
+  type: generic
+  title: "Five copies suffice for exact magic state concentration in dimension five"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-16"
+  version: "v1"
+  url: "https://hexagonmath.org/2612.03080v1"
+  notes: "Preprint, hexagon:2612.03080v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."

@@ -1,6 +1,6 @@
 # Five copies suffice for exact magic state concentration in dimension five
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean statement](formal/FiveMain.lean) · [Verification notes](evidence/coverage.md)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean statement](formal/FiveMain.lean) · [Verification notes](evidence/coverage.md) · [Citation](#citation)
 
 On one five-level site, a single five-copy circuit maximizes the probability of extracting a fixed cubic phase state at every pure input. Every other probability attainable by an exact protocol for this target comes from choosing how often to keep each of the circuit’s 120 success labels. On two sites, choosing a cyclic order after a measurement can beat that circuit.
 
@@ -84,3 +84,15 @@ OpenAI Codex developed the mathematics, manuscript, Lean sources and check progr
 ### Additional exact checks
 
 Run `python3 -I -B -S checks/near.py` to enumerate all 3,125 one-site words. For the two equal-modulus perturbations of opposite sign, the order-five-halves coefficients of the success probability are −1 and +1. The calculation tests these examples. The bound for every block size uses Cauchy–Schwarz in Section 3.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Five copies suffice for exact magic state concentration in dimension five*. Preprint, 2026. [hexagon:2612.03080v1](https://hexagonmath.org/2612.03080v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v3](https://github.com/macklpgr/quantum-concentration/releases/tag/v3) · [Source and checks at `a7761a730163`](https://github.com/macklpgr/quantum-concentration/tree/a7761a73016382abd2d4c0219e4027620fe1e52b/five-copy) · [Original release PDF](https://github.com/macklpgr/quantum-concentration/releases/download/v3/five-copy.pdf)
+
+SHA-256 of the release PDF
+
+`c7dbb0f806908c5e598069b755c6b35919a8ad7dcfe2f4e0bcb2fd9714a8543b`

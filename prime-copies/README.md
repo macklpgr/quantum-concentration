@@ -1,6 +1,6 @@
 # Exact cubic phase concentration in prime dimension
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Proof coverage](checks/README.md) · [Expected transcript](checks/expected.txt)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Proof coverage](checks/README.md) · [Expected transcript](checks/expected.txt) · [Citation](#citation)
 
 For each prime **p ≥ 5**, choose a nonzero cubic coefficient κ in advance. A fixed stabilizer protocol takes **p identical copies** of an unknown pure state on n ≥ 1 sites of dimension p. It returns the ray with amplitudes exp(2πi κt³/p)/√p on every nonzero success record. Entanglement within each copy is unrestricted. Stabilizers are rejected.
 
@@ -52,3 +52,15 @@ For a worked record run `python3 -I -B -S checks/instrument.py --trace-11`. For 
 ## Status
 
 This is a primarily AI-generated preprint. It has not been peer reviewed. The proofs are written arguments with the computation identified above. Lean checks two discrete valuation comparisons under stated coefficient hypotheses. It does not establish the full theorem. AI systems contributed to mathematical derivation, writing, verification programs and adversarial review. No independent human verification or priority is claimed.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Exact cubic phase concentration in prime dimension*. Preprint, 2026. [hexagon:2612.03081v1](https://hexagonmath.org/2612.03081v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v3](https://github.com/macklpgr/quantum-concentration/releases/tag/v3) · [Source and checks at `a7761a730163`](https://github.com/macklpgr/quantum-concentration/tree/a7761a73016382abd2d4c0219e4027620fe1e52b/prime-copies) · [Original release PDF](https://github.com/macklpgr/quantum-concentration/releases/download/v3/prime-copies.pdf)
+
+SHA-256 of the release PDF
+
+`35c431d4c4237f02c5bd4c7a4ebf8662c5e2e3d2d2994155c76f0e3ef6ad708a`
